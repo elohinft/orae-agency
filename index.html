@@ -2254,7 +2254,9 @@ body:has(.dk) .footer a { color: #f4f4f0; }
   function grp(it) { var c = it.cat || ''; if (c === 'site') return 'ux'; if (c === 'lueur' || c === 'reborn' || c === 'drop') return 'id'; return 'print'; }
   var slots = [], shown = {}, last = null, keys = ['ux', 'print', 'id'], ready = {}, timer = 0;
   /* une image n'est jamais choisie si elle est déjà affichée, en cours d'apparition ou en train de disparaître */
-  function okOrae(it) { return it.cat !== 'orae' || !(shown['orae'] || shown['orae-2'] || shown['orae-sticker']); }   // jamais deux images ORAE en même temps
+  /* jamais deux images de la même famille en même temps (ORAE ou Drop), que ce soit sur 3 tuiles (desktop) ou 2 (mobile) */
+  function fam(it) { if (it.cat === 'orae') return 'orae'; if (/^drop/.test(it.id)) return 'drop'; return ''; }
+  function okOrae(it) { var f = fam(it); if (!f) return true; return !ALL.some(function (x) { return shown[x.id] && fam(x) === f; }); }
   function pickIn(g) {
     /* les images ORAE reviennent plus souvent : une chance sur trois à chaque tirage (toujours une seule à la fois, grâce à okOrae) */
     var o = ALL.filter(function (it) { return it.cat === 'orae' && !shown[it.id] && okOrae(it) && ready[it.id]; });
