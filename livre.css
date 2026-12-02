@@ -1,4 +1,4 @@
-/* animations de livre reprises du site actuel (pages/projets.html) */
+/* animations des books */
 .bk { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 14px; user-select: none; -webkit-user-select: none; }
 .bk__stage { position: relative; width: calc(100% - 52px); aspect-ratio: 16 / 9; margin: 44px 52px 0 0; perspective: 1800px; }
 .bk__page { position: absolute; inset: 0; margin: 0; background: #FAFAFA; border-radius: 3px; overflow: hidden; transform-origin: left center; box-shadow: none; backface-visibility: hidden;
@@ -7,9 +7,8 @@
 .bk__page.is-gone { transform: rotateY(-102deg); opacity: 0; box-shadow: none; pointer-events: none; }
 .bk__page.is-far { opacity: 0; }
 .bk__zone { position: absolute; top: 0; bottom: 0; z-index: 200; border: 0; padding: 0; background: transparent; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.bk__zone--next { right: 0; width: 38%; }
+.bk__zone--next { right: 0; width: 38%; cursor: e-resize; }
 .bk__zone--prev { left: 0; width: 22%; cursor: w-resize; }
-.bk__zone--next { cursor: e-resize; }
 .bk__zone[hidden] { display: none; }
 .bk__zone:focus-visible { outline: 2px solid #141616; outline-offset: -4px; }
 .bk__ctrl { display: flex; align-items: center; gap: 12px; }
@@ -19,8 +18,6 @@
 .bk__n { min-width: 64px; text-align: center; font-size: 11px; font-weight: 500; letter-spacing: .06em; }
 .bk__hint { margin: 0; font-size: 11px; letter-spacing: .04em; color: rgba(20, 22, 22,.55); }
 @media (max-width: 760px) {
-  .pj--book .pj__panel { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); }
-  .pj--book .pj__viewer { padding: 14px 10px 12px; }
   .bk__stage { width: calc(100% - 28px); margin: 24px 28px 0 0; }
   .bk__zone--next { width: 50%; } .bk__zone--prev { width: 30%; }
 }

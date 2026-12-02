@@ -1,4 +1,4 @@
-/* animations de livre reprises du site actuel (pages/projets.html) */
+/* animations des books */
 window.Livre = (function () {
   var pj = document.querySelector('.fiche');
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
