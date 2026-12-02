@@ -1,6 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /pages/confidentialite.html
-Disallow: /pages/mentions.html
 
 Sitemap: https://orae.agency/sitemap.xml
