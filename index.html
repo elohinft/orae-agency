@@ -267,6 +267,8 @@ html:not(.police) .hero svg, html:not(.police) .ct__c { visibility: hidden; }
 .fiche__img.is-wide { width: 100%; max-width: 1500px; height: auto; }
 .fiche__row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 1.15vw; align-items: start; margin-bottom: 1.15vw; }
 .fiche__row img { width: 100%; display: block; }
+/* vidéo du projet : la première chose vue, entière dans l'écran */
+.fiche__video { display: block; width: min(100%, calc((100vh - var(--nav) - 24px) * 4 / 5)); aspect-ratio: 4 / 5; margin: 0 auto clamp(24px, 4vh, 56px); border-radius: 10px; background: var(--ink); object-fit: cover; }
 /* books : la visionneuse prend l'écran */
 .livre { position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; isolation: isolate; height: calc(100vh - var(--nav) - 24px); min-height: 420px; margin-bottom: clamp(48px, 8vh, 100px); border-radius: 10px; background: var(--ink) center / cover; }
 .pj--flip .livre::before { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(20,22,22,.6); }
@@ -665,6 +667,7 @@ html:not(.police) .hero svg, html:not(.police) .ct__c { visibility: hidden; }
     Livre.stop();
     if (d.mockup) h += img(d.mockup, 'is-wide');
     if (!d.browser && !livre) { if (!list.length && !d.mockup) list = [p.src]; h += d.imgsRow || list.length > 1 ? row(list) : list.map(function (s) { return img(s); }).join(''); }
+    if (d.video) h = '<video class="fiche__video" src="' + esc(d.video) + '" poster="' + esc(d.poster || '') + '" muted loop playsinline preload="auto"' + (reduce ? ' controls' : ' autoplay') + ' aria-label="' + esc(d.title) + ', animation"></video>' + h;
     lastCard = b; var corps = fiche.querySelector('.fiche__body'); corps.innerHTML = h;
     /* visuels et animations d'un côté, texte et infos de l'autre */
     var info = corps.querySelector('.fiche__head'), media = document.createElement('div'); media.className = 'fiche__media';
@@ -672,6 +675,7 @@ html:not(.police) .hero svg, html:not(.police) .ct__c { visibility: hidden; }
     corps.appendChild(media); corps.appendChild(info);
     clearTimeout(fermeture); fiche.classList.remove('is-closing'); fiche.hidden = false; fiche.scrollTop = 0; fiche.querySelector('button').focus({ preventScroll: true });
     telephone();
+    var film = corps.querySelector('.fiche__video'); if (film) { film.muted = true; if (!reduce) { var lecture = film.play(); if (lecture) lecture.catch(function () { film.controls = true; }); } }
     if (livre) Livre.ouvrir(d);
   });
   /* version mobile : défilement lent automatique (≈ 80 px/s), arrêté dès qu'on la prend en main */
@@ -691,10 +695,11 @@ html:not(.police) .hero svg, html:not(.police) .ct__c { visibility: hidden; }
     if (im.complete) go(); else im.addEventListener('load', go, { once: true });
   }
   var fermeture = 0;
+  function videoStop() { [].forEach.call(fiche.querySelectorAll('video'), function (v) { v.pause(); }); }
   function fermer() {
     if (fiche.hidden || fiche.classList.contains('is-closing')) return; phoneStop();
     fiche.classList.add('is-closing');
-    fermeture = setTimeout(function () { fiche.classList.remove('is-closing'); fiche.hidden = true; Livre.stop(); if (lastCard) lastCard.focus({ preventScroll: true }); }, reduce ? 0 : 420);
+    fermeture = setTimeout(function () { fiche.classList.remove('is-closing'); fiche.hidden = true; videoStop(); Livre.stop(); if (lastCard) lastCard.focus({ preventScroll: true }); }, reduce ? 0 : 420);
   }
   /* mentions légales et confidentialité : même volet que les projets */
   var legalOuvert = '';
@@ -796,7 +801,7 @@ html:not(.police) .hero svg, html:not(.police) .ct__c { visibility: hidden; }
   }
   btn.addEventListener('click', function () { openMenu(!menu.classList.contains('is-open')); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') openMenu(false); });
-  function go(id) { var n = ids.indexOf(id); stopAuto(); openMenu(false); fiche.hidden = true; Livre.stop(); show(n < 0 ? 0 : n); }
+  function go(id) { var n = ids.indexOf(id); stopAuto(); openMenu(false); fiche.hidden = true; videoStop(); Livre.stop(); show(n < 0 ? 0 : n); }
   [].forEach.call(document.querySelectorAll('a[href^="#"]'), function (a) {
     a.addEventListener('click', function (e) { e.preventDefault(); var id = a.hash.slice(1); if (location.hash !== a.hash) history.pushState(null, '', a.hash); go(id); });
   });
