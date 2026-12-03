@@ -211,8 +211,8 @@ html:not(.police) .hero svg, html:not(.police) .ct__c { visibility: hidden; }
 .pj__apercu > * { position: absolute; inset: 0; }
 .pj__apercu.is-soon { cursor: default; }
 .pj__apercu.is-soon img.is-on { filter: grayscale(1); opacity: .6; }
-.ap--img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: right center; opacity: 0; }
-.ap--img img.is-on { opacity: 1; }
+.ap--img > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: right center; opacity: 0; }
+.ap--img > .is-on { opacity: 1; }
 .pj__apercu .ap--duo { display: flex; gap: 14px; height: auto; max-height: none; min-height: 0; margin: 0; }
 .ap--flip { display: flex; align-items: center; justify-content: center; overflow: hidden; isolation: isolate; border-radius: 10px; background: var(--ink) center / cover; }
 .ap--flip::before { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(20,22,22,.55); }
@@ -630,10 +630,28 @@ html:not(.police) .hero svg, html:not(.police) .ct__c { visibility: hidden; }
       rendre(); cadence(900, function () { n = (n + 1) % pages.length; rendre(); });
     } else {
       var L = [p.hd || p.src].concat(d.imgs || [], d.mockup || []).filter(function (u, i, all) { return u && all.indexOf(u) === i; });
-      apercu.innerHTML = '<div class="ap--img">' + L.map(function (u) { return image(u, d.title); }).join('') + '</div>';
-      var im = apercu.querySelectorAll('img'), j = 0; im[0].className = 'is-on';
-      if (im.length > 1) cadence(700, function () { im[j].className = ''; j = (j + 1) % im.length; im[j].className = 'is-on'; });
+      var video = d.video && !reduce ? '<video src="' + esc(d.video) + '" poster="' + esc(d.poster || '') + '" muted playsinline preload="auto"></video>' : '';
+      apercu.innerHTML = '<div class="ap--img">' + video + L.map(function (u) { return image(u, d.title); }).join('') + '</div>';
+      var im = apercu.querySelectorAll('.ap--img > *'), j = 0; im[0].className = 'is-on';
+      if (video) enchainerAvecVideo(im);
+      else if (im.length > 1) cadence(700, function () { im[j].className = ''; j = (j + 1) % im.length; im[j].className = 'is-on'; });
     }
+  }
+  /* projets avec vidéo : le film joue en entier, puis les visuels s'enchaînent, et on recommence */
+  function enchainerAvecVideo(im) {
+    var film = im[0], j = 0, t = 0;
+    film.muted = true;
+    function jouer() { var essai = film.play(); if (essai) essai.catch(function () {}); }
+    cadence(100, function () {
+      if (j === 0) {
+        if (film.ended) suivant(); else if (film.paused) jouer();
+      } else if ((t += 100) >= 700) suivant();
+    });
+    function suivant() {
+      im[j].className = ''; j = (j + 1) % im.length; im[j].className = 'is-on'; t = 0;
+      if (j === 0) { film.currentTime = 0; jouer(); }
+    }
+    if (vivant()) jouer();
   }
   function montrer(c) {
     if (!c) return; if (actif) actif.classList.remove('is-on'); actif = c; c.classList.add('is-on');
