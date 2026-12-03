@@ -121,6 +121,8 @@ html:not(.police) .hero svg, html:not(.police) .ct__c { visibility: hidden; }
 .sc { position: absolute; z-index: 1; width: var(--sw); height: calc(var(--sw) * .3); translate: -50% -50%; rotate: var(--sr);
   background: repeating-linear-gradient(90deg, rgba(255,255,255,.07) 0 2px, rgba(120,100,60,.05) 2px 5px), linear-gradient(rgba(255,255,255,.22), rgba(255,255,255,0) 45%, rgba(0,0,0,.06)), rgba(226,207,160,.78);
   clip-path: polygon(3% 0, 97% 2%, 100% 18%, 96% 34%, 99% 52%, 95% 70%, 100% 86%, 96% 100%, 4% 98%, 0 80%, 5% 64%, 1% 46%, 4% 30%, 0 14%); }
+/* le même ruban en blanc, un peu satiné */
+.sc--blanc { background: repeating-linear-gradient(90deg, rgba(255,255,255,.2) 0 2px, rgba(120,120,120,.04) 2px 5px), linear-gradient(rgba(255,255,255,.5), rgba(255,255,255,0) 50%, rgba(0,0,0,.04)), rgba(255,255,255,.9); }
 /* grain argentique sur tout le mur */
 .bg::after { content: ""; position: absolute; z-index: 1; inset: 0; background: url("media/grain.png") repeat; background-size: 180px; mix-blend-mode: overlay; opacity: .2; pointer-events: none; }
 /* voile plus dense au centre : le titre reste lisible sur les marges blanches */
@@ -445,7 +447,7 @@ html:not(.police) .hero svg, html:not(.police) .ct__c { visibility: hidden; }
       return [(c % cols + .5) / cols + alea(-.11, .11) / cols, (Math.floor(c / cols) + .5) / rangs + alea(-.1, .1) / rangs];
     }
     function scotch(f, x, y, angle, larg) {
-      var s = document.createElement('i'); s.className = 'sc';
+      var s = document.createElement('i'); s.className = f.dataset.blanc ? 'sc sc--blanc' : 'sc';
       s.style.left = x + '%'; s.style.top = y + '%'; s.style.setProperty('--sr', (angle + alea(-7, 7)) + 'deg'); s.style.setProperty('--sw', Math.round(larg * alea(.22, .3)) + 'px');
       f.appendChild(s); return s;
     }
@@ -458,7 +460,8 @@ html:not(.police) .hero svg, html:not(.police) .ct__c { visibility: hidden; }
       f.style.setProperty('--r', r + 'deg'); f.style.setProperty('--a', Math.round(alea(0, 360)) + 'deg'); f.style.setProperty('--ratio', ratio);
       f.style.setProperty('--m', (n % 3 === 2 ? 2 : Math.round(larg * .035)) + 'px');
       var feuille = document.createElement('div'); feuille.className = 'af__f'; feuille.appendChild(photo.cloneNode()); f.appendChild(feuille);
-      /* plusieurs façons de scotcher */
+      /* plusieurs façons de scotcher, en kraft ou en blanc (une feuille sur deux environ) */
+      if (Math.random() < .5) f.dataset.blanc = '1';
       var m = Math.floor(Math.random() * 4), rubans = [];
       if (m === 0) rubans = [scotch(f, 50, 0, 0, larg)];
       if (m === 1) rubans = [scotch(f, 4, 3, -45, larg), scotch(f, 96, 3, 45, larg)];
