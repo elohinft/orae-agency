@@ -1,4 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://orae.agency/</loc><lastmod>2026-12-02</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://orae.agency/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <image:image><image:loc>https://orae.agency/media/site/portrait.webp</image:loc></image:image>
+    <image:image><image:loc>https://orae.agency/media/portfolio/ostal-book-pop.webp</image:loc></image:image>
+    <image:image><image:loc>https://orae.agency/media/portfolio/lueur-mockup-pop.webp</image:loc></image:image>
+    <image:image><image:loc>https://orae.agency/media/portfolio/louis-book-pop.webp</image:loc></image:image>
+    <image:image><image:loc>https://orae.agency/media/portfolio/reborn-mockup-pop.webp</image:loc></image:image>
+    <image:image><image:loc>https://orae.agency/media/sites/obscura-v2-card.webp</image:loc></image:image>
+    <image:image><image:loc>https://orae.agency/media/portfolio/drop-2-pop.webp</image:loc></image:image>
+    <image:image><image:loc>https://orae.agency/media/sites/lumina-card-v2.webp</image:loc></image:image>
+    <image:image><image:loc>https://orae.agency/media/portfolio/image-110-pop.webp</image:loc></image:image>
+    <image:image><image:loc>https://orae.agency/media/sites/deco-card.webp</image:loc></image:image>
+    <image:image><image:loc>https://orae.agency/media/portfolio/mira-magazine-pop.webp</image:loc></image:image>
+    <image:image><image:loc>https://orae.agency/media/portfolio/poster-05-tableau-pop.webp</image:loc></image:image>
+    <image:image><image:loc>https://orae.agency/media/portfolio/affiche-2-pop.webp</image:loc></image:image>
+    <image:image><image:loc>https://orae.agency/media/portfolio/affiche-3-pop.webp</image:loc></image:image>
+    <image:image><image:loc>https://orae.agency/media/portfolio/noir-expo-mockup-pop.webp</image:loc></image:image>
+    <image:image><image:loc>https://orae.agency/media/portfolio/cobra-pop.webp</image:loc></image:image>
+    <image:image><image:loc>https://orae.agency/media/book/camille-card.webp</image:loc></image:image>
+    <image:image><image:loc>https://orae.agency/media/sites/architecte-top.webp</image:loc></image:image>
+  </url>
 </urlset>
