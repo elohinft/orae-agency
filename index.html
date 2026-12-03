@@ -107,11 +107,24 @@ html:not(.police) .hero svg, html:not(.police) .ct__c { visibility: hidden; }
 .home { background: var(--ink); color: var(--paper); }
 /* voile en haut et en bas pour que le texte blanc reste lisible sur les photos claires */
 .home::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(20,22,22,.72), rgba(20,22,22,0) 18%), linear-gradient(rgba(20,22,22,.5), rgba(20,22,22,.2) 28%, rgba(20,22,22,.24)); }
-.bg { position: absolute; inset: 0; overflow: hidden; }
-.bg img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; filter: contrast(1.04); }
-.bg img.is-on { opacity: 1; }
-/* grain argentique sur les photos : masque la pixellisation */
-.bg::after { content: ""; position: absolute; z-index: 1; inset: 0; background: url("media/grain.png") repeat; background-size: 180px; mix-blend-mode: overlay; opacity: .38; pointer-events: none; }
+/* fond : un mur où les visuels sont imprimés puis scotchés les uns sur les autres */
+.bg { position: absolute; inset: 0; overflow: hidden; background: #1B1C1C; }
+.af { position: absolute; transform: translate(-50%, -50%) rotate(var(--r)); }
+.af__f { position: relative; padding: var(--m); background: #F3F0E9; box-shadow: 0 1px 2px rgba(0,0,0,.35), 0 10px 26px rgba(0,0,0,.38); }
+.af__f img { display: block; width: 100%; aspect-ratio: var(--ratio); object-fit: cover; filter: contrast(.98) saturate(.96); }
+/* papier : reflet et plis légers, différents d'une feuille à l'autre */
+.af__f::after { content: ""; position: absolute; inset: 0; pointer-events: none; background:
+  linear-gradient(var(--a), transparent 31%, rgba(255,255,255,.14) 33%, rgba(0,0,0,.09) 33.6%, transparent 39%),
+  linear-gradient(calc(var(--a) + 97deg), transparent 62%, rgba(255,255,255,.1) 64%, rgba(0,0,0,.07) 64.5%, transparent 70%),
+  linear-gradient(calc(var(--a) - 40deg), rgba(255,255,255,.07), transparent 45%, rgba(0,0,0,.12)); }
+/* ruban adhésif : translucide, bouts déchirés */
+.sc { position: absolute; z-index: 1; width: var(--sw); height: calc(var(--sw) * .3); translate: -50% -50%; rotate: var(--sr);
+  background: repeating-linear-gradient(90deg, rgba(255,255,255,.07) 0 2px, rgba(120,100,60,.05) 2px 5px), linear-gradient(rgba(255,255,255,.22), rgba(255,255,255,0) 45%, rgba(0,0,0,.06)), rgba(226,207,160,.78);
+  clip-path: polygon(3% 0, 97% 2%, 100% 18%, 96% 34%, 99% 52%, 95% 70%, 100% 86%, 96% 100%, 4% 98%, 0 80%, 5% 64%, 1% 46%, 4% 30%, 0 14%); }
+/* grain argentique sur tout le mur */
+.bg::after { content: ""; position: absolute; z-index: 1; inset: 0; background: url("media/grain.png") repeat; background-size: 180px; mix-blend-mode: overlay; opacity: .2; pointer-events: none; }
+/* voile plus dense au centre : le titre reste lisible sur les marges blanches */
+.home .bg::before { content: ""; position: absolute; z-index: 1; inset: 0; background: radial-gradient(ellipse 75% 60% at 50% 50%, rgba(20,22,22,.34), rgba(20,22,22,.04)); pointer-events: none; }
 .hero { position: absolute; z-index: 1; inset: var(--nav) var(--edge) 60px; display: flex; align-items: center; justify-content: center; }
 .hero svg { width: 62%; height: 62%; overflow: visible; }
 @media (max-width: 700px) { .hero svg { width: 82%; } }
@@ -371,7 +384,7 @@ html:not(.police) .hero svg, html:not(.police) .ct__c { visibility: hidden; }
         <p data-words>Chaque marque a quelque chose à raconter. Mon travail, c’est de l’écouter, la comprendre et de la rendre unique.</p>
       </div>
       <div class="b c1 r1"><a href="#accueil"><strong>© 2026 ORAE</strong></a></div>
-      <figure class="b c4 r1 photo"><img src="media/portrait.webp" alt="Portrait de la designer d’ORAE, écharpe à carreaux, sur pellicule"></figure>
+      <figure class="b c4 r1 photo"><img src="media/portrait-cuir.webp" alt="Portrait de la designer d’ORAE, lunettes et veste en cuir"></figure>
       <div class="b c1 r2"><p>Le design me passionne sous toutes ses formes : identité, print, web, interfaces, direction artistique. Autodidacte dans l’âme, j’ai besoin d’apprendre sans cesse, un nouvel outil, une nouvelle technique, jusqu’au code.</p><p>Diplômée d’un Master et major de promo en direction artistique et design graphique, j’ai 3 ans d’expérience en agence et je suis en freelance avec ORAE depuis 2026. Mon objectif : mettre mon regard et mon savoir-faire au service de vos projets de design, quels qu’ils soient.</p></div>
       <div class="b c4 r3"><strong>direction artistique</strong>(identité, UX/UI, édition et print)</div>
       <div class="b c1 r4"><strong>me contacter</strong><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=orae.agency@gmail.com" target="_blank" rel="noopener">orae.agency@gmail.com</a></div>
@@ -416,15 +429,68 @@ html:not(.police) .hero svg, html:not(.police) .ct__c { visibility: hidden; }
 (function () {
   var WAIT = 6500;   // durée de l'accueil avant de descendre tout seul
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  /* fond : une seule photo plein écran à la fois, coupe franche toutes les 0,5 s */
+  /* fond : collage en boucle — chaque visuel est imprimé, posé sur le mur puis scotché par-dessus les précédents */
   /* exactement les images qui défilent sur l'accueil du site en ligne (orae.agency) */
-  var IMGS = ['ostal-book','lueur-mockup','drop-3d','orae-mockup','breath-2','site-lumina','louis-book','drop-jean','poster05','orae-2','obscura','noir','drop-liquid','site-deco','orae-sticker'].map(function (n) { return 'media/' + n + '.webp'; });
-  var bg = document.querySelector('.bg'), k = 0;
-  /* sur écran large, les mêmes visuels en plus grande définition quand l'original existe */
-  var HD = ['ostal-book','lueur-mockup','drop-3d','breath-2','site-lumina','louis-book','poster05','obscura','noir','site-deco'], large = window.matchMedia('(orientation: landscape)').matches;
-  var shots = IMGS.map(function (s) { var i = new Image(), n = s.slice(7, -5); i.src = large && HD.indexOf(n) > -1 ? 'media/hd/' + n + '.webp' : s; i.alt = ''; return bg.appendChild(i); });
-  shots[0].className = 'is-on';
-  if (!reduce) setInterval(function () { shots[k].className = ''; k = (k + 1) % shots.length; shots[k].className = 'is-on'; }, 500);
+  var IMGS = ['ostal-book','lueur-mockup','drop-3d','orae-mockup','breath-2','site-lumina','louis-book','drop-jean','poster05','orae-2','obscura','noir','drop-liquid','site-deco','orae-sticker'];
+  (function () {
+    var home = document.querySelector('.home'), bg = document.querySelector('.bg'), k = 0, n = 0, cases = [], W = 0, H = 0, cols = 0, rangs = 0, t = 0;
+    var photos = IMGS.map(function (nom) { var i = new Image(); i.src = 'media/' + nom + '.webp'; i.alt = ''; return i; });
+    function alea(a, b) { return a + Math.random() * (b - a); }
+    function melange(l) { for (var i = l.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = l[i]; l[i] = l[j]; l[j] = x; } return l; }
+    function mesurer() { W = window.innerWidth; H = window.innerHeight; cols = W / H > 1.2 ? 4 : W / H > .75 ? 3 : 2; rangs = cols === 4 ? 2 : cols === 3 ? 3 : 4; cases = []; }
+    /* les feuilles font le tour de toutes les zones du mur avant de repasser au même endroit */
+    function zone() {
+      if (!cases.length) { for (var i = 0; i < cols * rangs; i++) cases.push(i); melange(cases); }
+      var c = cases.pop();
+      return [(c % cols + .5) / cols + alea(-.11, .11) / cols, (Math.floor(c / cols) + .5) / rangs + alea(-.1, .1) / rangs];
+    }
+    function scotch(f, x, y, angle, larg) {
+      var s = document.createElement('i'); s.className = 'sc';
+      s.style.left = x + '%'; s.style.top = y + '%'; s.style.setProperty('--sr', (angle + alea(-7, 7)) + 'deg'); s.style.setProperty('--sw', Math.round(larg * alea(.22, .3)) + 'px');
+      f.appendChild(s); return s;
+    }
+    function coller(anime) {
+      var photo = photos[k]; k = (k + 1) % photos.length;
+      var cw = W / cols, ch = H / rangs, ratio = (photo.naturalWidth || 4) / (photo.naturalHeight || 5);
+      var larg = Math.round(Math.max(cw * 1.32, ch * 1.32 * ratio) * alea(.96, 1.1)), p = zone(), r = alea(-7, 7);
+      var f = document.createElement('div'); f.className = 'af';
+      f.style.left = (p[0] * 100) + '%'; f.style.top = (p[1] * 100) + '%'; f.style.width = larg + 'px';
+      f.style.setProperty('--r', r + 'deg'); f.style.setProperty('--a', Math.round(alea(0, 360)) + 'deg'); f.style.setProperty('--ratio', ratio);
+      f.style.setProperty('--m', (n % 3 === 2 ? 2 : Math.round(larg * .035)) + 'px');
+      var feuille = document.createElement('div'); feuille.className = 'af__f'; feuille.appendChild(photo.cloneNode()); f.appendChild(feuille);
+      /* plusieurs façons de scotcher */
+      var m = Math.floor(Math.random() * 4), rubans = [];
+      if (m === 0) rubans = [scotch(f, 50, 0, 0, larg)];
+      if (m === 1) rubans = [scotch(f, 4, 3, -45, larg), scotch(f, 96, 3, 45, larg)];
+      if (m === 2) rubans = [scotch(f, 5, 3, -45, larg), scotch(f, 95, 97, -45, larg)];
+      if (m === 3) rubans = [scotch(f, 22, 0, -6, larg), scotch(f, 78, 0, 8, larg)];
+      bg.appendChild(f); n++;
+      /* les plus anciennes, entièrement recouvertes, sont retirées */
+      while (bg.children.length > cols * rangs * 3) bg.removeChild(bg.firstElementChild);
+      if (!anime) return;
+      /* la feuille arrive en volant, claque contre le mur, puis le ruban est posé */
+      var de = 'translate(-50%, -50%) translate(' + alea(-30, 30) + 'px, ' + alea(-50, -20) + 'px) rotate(' + (r + alea(-8, 8)) + 'deg) scale(1.16)';
+      f.animate([{ transform: de, opacity: 0 }, { opacity: 1, offset: .25 }, { transform: 'translate(-50%, -50%) rotate(' + r + 'deg) scale(.992)', offset: .82 }, { transform: 'translate(-50%, -50%) rotate(' + r + 'deg) scale(1)', opacity: 1 }], { duration: 340, easing: 'cubic-bezier(.3,.7,.3,1)' });
+      feuille.animate([{ boxShadow: '0 4px 8px rgba(0,0,0,.2), 0 50px 70px rgba(0,0,0,.5)' }, { boxShadow: '0 1px 2px rgba(0,0,0,.35), 0 10px 26px rgba(0,0,0,.38)' }], { duration: 340, easing: 'ease-in' });
+      rubans.forEach(function (s, i) { s.animate([{ opacity: 0, scale: '1.45' }, { opacity: 1, scale: '1' }], { duration: 110, delay: 270 + i * 120, fill: 'backwards', easing: 'ease-out' }); });
+    }
+    /* on colle en permanence, sans fin, dès que l'accueil est à l'écran (même pendant qu'il glisse) */
+    function suite() {
+      t = setTimeout(suite, 520);
+      if ((home.classList.contains('is-on') || home.classList.contains('is-moving')) && !document.hidden) coller(true);
+    }
+    function demarrer() {
+      clearTimeout(t); bg.textContent = ''; n = 0; mesurer();
+      /* le mur est couvert d'emblée : le fond n'est jamais vide */
+      for (var i = 0; i < cols * rangs * 2; i++) coller(false);
+      if (!reduce) suite();
+    }
+    var parti = false; function go() { if (!parti) { parti = true; demarrer(); } }
+    Promise.all(photos.slice(0, 4).map(function (i) { return i.decode(); })).then(go, go);
+    setTimeout(go, 1500);
+    var attente = 0, avant = window.innerWidth;
+    window.addEventListener('resize', function () { if (!parti || window.innerWidth === avant) return; avant = window.innerWidth; clearTimeout(attente); attente = setTimeout(demarrer, 200); });
+  })();
 
   /* ondulation à plat du grand titre : il est repeint dans un canevas puis déformé autour du pointeur */
   var onde = (function () {
