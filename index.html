@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- le téléphone ne doit pas réécrire lui-même les e-mails et numéros : dans le grand lettrage SVG, ils disparaîtraient -->
+<meta name="format-detection" content="telephone=no, email=no, address=no">
   <title>ORAE · Graphiste freelance en France | Logo, identité visuelle, UX/UI</title>
   <meta name="description" content="ORAE, graphiste et directrice artistique freelance basée à Montpellier, partout en France et à distance. Création de logo, identité visuelle, design UX/UI, site web et print. Demandez un devis.">
   <link rel="canonical" href="https://orae.agency/">
@@ -406,8 +408,8 @@ html:not(.police) .hero svg, html:not(.police) .ct__c { visibility: hidden; }
     <div class="scroll"><div class="ct">
       <svg class="ct__c" viewBox="-1500 -160 3000 880">
         <text x="0" y="0">ORAE AGENCY ©</text>
-        <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=orae.agency@gmail.com" target="_blank" rel="noopener"><text x="0" y="215">ORAE.AGENCY@GMAIL.COM</text></a>
-        <a href="tel:+33611252584"><text x="0" y="430">+33 6 11 25 25 84</text></a>
+        <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=orae.agency@gmail.com" target="_blank" rel="noopener"><text x="0" y="215" aria-label="orae.agency@gmail.com">ORAE.AGENCY&#8288;@&#8288;GMAIL&#8288;.&#8288;COM</text></a>
+        <a href="tel:+33611252584"><text x="0" y="430" aria-label="+33 6 11 25 25 84">+&#8288;33&#8288; 6&#8288; 11&#8288; 25&#8288; 25&#8288; 84</text></a>
         <a href="https://www.instagram.com/orae_agency/" target="_blank" rel="noopener"><text class="ct__ig" y="645">INSTAGRAM</text></a>
         <text class="ct__sep" y="645">,</text>
         <a href="https://wa.me/33611252584" target="_blank" rel="noopener"><text class="ct__wa" y="645">WHATSAPP</text></a>
@@ -552,6 +554,10 @@ html:not(.police) .hero svg, html:not(.police) .ct__c { visibility: hidden; }
 
   /* contact : même lettrage que le titre d'accueil, cadré sur les lettres */
   var centre = document.querySelector('.ct__c');
+  /* certains téléphones glissent leur propre lien autour d'un e-mail ou d'un numéro : dans un SVG le texte disparaît, on le remet à plat */
+  new MutationObserver(function () {
+    [].forEach.call(centre.querySelectorAll('text *'), function (e) { if (e.namespaceURI !== 'http://www.w3.org/2000/svg' && e.parentNode) e.parentNode.replaceChild(document.createTextNode(e.textContent), e); });
+  }).observe(centre, { childList: true, subtree: true });
   function cadrerContact() {
     var l = ['.ct__ig', '.ct__sep', '.ct__wa'].map(function (q) { return centre.querySelector(q); }), w = l.map(function (e) { return e.getComputedTextLength(); }), espace = 46, p = -(w[0] + w[1] + w[2] + espace) / 2;
     if (w[0]) { l[0].setAttribute('x', p); l[1].setAttribute('x', p + w[0]); l[2].setAttribute('x', p + w[0] + w[1] + espace); }
