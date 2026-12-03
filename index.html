@@ -458,7 +458,8 @@ html:not(.police) .hero svg, html:not(.police) .ct__c { visibility: hidden; }
       var f = document.createElement('div'); f.className = 'af';
       f.style.left = (p[0] * 100) + '%'; f.style.top = (p[1] * 100) + '%'; f.style.width = larg + 'px';
       f.style.setProperty('--r', r + 'deg'); f.style.setProperty('--a', Math.round(alea(0, 360)) + 'deg'); f.style.setProperty('--ratio', ratio);
-      f.style.setProperty('--m', (n % 3 === 2 ? 2 : Math.round(larg * .035)) + 'px');
+      /* une feuille sur deux avec marge blanche, l'autre imprimée à bords perdus */
+      f.style.setProperty('--m', (Math.random() < .5 ? 0 : Math.round(larg * .035)) + 'px');
       var feuille = document.createElement('div'); feuille.className = 'af__f'; feuille.appendChild(photo.cloneNode()); f.appendChild(feuille);
       /* plusieurs façons de scotcher, en kraft ou en blanc (une feuille sur deux environ) */
       if (Math.random() < .5) f.dataset.blanc = '1';
