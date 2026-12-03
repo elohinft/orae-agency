@@ -1,6 +1,5 @@
 /* navigation entre les pages, projets, services, contact */
 (function () {
-  var WAIT = 6500;   // durée de l'accueil avant de descendre tout seul
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var onde = window.Ondulation;
 
@@ -245,9 +244,8 @@
 
   /* les « pages » */
   var pages = [].slice.call(document.querySelectorAll('.page')), ids = pages.map(function (p) { return p.dataset.id; });
-  var nav = document.querySelector('.nav'), timer = document.querySelector('.timer');
-  var cur = -1, auto = 0, done = 0;
-  function stopAuto() { clearTimeout(auto); timer.classList.remove('is-on'); }
+  var nav = document.querySelector('.nav');
+  var cur = -1, done = 0;
   function show(n) {
     if (n === cur) { if (n === 1) play(100); return; }
     var from = pages[cur], to = pages[n], dir = n > cur ? 1 : -1;
@@ -269,11 +267,10 @@
   var menu = document.querySelector('.menu'), btn = document.querySelector('.nav__btn');
   function openMenu(o) {
     menu.classList.toggle('is-open', o); nav.classList.toggle('is-open', o); btn.setAttribute('aria-expanded', o); btn.textContent = o ? 'Fermer' : 'Menu';
-    if (o) stopAuto();   // menu ouvert : plus de descente automatique
   }
   btn.addEventListener('click', function () { openMenu(!menu.classList.contains('is-open')); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') openMenu(false); });
-  function go(id) { var n = ids.indexOf(id); stopAuto(); openMenu(false); fiche.hidden = true; videoStop(); Livre.stop(); show(n < 0 ? 0 : n); }
+  function go(id) { var n = ids.indexOf(id); openMenu(false); fiche.hidden = true; videoStop(); Livre.stop(); show(n < 0 ? 0 : n); }
   [].forEach.call(document.querySelectorAll('a[href^="#"]'), function (a) {
     a.addEventListener('click', function (e) { e.preventDefault(); var id = a.hash.slice(1); if (location.hash !== a.hash) history.pushState(null, '', a.hash); go(id); });
   });
@@ -286,8 +283,4 @@
   go(location.hash.slice(1));
   if (cat) filtrer(cat);
   if (legal) setTimeout(function () { document.querySelector('[data-legal="' + legal + '"]').click(); }, 0);
-  if (cur === 0) {   // descente automatique, une seule fois à l'arrivée sur le site
-    timer.style.setProperty('--wait', WAIT + 'ms'); timer.classList.add('is-on');
-    auto = setTimeout(function () { history.pushState(null, '', '#qui-suis-je'); go('qui-suis-je'); }, WAIT);
-  }
 })();
