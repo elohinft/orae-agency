@@ -46,7 +46,7 @@
   var NOMS = { id: 'Identité visuelle', ux: 'Web design', print: 'Print et édition' };
   grid.innerHTML = P.map(function (p, i) { var s = p.d.soon; return '<button type="button" class="pj__c' + (s ? ' is-soon' : '') + '" data-g="' + p.g + '" data-i="' + i + '"' + (s ? ' aria-disabled="true"' : '') + '><span class="pj__im"><img src="' + esc(p.src) + '" alt="' + esc(p.d.title + ' - ' + p.d.type) + '" loading="lazy" decoding="async"></span><span class="pj__t"><strong>' + esc(p.d.title) + (s ? ' (' + (p.d.etat || 'à venir') + ')' : '') + '</strong><span>' + esc(NOMS[p.g]) + '</span></span></button>'; }).join('');
   /* à gauche les noms, à droite la grande image du projet survolé */
-  var apercu = document.querySelector('.pj__apercu'), actif = null, apT = 0, apRaf = 0, tel = window.matchMedia('(max-width: 800px)');
+  var apercu = document.querySelector('.pj__apercu'), vue = document.querySelector('.pj__vue'), actif = null, apT = 0, apRaf = 0, tel = window.matchMedia('(max-width: 800px)');
   /* vidéos des projets : chargées en arrière-plan, une par une, une fois la page affichée (ordinateur seulement) */
   var films = {};
   function srcFilm(u) { return films[u] || u; }
@@ -123,7 +123,7 @@
   }
   function montrer(c) {
     if (!c) return; if (actif) actif.classList.remove('is-on'); actif = c; c.classList.add('is-on');
-    var p = P[+c.dataset.i]; apStop(); apercu.classList.toggle('is-soon', !!p.d.soon); if (!tel.matches) animer(p);   /* sur téléphone l'aperçu est masqué : rien à charger */
+    var p = P[+c.dataset.i]; apStop(); vue.classList.toggle('is-vide', !!p.d.soon); if (depA) { if (p.d.soon) depA.ouvrir(false); else { depA.page.innerHTML = entete(p.d); depA.page.scrollTop = 0; } } apercu.classList.toggle('is-soon', !!p.d.soon); if (!tel.matches) animer(p);   /* sur téléphone l'aperçu est masqué : rien à charger */
   }
   grid.addEventListener('mouseover', function (e) { var c = e.target.closest('.pj__c'); if (c && c !== actif) montrer(c); });
   grid.addEventListener('focusin', function (e) { montrer(e.target.closest('.pj__c')); });
@@ -138,9 +138,10 @@
   fil.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) filtrer(b.dataset.g); });
   function img(src, alt, cls) { return '<img class="fiche__img ' + (cls || '') + '" src="' + esc(src) + '" alt="' + esc(alt) + '" loading="lazy">'; }
   function row(list, alt) { return '<div class="fiche__row">' + list.map(function (s) { return '<img src="' + esc(s) + '" alt="' + esc(alt) + '" loading="lazy">'; }).join('') + '</div>'; }
+  function entete(d) { return '<div class="fiche__head"><h2>' + esc(d.title) + '</h2><p class="fiche__txt">' + esc(d.desc) + '</p><dl><dt>Type</dt><dd>' + esc(d.type) + '</dd>' + (d.items && d.items.length ? '<dt>Missions</dt><dd>' + d.items.map(esc).join('<br>') + '</dd>' : '') + '</dl><dl>' + (d.tools ? '<dt>Outils</dt><dd>' + esc(d.tools) + '</dd>' : '') + (d.format ? '<dt>Format</dt><dd>' + esc(d.format) + '</dd>' : '') + '</dl></div>'; }
   grid.addEventListener('click', function (e) {
     var b = e.target.closest('.pj__c'); if (!b) return; var p = P[+b.dataset.i], d = p.d; if (d.soon) return; fiche.classList.remove('is-legal'); fiche.setAttribute('aria-label', d.title);
-    var head = '<div class="fiche__head"><h2>' + esc(d.title) + '</h2><p class="fiche__txt">' + esc(d.desc) + '</p><dl><dt>Type</dt><dd>' + esc(d.type) + '</dd>' + (d.items && d.items.length ? '<dt>Missions</dt><dd>' + d.items.map(esc).join('<br>') + '</dd>' : '') + '</dl><dl>' + (d.tools ? '<dt>Outils</dt><dd>' + esc(d.tools) + '</dd>' : '') + (d.format ? '<dt>Format</dt><dd>' + esc(d.format) + '</dd>' : '') + '</dl></div>';
+    var head = entete(d);
     var list = (d.imgs || []).filter(Boolean), h;
     function frame(inner) { return '<div class="duo__scr">' + inner + '</div>'; }
     if (d.browser) {
@@ -158,12 +159,23 @@
     /* visuels et animations d'un côté, texte et infos de l'autre */
     var info = corps.querySelector('.fiche__head'), media = document.createElement('div'); media.className = 'fiche__media';
     [].slice.call(corps.children).forEach(function (el) { if (el !== info) media.appendChild(el); });
-    corps.appendChild(media); corps.appendChild(info);
+    corps.appendChild(media); depF.page.innerHTML = ''; depF.page.appendChild(info); depF.page.scrollTop = 0; titre.textContent = d.title; depF.ouvrir(false); fiche.classList.remove('vu');
     clearTimeout(fermeture); fiche.classList.remove('is-closing'); fiche.hidden = false; fiche.scrollTop = 0; fiche.querySelector('button').focus({ preventScroll: true });
     telephone();
     var film = corps.querySelector('.fiche__video'); if (film) { film.muted = true; if (!reduce) { var lecture = film.play(); if (lecture) lecture.catch(function () { film.controls = true; }); } }
     if (livre) Livre.ouvrir(d);
   });
+  /* onglet « Le projet » : le texte s’ouvre à la demande depuis la droite, sur la fiche comme sur l’aperçu */
+  function depliant(boite) {
+    var onglet = boite.querySelector('.dep__onglet'), page = boite.querySelector('.dep__page');
+    function ouvrir(oui) { boite.classList.toggle('is-deplie', oui); if (oui) boite.classList.add('vu'); onglet.setAttribute('aria-expanded', oui); page.inert = !oui; }
+    function refermer() { ouvrir(false); onglet.focus({ preventScroll: true }); }
+    onglet.addEventListener('click', function () { ouvrir(!boite.classList.contains('is-deplie')); });
+    boite.querySelector('.dep__ombre').addEventListener('click', refermer);
+    page.addEventListener('click', function () { if (boite === vue && actif) actif.click(); });   /* sur l’aperçu, le texte aussi mène au projet */
+    return { page: page, ouvrir: ouvrir, refermer: refermer, ouvert: function () { return boite.classList.contains('is-deplie'); } };
+  }
+  var depF = depliant(fiche), depA = depliant(vue), titre = fiche.querySelector('.fiche__titre');
   /* version mobile : défilement lent automatique (≈ 80 px/s), arrêté dès qu'on la prend en main */
   var phRaf = 0, phT = 0;
   function phoneStop() { cancelAnimationFrame(phRaf); clearTimeout(phT); }
@@ -197,7 +209,7 @@
   }
   [].forEach.call(document.querySelectorAll('[data-legal]'), function (b) {
     b.addEventListener('click', function () {
-      openMenu(false); phoneStop(); Livre.stop(); clearTimeout(fermeture); legalOuvert = b.dataset.legal; ecrireLegal(); lastCard = b;
+      openMenu(false); depF.ouvrir(false); phoneStop(); Livre.stop(); clearTimeout(fermeture); legalOuvert = b.dataset.legal; ecrireLegal(); lastCard = b;
       fiche.classList.remove('is-closing'); fiche.classList.add('is-legal'); fiche.setAttribute('aria-label', b.textContent); fiche.hidden = false; fiche.scrollTop = 0; fiche.querySelector('button').focus({ preventScroll: true });
     });
   });
@@ -205,7 +217,7 @@
 
   fiche.querySelector('button').addEventListener('click', fermer);
   document.querySelector('.voile').addEventListener('click', fermer);
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') fermer(); });
+  document.addEventListener('keydown', function (e) { if (e.key !== 'Escape') return; if (!fiche.hidden) { if (depF.ouvert()) depF.refermer(); else fermer(); } else if (depA.ouvert()) depA.refermer(); });
 
   /* services : chaque service s'allume à tour de rôle ; le survol prend la main */
   var sb = document.querySelector('.sb'), sbl = [].slice.call(sb.querySelectorAll('.sb__l a')), sbI = -1, sbHover = false;

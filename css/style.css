@@ -177,7 +177,7 @@ html:not(.police) .hero svg, html:not(.police) .ct__c { visibility: hidden; }
 }
 
 /* ---------- fiche : un volet qui arrive de la droite, sur toute la hauteur ---------- */
-.fiche { --foot: 0px; position: fixed; inset: 0 0 0 auto; z-index: 20; width: min(100%, max(76vw, 780px)); overflow-y: auto; overscroll-behavior: contain; background: var(--fond); color: var(--ink); padding: 0 var(--edge) 60px; box-shadow: -30px 0 60px rgba(20,22,22,.16); animation: volet .55s cubic-bezier(.2,.8,.2,1) both; }
+.fiche { --foot: 0px; position: fixed; inset: 0 0 0 auto; z-index: 20; width: min(100%, max(52vw, 640px)); overflow-y: auto; overscroll-behavior: contain; background: var(--fond); color: var(--ink); padding: 0 var(--edge) 60px; box-shadow: -30px 0 60px rgba(20,22,22,.16); animation: volet .55s cubic-bezier(.2,.8,.2,1) both; }
 .fiche[hidden] { display: none; }
 .fiche.is-closing { animation: voletOut .42s cubic-bezier(.6,0,.8,.4) both; }
 .fiche.is-legal { width: min(100%, max(48vw, 620px)); }
@@ -203,7 +203,7 @@ html:not(.police) .hero svg, html:not(.police) .ct__c { visibility: hidden; }
 .fiche__head dd + dt { margin-top: 1em; }
 .fiche__img { display: block; max-width: 100%; margin: 0 auto 1.15vw; }
 .fiche__img.is-wide { width: 100%; max-width: 1500px; height: auto; }
-.fiche__row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 1.15vw; align-items: start; margin-bottom: 1.15vw; }
+.fiche__row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 1.15vw; align-items: start; margin-bottom: 1.15vw; }
 .fiche__row img { width: 100%; display: block; }
 .fiche__row--5 { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
 .fiche__row--5 img { aspect-ratio: 1; object-fit: cover; }
@@ -268,6 +268,55 @@ html:not(.police) .hero svg, html:not(.police) .ct__c { visibility: hidden; }
   .fiche .duo__phone .duo__scr { border-radius: 14px; }
 }
 
+/* ---------- onglet « Le projet » : le texte sort de la droite dans un rectangle, les visuels gardent la place ---------- */
+.fiche { overflow-x: hidden; }
+.fiche:not(.is-legal) .fiche__body { display: block; }
+@media (min-width: 901px) { .fiche:not(.is-legal) .fiche__body { padding: 0 24px; } }
+.fiche.is-legal :is(.fiche__titre, .dep, .dep__ombre) { display: none; }
+.fiche__titre { margin-right: auto; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-weight: 700; font-size: clamp(18px, 1.7vw, 32px); letter-spacing: -.035em; line-height: 1.2; }
+.fiche__bar { gap: 16px; margin: 0 calc(-1 * var(--edge)); padding: 0 var(--edge); overflow-x: clip; }
+.fiche__bar > button { position: relative; z-index: 3; flex: none; }
+.dep { position: absolute; z-index: 2; top: var(--nav); right: 0; display: flex; align-items: center; width: min(380px, 100% - 46px); height: calc(100vh - var(--nav) - 28px); height: calc(100dvh - var(--nav) - 28px); pointer-events: none; transform: translateX(100%); transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+.dep__carte { position: relative; display: flex; flex-direction: column; width: 100%; max-height: 100%; padding: 26px 0 8px; background: var(--paper); border-radius: 14px 0 0 14px; overflow: hidden; pointer-events: auto; visibility: hidden; transition: visibility 0s .6s; }
+.dep__page { min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; padding: 0 clamp(20px, 2.2vw, 34px) 22px; }
+.dep .dep__onglet { position: absolute; right: 100%; top: 50%; translate: 0 -50%; pointer-events: auto; display: flex; flex-direction: column; align-items: center; gap: 12px; width: 44px; padding: 14px 0 16px; border: 0; border-radius: 10px 0 0 10px; cursor: pointer; background: var(--paper); color: var(--rouge); font-family: var(--titre); font-weight: 900; font-size: 13px; letter-spacing: .02em; text-transform: uppercase; }
+.dep .dep__onglet:focus-visible { outline: 2px solid var(--rouge); outline-offset: 2px; }
+.dep__onglet span { writing-mode: vertical-rl; rotate: 180deg; }
+.dep__onglet .dep__f { display: none; }
+.dep__onglet i { width: 14px; height: 14px; background: linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat, linear-gradient(currentColor, currentColor) center / 2px 100% no-repeat; transition: rotate .4s; }
+/* pour montrer comment ça marche, l’onglet tire un peu le rectangle hors du bord, puis le laisse repartir */
+.fiche:not(.vu) .dep, .page.is-on .pj__vue:not(.vu) .dep { animation: tirer 1.3s ease-in-out 1.1s 2; }
+.fiche:not(.vu) .dep__carte, .page.is-on .pj__vue:not(.vu) .dep__carte { animation: entrevoir 1.3s linear 1.1s 2; }
+@keyframes tirer { 0%, 100% { transform: translateX(100%); } 40%, 55% { transform: translateX(calc(100% - 30px)); } }
+@keyframes entrevoir { 0%, 100% { visibility: visible; } }
+@media (hover: hover) {
+  .fiche:not(.is-deplie) .dep:has(.dep__onglet:hover), .pj__vue:not(.is-deplie) .dep:has(.dep__onglet:hover) { transform: translateX(calc(100% - 16px)); }
+  .dep:has(.dep__onglet:hover) .dep__carte { visibility: visible; transition: none; }
+}
+.dep__ombre { position: absolute; z-index: 1; top: 0; left: 0; right: 0; height: 100vh; height: 100dvh; visibility: hidden; cursor: pointer; }
+.is-deplie .dep { transform: none; }
+.is-deplie .dep__carte { visibility: visible; transition: none; }
+.is-deplie .dep__ombre { visibility: visible; pointer-events: auto; }
+.is-deplie .dep__onglet .dep__o { display: none; }
+.is-deplie .dep__onglet .dep__f { display: block; }
+.is-deplie .dep__onglet i { rotate: 45deg; }
+.dep .fiche__head { position: static; max-height: none; overflow: visible; display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.dep .fiche__head h2 { grid-column: 1 / -1; justify-self: center; width: 100%; max-width: none; padding-bottom: 18px; border-bottom: 1px solid rgba(20,22,22,.18); text-align: center; font-size: clamp(28px, 2.4vw, 42px); line-height: .98; letter-spacing: -.045em; overflow-wrap: break-word; }
+.dep .fiche__txt { font-size: clamp(14px, 1vw, 17px); line-height: 1.4; margin-bottom: 0; }
+.dep .fiche__head dl { border-top: 1px solid rgba(20,22,22,.18); padding-top: 14px; }
+/* le même onglet à côté du grand aperçu de la liste : il va jusqu’au bord de l’écran */
+.pj__vue { position: relative; min-width: 0; min-height: 0; margin-right: calc(-1 * var(--edge)); overflow-x: clip; }
+.pj__vue .pj__apercu { position: absolute; inset: 0 var(--edge) 0 0; }
+.dep--ap { top: 0; height: 100%; }
+.pj__vue .dep__ombre, .pj__vue.is-vide .dep { display: none; }
+.pj__vue .dep__page { cursor: pointer; }
+@media (max-width: 800px) { .pj__vue { display: none; } }
+@media (max-width: 900px) {
+  .fiche__titre { font-size: 15px; }
+  .fiche .dep { width: calc(100% - 34px); }
+  .fiche .dep .dep__onglet { width: 34px; font-size: 12px; }
+}
+
 /* ---------- mentions légales et confidentialité ---------- */
 .legal { max-width: 720px; padding-bottom: 20px; font-size: clamp(14px, .95vw, 18px); line-height: 1.45; }
 .fiche .legal h2 { font-size: clamp(34px, 3.6vw, 70px); margin-top: -10px; }
@@ -314,5 +363,6 @@ html:not(.police) .hero svg, html:not(.police) .ct__c { visibility: hidden; }
 @media (prefers-reduced-motion: reduce) {
   :root { --move: .01s linear; }
   .about .w { transition: none; color: var(--ink); }
-  .fiche, .voile { animation: none !important; }
+  .fiche, .voile, .dep, .dep__carte { animation: none !important; }
+  .dep, .dep__carte { transition: none !important; }
 }

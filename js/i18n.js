@@ -90,6 +90,8 @@
     "Services": "Services",
     "Projets": "Projects",
     "Fermer": "Close",
+    "Le projet": "The project",
+    "Replier": "Fold",
     "Studio de design indépendant": "Independent design studio",
     "STUDIO DE": "INDEPENDENT",
     "DESIGN": "DESIGN",
