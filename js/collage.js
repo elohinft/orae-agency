@@ -1,7 +1,7 @@
 /* accueil : collage en boucle, chaque visuel est posé sur le mur puis scotché par-dessus les précédents */
 (function () {
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var IMGS = ['ostal-book','lueur-mockup','drop-3d','orae-mockup','breath-2','site-lumina','louis-book','drop-jean','poster05','orae-2','obscura','noir','drop-liquid','site-deco','orae-sticker'];
+  var IMGS = ['ostal-book','lueur-mockup','megaera-sceau','drop-3d','orae-mockup','breath-2','megaera-broderie','site-lumina','louis-book','drop-jean','poster05','megaera-gaufrage','orae-2','obscura','noir','drop-liquid','site-deco','orae-sticker'];
   var home = document.querySelector('.home'), bg = document.querySelector('.bg'), k = 0, cases = [], W = 0, H = 0, cols = 0, rangs = 0, t = 0;
   var photos = IMGS.map(function (nom) { var i = new Image(); i.src = 'media/collage/' + nom + '.webp'; i.alt = ''; return i; });
   function alea(a, b) { return a + Math.random() * (b - a); }

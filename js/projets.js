@@ -264,12 +264,37 @@ window.PROJETS = [
   {
     "id": "megaera",
     "g": "id",
-    "src": "media/portfolio/megaera-card.webp",
+    "src": "media/portfolio/megaera-card-v2.webp",
     "d": {
       "title": "Compagnie Megaera",
       "type": "Identité visuelle · Compagnie de théâtre",
-      "soon": true
-    }
+      "desc": "La Compagnie Megaera est une compagnie de théâtre basée à Montpellier, portée par Noémie Nicoloso, comédienne et metteuse en scène. Son nom renvoie à Mégère, l’une des trois Érinyes, figure vengeresse qui punit les trahisons et les injustices. Ses créations explorent les violences sociales et intimes inscrites dans le corps des femmes, la métamorphose comme moyen de survie et la transformation par l’épreuve.\n\nLa cliente tenait à un logo explicite, artistique et parlant, avec un côté authentique, fait main. Nous avons exploré plusieurs pistes graphiques avant de nous mettre d’accord sur celle-ci : « Compagnie » en capitales à empattements, posé sur « Megaera » aux courbes liées, comme tracées d’un seul geste, dont naît le monogramme. Le noir et le blanc laissent parler les photos des spectacles ; le rouge, féminité et colère, les relève.",
+      "items": [
+        "Identité visuelle",
+        "Logo",
+        "Charte graphique",
+        "Supports de communication"
+      ],
+      "tools": "Illustrator · Figma",
+      "format": "Logo · Charte graphique · Réseaux sociaux",
+      "imgs": [
+        "media/portfolio/megaera-broderie-pop.webp",
+        "media/portfolio/megaera-sceau-rouge-pop.webp",
+        "media/portfolio/megaera-broderie-noir-pop.webp",
+        "media/portfolio/megaera-gaufrage-pop.webp",
+        "media/portfolio/megaera-carte-pop.webp",
+        "media/portfolio/megaera-logotype-pop.webp",
+        "media/portfolio/megaera-tshirt-pop.webp",
+        "media/portfolio/megaera-monogramme-pop.webp",
+        "media/portfolio/megaera-sceau-blanc-pop.webp",
+        "media/portfolio/megaera-zip-pop.webp"
+      ],
+      "mockup": "media/portfolio/megaera-brand-v4-pop.webp",
+      "colonnes": 5,
+      "video": "media/video/megaera-collage.mp4",
+      "poster": "media/video/megaera-collage.jpg"
+    },
+    "hd": "media/portfolio/megaera-card-v2.webp"
   },
   {
     "id": "mira",
@@ -452,6 +477,17 @@ window.PROJETS = [
         "media/sites/architecte-full.webp"
       ],
       "browser": true
+    }
+  },
+  {
+    "id": "megaera-site",
+    "g": "ux",
+    "src": "media/portfolio/megaera-card.webp",
+    "d": {
+      "title": "Compagnie Megaera - Site web",
+      "type": "Site vitrine · Compagnie de théâtre",
+      "soon": true,
+      "etat": "en cours"
     }
   }
 ];

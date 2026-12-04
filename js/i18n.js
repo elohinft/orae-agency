@@ -1,6 +1,13 @@
 /* français / anglais : on remplace les textes visibles, le français reste la version d'origine */
 (function () {
   var EN = {
+    "La Compagnie Megaera est une compagnie de théâtre basée à Montpellier, portée par Noémie Nicoloso, comédienne et metteuse en scène. Son nom renvoie à Mégère, l’une des trois Érinyes, figure vengeresse qui punit les trahisons et les injustices. Ses créations explorent les violences sociales et intimes inscrites dans le corps des femmes, la métamorphose comme moyen de survie et la transformation par l’épreuve.\n\nLa cliente tenait à un logo explicite, artistique et parlant, avec un côté authentique, fait main. Nous avons exploré plusieurs pistes graphiques avant de nous mettre d’accord sur celle-ci : « Compagnie » en capitales à empattements, posé sur « Megaera » aux courbes liées, comme tracées d’un seul geste, dont naît le monogramme. Le noir et le blanc laissent parler les photos des spectacles ; le rouge, féminité et colère, les relève.": "Compagnie Megaera is a theatre company based in Montpellier, led by actress and director Noémie Nicoloso. Its name refers to Megaera, one of the three Erinyes, an avenging figure who punishes betrayal and injustice. Its work explores the social and intimate violence written into women’s bodies, metamorphosis as a means of survival and transformation through ordeal.\n\nThe client wanted an explicit, artistic and expressive logo with an authentic, handmade feel. We explored several design routes before agreeing on this one: “Compagnie” in serif capitals, set on “Megaera” in linked curves, as if drawn in a single stroke, which also gives the monogram. Black and white let the show photography speak; red, for femininity and anger, lifts it.",
+    "Charte graphique": "Brand guidelines",
+    "Supports de communication": "Communication materials",
+    "Illustrator · Figma": "Illustrator · Figma",
+    "Logo · Charte graphique · Réseaux sociaux": "Logo · Brand guidelines · Social media",
+    "Compagnie Megaera - Site web": "Compagnie Megaera - Website",
+    "Site vitrine · Compagnie de théâtre": "Showcase website · Theatre company",
     "Book Design mobilier - Atelier Ostal": "Furniture Design Book - Atelier Ostal",
     "Édition · Magazine numérique · Book de designer mobilier": "Editorial · Digital magazine · Furniture designer’s book",
     "Le book d’un atelier de design de mobilier, pensé comme un magazine numérique à feuilleter, avec sa couverture et sa quatrième de couverture, et décliné en impression A4. Chrome, noyer, pierre et métal : une mise en page sobre où la matière et la lumière passent avant le texte.": "The book of a furniture design workshop, conceived as a digital magazine to flip through, with its front and back covers, and adapted for A4 print. Chrome, walnut, stone and metal: a restrained layout where material and light come before text.",
@@ -119,7 +126,7 @@
   };
   var lang = 'fr';
   try { lang = localStorage.getItem('orae-lang') === 'en' ? 'en' : 'fr'; } catch (e) {}
-  function tr(t) { var s = / \(à venir\)$/.test(t); if (s) t = t.replace(/ \(à venir\)$/, ''); var v = EN[t] || EN[t.replace(/\u00a0/g, ' ')]; if (s) return (v || t) + ' (coming soon)'; return v; }
+  function tr(t) { var s = / \((à venir|en cours)\)$/.exec(t); if (s) t = t.slice(0, s.index); var v = EN[t] || EN[t.replace(/\u00a0/g, ' ')]; if (s) return (v || t) + (s[1] === 'en cours' ? ' (in progress)' : ' (coming soon)'); return v; }
   function node(n) {
     if (n.parentNode && n.parentNode.closest && n.parentNode.closest('.about__big, script, style, .lang')) return;
     if (lang === 'en') { var t = n.nodeValue.trim(), v = t && tr(t); if (v) { n._fr = n.nodeValue; n.nodeValue = n.nodeValue.replace(t, v); } }
