@@ -172,7 +172,6 @@
     function refermer() { ouvrir(false); onglet.focus({ preventScroll: true }); }
     onglet.addEventListener('click', function () { ouvrir(!boite.classList.contains('is-deplie')); });
     boite.querySelector('.dep__ombre').addEventListener('click', refermer);
-    page.addEventListener('click', function () { if (boite === vue && actif) actif.click(); });   /* sur l’aperçu, le texte aussi mène au projet */
     return { page: page, ouvrir: ouvrir, refermer: refermer, ouvert: function () { return boite.classList.contains('is-deplie'); } };
   }
   var depF = depliant(fiche), depA = depliant(vue), titre = fiche.querySelector('.fiche__titre');

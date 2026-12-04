@@ -309,7 +309,6 @@ html:not(.police) .hero svg, html:not(.police) .ct__c { visibility: hidden; }
 .pj__vue .pj__apercu { position: absolute; inset: 0 var(--edge) 0 0; }
 .dep--ap { top: 0; height: 100%; }
 .pj__vue .dep__ombre, .pj__vue.is-vide .dep { display: none; }
-.pj__vue .dep__page { cursor: pointer; }
 @media (max-width: 800px) { .pj__vue { display: none; } }
 @media (max-width: 900px) {
   .fiche__titre { font-size: 15px; }
