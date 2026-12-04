@@ -159,7 +159,7 @@
     /* visuels et animations d'un côté, texte et infos de l'autre */
     var info = corps.querySelector('.fiche__head'), media = document.createElement('div'); media.className = 'fiche__media';
     [].slice.call(corps.children).forEach(function (el) { if (el !== info) media.appendChild(el); });
-    corps.appendChild(media); depF.page.innerHTML = ''; depF.page.appendChild(info); depF.page.scrollTop = 0; titre.textContent = d.title; depF.ouvrir(false); fiche.classList.remove('vu');
+    corps.appendChild(media); depF.page.innerHTML = ''; depF.page.appendChild(info); depF.page.scrollTop = 0; titre.textContent = d.title; depF.ouvrir(false);
     clearTimeout(fermeture); fiche.classList.remove('is-closing'); fiche.hidden = false; fiche.scrollTop = 0; fiche.querySelector('button').focus({ preventScroll: true });
     telephone();
     var film = corps.querySelector('.fiche__video'); if (film) { film.muted = true; if (!reduce) { var lecture = film.play(); if (lecture) lecture.catch(function () { film.controls = true; }); } }
@@ -168,13 +168,12 @@
   /* onglet « Le projet » : le texte s’ouvre à la demande depuis la droite, sur la fiche comme sur l’aperçu */
   function depliant(boite) {
     var onglet = boite.querySelector('.dep__onglet'), page = boite.querySelector('.dep__page');
-    function ouvrir(oui) { boite.classList.toggle('is-deplie', oui); if (oui) boite.classList.add('vu'); onglet.setAttribute('aria-expanded', oui); page.inert = !oui; }
+    function ouvrir(oui) { boite.classList.toggle('is-deplie', oui); onglet.setAttribute('aria-expanded', oui); page.inert = !oui; }
     function refermer() { ouvrir(false); onglet.focus({ preventScroll: true }); }
     onglet.addEventListener('click', function () { ouvrir(!boite.classList.contains('is-deplie')); });
-    boite.querySelector('.dep__ombre').addEventListener('click', refermer);
     return { page: page, ouvrir: ouvrir, refermer: refermer, ouvert: function () { return boite.classList.contains('is-deplie'); } };
   }
-  var depF = depliant(fiche), depA = depliant(vue), titre = fiche.querySelector('.fiche__titre');
+  var depF = depliant(document.querySelector('.tiroir')), depA = depliant(vue), titre = fiche.querySelector('.fiche__titre');
   /* version mobile : défilement lent automatique (≈ 80 px/s), arrêté dès qu'on la prend en main */
   var phRaf = 0, phT = 0;
   function phoneStop() { cancelAnimationFrame(phRaf); clearTimeout(phT); }
