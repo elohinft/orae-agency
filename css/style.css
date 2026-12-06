@@ -282,7 +282,7 @@ html:not(.police) .hero svg, html:not(.police) .ct__c { visibility: hidden; }
 .fiche__bar { gap: 16px; }
 .fiche__bar > button { flex: none; }
 /* bandeau plein, collé en haut : le titre et « Fermer » ne chevauchent jamais les visuels */
-.fiche__bar { z-index: 3000; height: 60px; margin: 0 calc(-1 * var(--edge)) 14px; padding: 0 var(--edge); background: var(--fond); border-bottom: 1px solid rgba(20,22,22,.16); }
+.fiche__bar { z-index: 3000; height: 60px; margin: 0 calc(-1 * var(--edge)) 14px; padding: 0 var(--edge); background: var(--fond); }
 .fiche__body { position: relative; z-index: 0; isolation: isolate; }
 .fiche:focus { outline: none; }
 .fiche .legal h2 { margin-top: 8px; }
