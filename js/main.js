@@ -160,7 +160,7 @@
     var info = corps.querySelector('.fiche__head'), media = document.createElement('div'); media.className = 'fiche__media';
     [].slice.call(corps.children).forEach(function (el) { if (el !== info) media.appendChild(el); });
     corps.appendChild(media); depF.page.innerHTML = ''; depF.page.appendChild(info); depF.page.scrollTop = 0; titre.textContent = d.title; depF.ouvrir(false);
-    clearTimeout(fermeture); fiche.classList.remove('is-closing'); fiche.hidden = false; fiche.scrollTop = 0; fiche.querySelector('button').focus({ preventScroll: true });
+    clearTimeout(fermeture); fiche.classList.remove('is-closing'); fiche.hidden = false; fiche.scrollTop = 0; fiche.tabIndex = -1; fiche.focus({ preventScroll: true });
     telephone();
     var film = corps.querySelector('.fiche__video'); if (film) { film.muted = true; if (!reduce) { var lecture = film.play(); if (lecture) lecture.catch(function () { film.controls = true; }); } }
     if (livre) Livre.ouvrir(d);
@@ -208,7 +208,7 @@
   [].forEach.call(document.querySelectorAll('[data-legal]'), function (b) {
     b.addEventListener('click', function () {
       openMenu(false); depF.ouvrir(false); phoneStop(); Livre.stop(); clearTimeout(fermeture); legalOuvert = b.dataset.legal; ecrireLegal(); lastCard = b;
-      fiche.classList.remove('is-closing'); fiche.classList.add('is-legal'); fiche.setAttribute('aria-label', b.textContent); fiche.hidden = false; fiche.scrollTop = 0; fiche.querySelector('button').focus({ preventScroll: true });
+      fiche.classList.remove('is-closing'); fiche.classList.add('is-legal'); fiche.setAttribute('aria-label', b.textContent); fiche.hidden = false; fiche.scrollTop = 0; fiche.tabIndex = -1; fiche.focus({ preventScroll: true });
     });
   });
   document.addEventListener('langue', function () { if (!fiche.hidden && fiche.classList.contains('is-legal')) ecrireLegal(); });
