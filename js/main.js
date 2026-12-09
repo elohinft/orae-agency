@@ -214,7 +214,14 @@
   document.addEventListener('langue', function () { if (!fiche.hidden && fiche.classList.contains('is-legal')) ecrireLegal(); });
 
   fiche.querySelector('button').addEventListener('click', fermer);
-  document.querySelector('.voile').addEventListener('click', fermer);
+  document.querySelector('.voile').addEventListener('click', function () { if (depF.ouvert()) depF.refermer(); else fermer(); });
+  /* un clic n’importe où hors de la carte « Le projet » la replie (sans fermer la fiche) */
+  document.addEventListener('click', function (e) {
+    [depF, depA].forEach(function (d) {
+      if (!d.ouvert() || e.target.closest('.dep') || e.target.closest('.voile')) return;
+      d.refermer();
+    });
+  });
   document.addEventListener('keydown', function (e) { if (e.key !== 'Escape') return; if (!fiche.hidden) { if (depF.ouvert()) depF.refermer(); else fermer(); } else if (depA.ouvert()) depA.refermer(); });
 
   /* services : chaque service s'allume à tour de rôle ; le survol prend la main */

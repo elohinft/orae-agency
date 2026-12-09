@@ -370,3 +370,9 @@ html:not(.police) .hero svg, html:not(.police) .ct__c { visibility: hidden; }
   .fiche, .voile, .tiroir, .dep, .dep__carte { animation: none !important; }
   .dep, .dep__carte { transition: none !important; }
 }
+
+/* onglet « Le projet » fermé : petit coup d’épaule régulier pour signaler qu’il s’ouvre */
+@keyframes ongletAppel { 0%, 70%, 100% { transform: translateX(0); } 78% { transform: translateX(-7px); } 86% { transform: translateX(0); } 93% { transform: translateX(-4px); } }
+.dep__onglet { animation: ongletAppel 5s ease-in-out 1.5s infinite; }
+.is-deplie .dep__onglet, .dep__onglet:hover, .dep__onglet:focus-visible { animation: none; }
+@media (prefers-reduced-motion: reduce) { .dep__onglet { animation: none; } }
