@@ -378,7 +378,7 @@ html:not(.police) .hero svg, html:not(.police) .ct__c { visibility: hidden; }
 @media (prefers-reduced-motion: reduce) { .dep__onglet { animation: none; } }
 
 /* ---------- fiche projet : texte en petit, infos en lignes régulières, puis les visuels ---------- */
-.tiroir { display: none !important; }
+.tiroir, .dep { display: none !important; }
 .ed { padding-bottom: 12px; }
 .ed__txt { margin: 6px 0 clamp(18px, 3vh, 28px); max-width: 34em; font-size: clamp(13px, .95vw, 16px); line-height: 1.35; white-space: pre-line; }
 .ed__meta { margin-bottom: clamp(28px, 5vh, 56px); font-size: clamp(12px, .85vw, 15px); line-height: 1.35; border-top: 1px solid rgba(20,22,22,.3); }
