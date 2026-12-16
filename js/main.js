@@ -185,7 +185,7 @@
     var info = corps.querySelector('.fiche__head'), media = document.createElement('div'); media.className = 'fiche__media';
     [].slice.call(corps.children).forEach(function (el) { if (el !== info) media.appendChild(el); });
     corps.appendChild(media); depF.page.innerHTML = '';
-    mettreEnPage(corps, media, d);
+    mettreEnPage(corps, media, d, p);
     [].slice.call(media.querySelectorAll('img')).slice(0, 3).forEach(function (im) { im.loading = 'eager'; });   /* les premiers visuels s'ouvrent tout de suite */
     depF.page.scrollTop = 0; titre.textContent = d.title; depF.ouvrir(false);
     clearTimeout(fermeture); fiche.classList.remove('is-closing'); fiche.hidden = false; fiche.scrollTop = 0; fiche.tabIndex = -1; fiche.focus({ preventScroll: true });
@@ -219,11 +219,83 @@
     if (im.complete) go(); else im.addEventListener('load', go, { once: true });
   }
   /* fiche projet : le titre est dans le bandeau, puis le texte en petit, les infos en lignes régulières, puis les visuels */
-  function mettreEnPage(corps, media, d) {
+  /* mots-clés (#) affichés sur chaque projet, pour le référencement */
+  function motsCles(d, g) {
+    var t = (d.type || '') + ' ' + (d.items || []).join(' '), m = ['directionartistique', 'designgraphique', 'graphiste', 'graphistefreelance', 'montpellier'];
+    if (g === 'id') m.push('identitevisuelle', 'branding', 'logo', 'identitedemarque');
+    if (g === 'print') m.push('print', 'edition', 'miseenpage');
+    if (g === 'ux') m.push('uxdesign', 'uidesign', 'webdesign', 'siteweb');
+    if (/affiche/i.test(t)) m.push('affiche', 'posterdesign');
+    if (/book|magazine/i.test(t)) m.push('book', 'magazine');
+    if (/landing/i.test(t)) m.push('landingpage');
+    (d.tools || '').split(/[·,\/]/).forEach(function (o) { o = o.trim().toLowerCase().replace(/[^a-z0-9]/g, ''); if (o) m.push(o); });
+    return m.filter(function (x, i) { return m.indexOf(x) === i; });
+  }
+  /* défilement automatique d'un carrousel ; il s'arrête définitivement dès qu'on le prend en main */
+  function autoCarrousel(piste, vertical, pas, nav) {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var vu = true, io = window.IntersectionObserver ? new IntersectionObserver(function (e) { vu = e[0].isIntersecting; }) : null; if (io) io.observe(piste);
+    var t = setInterval(function () {
+      if (!piste.isConnected) return stop();
+      if (document.hidden || !vu) return;
+      var pos = vertical ? piste.scrollTop : piste.scrollLeft, max = (vertical ? piste.scrollHeight - piste.clientHeight : piste.scrollWidth - piste.clientWidth);
+      var to = pos >= max - 2 ? 0 : pos + pas();
+      piste.scrollTo(vertical ? { top: to, behavior: 'smooth' } : { left: to, behavior: 'smooth' });
+    }, 3200);
+    function stop() { clearInterval(t); if (io) io.disconnect(); ['pointerdown', 'wheel', 'keydown', 'touchstart'].forEach(function (n) { piste.removeEventListener(n, stop); }); if (nav) nav.removeEventListener('click', stop); }
+    ['pointerdown', 'wheel', 'keydown', 'touchstart'].forEach(function (n) { piste.addEventListener(n, stop, { passive: true }); });
+    if (nav) nav.addEventListener('click', stop);
+  }
+  function mettreEnPage(corps, media, d, p) {
     function li(l, v) { return v ? '<div class="ed__r"><dt>' + l + '</dt><dd>' + v + '</dd></div>' : ''; }
     var meta = '<dl class="ed__meta">' + li('Type', esc(d.type)) + li('Missions', (d.items || []).map(esc).join('<br>')) + li('Outils', esc(d.tools || '')) + li('Format', esc(d.format || '')) + '</dl>';
-    corps.innerHTML = '<div class="ed"><p class="ed__txt">' + esc(d.desc || '') + '</p>' + meta + '<div class="ed__v"></div></div>';
+    corps.innerHTML = '<div class="ed"><p class="ed__txt">' + esc(d.desc || '') + '</p>' + meta + '<p class="ed__tags">' + motsCles(d, p && p.g).map(function (x) { return '<span>#' + x + '</span>'; }).join(' ') + '</p><div class="ed__v"></div></div>';
     corps.querySelector('.ed__v').appendChild(media);
+    /* un seul visuel : la page peut le mettre à côté du texte au lieu de l'agrandir en dessous */
+    var f0 = media.firstElementChild, solo = (media.children.length === 1 && f0.tagName === 'IMG') || (f0 && (f0.tagName === 'VIDEO' || /duo|livre/.test(f0.className)));
+    corps.querySelector('.ed').classList.toggle('ed--solo', solo);
+    /* projet avec un gif / une vidéo : à côté, un carrousel VERTICAL qui réunit toutes les autres images */
+    if (document.body.classList.contains('gal-mode') && media.firstElementChild && media.firstElementChild.tagName === 'VIDEO') {
+      var autres = [].slice.call(media.querySelectorAll('img'));
+      if (autres.length > 1) {
+        var cv = document.createElement('div'); cv.className = 'carv';
+        var pv = document.createElement('div'); pv.className = 'carv__piste'; pv.tabIndex = 0; pv.setAttribute('aria-label', 'Images du projet');
+        autres.forEach(function (im) { im.loading = 'eager'; im.className = ''; im.removeAttribute('style'); pv.appendChild(im); });
+        var nv = document.createElement('div'); nv.className = 'carv__nav';
+        nv.innerHTML = '<button type="button" class="car__b" data-d="-1" aria-label="Image précédente"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 15l8-8 8 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg></button><span class="car__n">1 / ' + autres.length + '</span><button type="button" class="car__b" data-d="1" aria-label="Image suivante"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9l8 8 8-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg></button>';
+        [].slice.call(media.children).forEach(function (n) { if (n.tagName !== 'VIDEO') n.remove(); });
+        cv.appendChild(pv); cv.appendChild(nv); media.appendChild(cv);
+        var nn = nv.querySelector('.car__n');
+        var pasV = function () { var a1 = autres[0], b1 = autres[1]; return b1.offsetTop - a1.offsetTop || a1.offsetHeight; };
+        pv.addEventListener('scroll', function () { nn.textContent = Math.min(autres.length, Math.round(pv.scrollTop / (pasV() || 1)) + 1) + ' / ' + autres.length; }, { passive: true });
+        nv.addEventListener('click', function (e) { var b = e.target.closest('.car__b'); if (b) pv.scrollBy({ top: +b.dataset.d * pasV(), behavior: 'smooth' }); });
+        autoCarrousel(pv, true, pasV, nv);
+        pv.addEventListener('keydown', function (e) { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); pv.scrollBy({ top: (e.key === 'ArrowDown' ? 1 : -1) * pasV(), behavior: 'smooth' }); } });
+      }
+    }
+    /* beaucoup d'images : un carrousel horizontal (flèches, glisser, défilement) au lieu d'une grille */
+    if (document.body.classList.contains('gal-mode')) [].forEach.call(media.querySelectorAll('.fiche__row'), function (rg) {
+      var ims = [].slice.call(rg.querySelectorAll('img')); if (ims.length < 4) return;
+      var car = document.createElement('div'); car.className = 'car';
+      var piste = document.createElement('div'); piste.className = 'car__piste'; piste.tabIndex = 0; piste.setAttribute('aria-label', 'Images du projet');
+      ims.forEach(function (im) { im.loading = 'eager'; piste.appendChild(im); });
+      var nav = document.createElement('div'); nav.className = 'car__nav';
+      nav.innerHTML = '<button type="button" class="car__b" data-d="-1" aria-label="Image précédente"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg></button><span class="car__n">1 / ' + ims.length + '</span><button type="button" class="car__b" data-d="1" aria-label="Image suivante"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg></button>';
+      car.appendChild(piste); car.appendChild(nav); rg.replaceWith(car);
+      var num = nav.querySelector('.car__n');
+      function pas() { var a = ims[0], b = ims[1]; return b ? b.offsetLeft - a.offsetLeft : a.offsetWidth; }
+      function maj() { num.textContent = (Math.min(ims.length, Math.round(piste.scrollLeft / (pas() || 1)) + 1)) + ' / ' + ims.length; }
+      piste.addEventListener('scroll', maj, { passive: true });
+      nav.addEventListener('click', function (e) { var b = e.target.closest('.car__b'); if (b) piste.scrollBy({ left: +b.dataset.d * pas(), behavior: 'smooth' }); });
+      piste.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); piste.scrollBy({ left: (e.key === 'ArrowRight' ? 1 : -1) * pas(), behavior: 'smooth' }); } });
+      autoCarrousel(piste, false, pas, nav);
+      /* glisser à la souris */
+      var d = null;
+      piste.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse') return; d = { x: e.clientX, l: piste.scrollLeft, on: false }; });
+      piste.addEventListener('pointermove', function (e) { if (!d) return; var dx = e.clientX - d.x; if (!d.on && Math.abs(dx) > 5) { d.on = true; piste.classList.add('is-glisse'); try { piste.setPointerCapture(e.pointerId); } catch (_) {} } if (d.on) piste.scrollLeft = d.l - dx; });
+      function fini() { if (d && d.on) { piste.classList.remove('is-glisse'); piste.scrollTo({ left: Math.round(piste.scrollLeft / (pas() || 1)) * pas(), behavior: 'smooth' }); } d = null; }
+      piste.addEventListener('pointerup', fini); piste.addEventListener('pointercancel', fini);
+    });
     /* rangée de plusieurs images : même hauteur, bords alignés, rien n'est rogné */
     [].forEach.call(media.querySelectorAll('.fiche__row:not(.fiche__row--5) img'), function (im) {
       function regler() { if (im.naturalWidth) im.style.flexGrow = im.naturalWidth / im.naturalHeight; }
