@@ -145,7 +145,7 @@
     var list = (d.imgs || []).filter(Boolean), h;
     function frame(inner) { return '<div class="duo__scr">' + inner + '</div>'; }
     if (d.browser) {
-      h = '<p class="duo__aide"><i aria-hidden="true"></i><span class="duo__a1">Avec votre curseur, vous pouvez faire défiler les deux maquettes.</span><span class="duo__a2">Faites défiler la maquette du téléphone au doigt.</span></p><div class="duo"><div class="duo__win"><div class="duo__bar"><i></i><i></i><i></i></div>' + frame(list.map(function (s) { return '<img src="' + esc(s) + '" alt="' + esc(d.title) + ', version ordinateur">'; }).join('')) + '</div>' + (d.mobile ? '<div class="duo__phone">' + frame('<img src="' + esc(d.mobile) + '" alt="' + esc(d.title) + ', version mobile">') + '</div>' : '') + '</div>' + head;
+      h = '<p class="duo__aide"><i aria-hidden="true"></i><span class="duo__a1">Avec votre curseur, vous pouvez faire défiler les deux maquettes.</span><span class="duo__a2">Faites défiler les maquettes au doigt.</span></p><div class="duo"><div class="duo__win"><div class="duo__bar"><i></i><i></i><i></i></div>' + frame(list.map(function (s) { return '<img src="' + esc(s) + '" alt="' + esc(d.title) + ', version ordinateur">'; }).join('')) + '</div>' + (d.mobile ? '<div class="duo__phone">' + frame('<img src="' + esc(d.mobile) + '" alt="' + esc(d.title) + ', version mobile">') + '</div>' : '') + '</div>' + head;
       list = [];
     } else if ((d.flip && d.flip.pages) || (d.book && d.book.length)) {
       h = '<div class="livre" id="pjViewer"><div id="pjImgs" hidden></div></div>' + head; list = []; d.mockup = null;
