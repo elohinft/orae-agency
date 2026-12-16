@@ -145,7 +145,7 @@
     var list = (d.imgs || []).filter(Boolean), h;
     function frame(inner) { return '<div class="duo__scr">' + inner + '</div>'; }
     if (d.browser) {
-      h = '<div class="duo"><div class="duo__win"><div class="duo__bar"><i></i><i></i><i></i></div>' + frame(list.map(function (s) { return '<img src="' + esc(s) + '" alt="' + esc(d.title) + ', version ordinateur">'; }).join('')) + '</div>' + (d.mobile ? '<div class="duo__phone">' + frame('<img src="' + esc(d.mobile) + '" alt="' + esc(d.title) + ', version mobile">') + '</div>' : '') + '</div>' + head;
+      h = '<p class="duo__aide"><i aria-hidden="true"></i><span class="duo__a1">Avec votre curseur, vous pouvez faire défiler les deux maquettes.</span><span class="duo__a2">Faites défiler la maquette du téléphone au doigt.</span></p><div class="duo"><div class="duo__win"><div class="duo__bar"><i></i><i></i><i></i></div>' + frame(list.map(function (s) { return '<img src="' + esc(s) + '" alt="' + esc(d.title) + ', version ordinateur">'; }).join('')) + '</div>' + (d.mobile ? '<div class="duo__phone">' + frame('<img src="' + esc(d.mobile) + '" alt="' + esc(d.title) + ', version mobile">') + '</div>' : '') + '</div>' + head;
       list = [];
     } else if ((d.flip && d.flip.pages) || (d.book && d.book.length)) {
       h = '<div class="livre" id="pjViewer"><div id="pjImgs" hidden></div></div>' + head; list = []; d.mockup = null;
@@ -163,7 +163,7 @@
     mettreEnPage(corps, media, d);
     depF.page.scrollTop = 0; titre.textContent = d.title; depF.ouvrir(false);
     clearTimeout(fermeture); fiche.classList.remove('is-closing'); fiche.hidden = false; fiche.scrollTop = 0; fiche.tabIndex = -1; fiche.focus({ preventScroll: true });
-    telephone();
+    telephone(); demoBureau();
     var film = corps.querySelector('.fiche__video'); if (film) { film.muted = true; if (!reduce) { var lecture = film.play(); if (lecture) lecture.catch(function () { film.controls = true; }); } }
     if (livre) Livre.ouvrir(d);
   });
@@ -204,11 +204,27 @@
       if (im.complete) regler(); else im.addEventListener('load', regler, { once: true });
     });
   }
+  /* version ordinateur d'un site : petite démonstration de quelques secondes (elle descend puis remonte), arrêtée dès qu'on la prend en main */
+  var demoRaf = 0, demoT = 0;
+  function demoStop() { cancelAnimationFrame(demoRaf); clearTimeout(demoT); }
+  function demoBureau() {
+    demoStop(); var sc = fiche.querySelector('.duo__win .duo__scr'); if (!sc || reduce || innerWidth <= 760) return;
+    var fin = false; ['pointerdown', 'wheel', 'touchstart', 'keydown'].forEach(function (ev) { sc.addEventListener(ev, function () { fin = true; demoStop(); }, { passive: true, once: true }); });
+    function ease(t) { return t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
+    function etape(t0, de, vers, dur, suite) {
+      function f(ts) { if (fin || fiche.hidden) return; var t = Math.min((ts - t0) / dur, 1); sc.scrollTop = de + (vers - de) * ease(t); if (t < 1) demoRaf = requestAnimationFrame(f); else if (suite) suite(); }
+      demoRaf = requestAnimationFrame(f);
+    }
+    demoT = setTimeout(function () {
+      var max = Math.min(260, sc.scrollHeight - sc.clientHeight); if (max <= 0 || fin) return;
+      etape(performance.now(), 0, max, 1300, function () { demoT = setTimeout(function () { if (!fin) etape(performance.now(), max, 0, 1000); }, 350); });
+    }, 900);
+  }
   var fermeture = 0;
   function videoStop() { [].forEach.call(fiche.querySelectorAll('video'), function (v) { v.pause(); }); }
   function fermer() {
     if (fiche.hidden || fiche.classList.contains('is-closing')) return; phoneStop();
-    fiche.classList.add('is-closing');
+    demoStop(); fiche.classList.add('is-closing');
     fermeture = setTimeout(function () { fiche.classList.remove('is-closing'); fiche.hidden = true; videoStop(); Livre.stop(); if (lastCard) lastCard.focus({ preventScroll: true }); }, reduce ? 0 : 420);
   }
   /* mentions légales et confidentialité : même volet que les projets */
@@ -263,7 +279,16 @@
   (function () {
     var page = document.querySelector('[data-id="me-contacter"]'), c = page.querySelector('.grille'), x = c.getContext('2d'), T = 46, cases = {}, raf = 0, W = 0, H = 0;
     /* la grille est dessinée à la taille réelle du canevas : jamais étirée, même quand la barre du navigateur du téléphone apparaît ou disparaît */
-    function taille() { var d = window.devicePixelRatio || 1; W = c.clientWidth || page.clientWidth; H = c.clientHeight || page.clientHeight; T = W < 700 ? 32 : 46; cases = {}; c.width = Math.round(W * d); c.height = Math.round(H * d); x.setTransform(d, 0, 0, d, 0, 0); dessiner(); }
+    function taille() { var d = window.devicePixelRatio || 1; W = c.clientWidth || page.clientWidth; H = c.clientHeight || page.clientHeight; T = W < 700 ? 32 : 46; ajuster(); cases = {}; c.width = Math.round(W * d); c.height = Math.round(H * d); x.setTransform(d, 0, 0, d, 0, 0); dessiner(); poser(); }
+    /* les lignes du texte tombent sur celles de la grille : la case est réglée pour que l'interligne en vaille un nombre entier */
+    var svg = page.querySelector('.ct__c');
+    function ajuster() { svg.style.transform = ''; var w = svg.getBoundingClientRect().width; if (!w) return; var pas = w / 3000 * 215, k = Math.max(1, Math.round(pas / T)); T = pas / k; }
+    /* … et la ligne de base du premier texte se pose sur une ligne de la grille */
+    function poser() {
+      svg.style.transform = ''; var r = svg.getBoundingClientRect(), o = c.getBoundingClientRect(), s = r.width / 3000; if (!r.width) return;
+      var base = r.top - o.top + 160 * s, oy = (H % T) / 2, cible = oy + Math.round((base - oy) / T) * T;
+      svg.style.transform = 'translateY(' + (cible - base) + 'px)';
+    }
     function dessiner() {
       x.clearRect(0, 0, W, H);
       var ox = (W % T) / 2, oy = (H % T) / 2, reste = false;

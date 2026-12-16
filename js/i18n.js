@@ -91,6 +91,8 @@
     "Projets": "Projects",
     "Fermer": "Close",
     "Le projet": "The project",
+    "Avec votre curseur, vous pouvez faire défiler les deux maquettes.": "With your cursor, you can scroll both mockups.",
+    "Faites défiler la maquette du téléphone au doigt.": "Scroll the phone mockup with your finger.",
     "Replier": "Fold",
     "Studio de design indépendant": "Independent design studio",
     "STUDIO DE": "INDEPENDENT",
