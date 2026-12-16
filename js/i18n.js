@@ -99,6 +99,8 @@
     "Le design me passionne sous toutes ses formes : identité, print, web, interfaces, direction artistique. Autodidacte dans l’âme, j’ai besoin d’apprendre sans cesse, un nouvel outil, une nouvelle technique, jusqu’au code.": "I’m passionate about design in all its forms: identity, print, web, interfaces, art direction. Self-taught at heart, I need to keep learning, a new tool, a new technique, all the way to code.",
     "Diplômée d’un Master et major de promo en direction artistique et design graphique, j’ai 3 ans d’expérience en agence et je suis en freelance avec ORAE depuis 2026. Mon objectif : mettre mon regard et mon savoir-faire au service de vos projets de design, quels qu’ils soient.": "I hold a Master’s degree in art direction and graphic design, graduating top of my class. I have 3 years of agency experience and have been freelancing with ORAE since 2026. My goal: to bring my eye and skills to your design projects, whatever they may be.",
     "direction artistique": "art direction",
+    "directrice artistique": "art director",
+    "(designer graphique, UX/UI designer, illustratrice, identité, édition et print)": "(graphic designer, UX/UI designer, illustrator, identity, editorial and print)",
     "(identité, UX/UI, édition et print)": "(identity, UX/UI, editorial and print)",
     "me contacter": "get in touch",
     "© 2026, un studio de design indépendant": "© 2026, an independent design studio",
