@@ -393,3 +393,7 @@ html:not(.police) .hero svg, html:not(.police) .ct__c { visibility: hidden; }
 .ed__v .fiche__row:not(.fiche__row--5) img { flex: 1 1 0; min-width: 0; width: 0; height: auto; }
 .ed__v .fiche__row--5 { gap: var(--gap); margin-bottom: var(--gap); }
 @media (max-width: 600px) { .ed__v .fiche__row:not(.fiche__row--5) { flex-direction: column; } .ed__v .fiche__row:not(.fiche__row--5) img { width: 100%; flex: none; } }
+/* images, vidéos, visionneuses et maquettes : angles droits */
+.ap--flip, .fiche__video, .livre, .duo__win, .duo__phone, .duo__phone .duo__scr, .fiche .duo__phone, .fiche .duo__phone .duo__scr, .bk__page { border-radius: 0; }
+/* mobile : le titre du bandeau passe sur deux lignes au lieu d'être coupé */
+@media (max-width: 900px) { .fiche__titre { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.1; font-size: 15px; } }
