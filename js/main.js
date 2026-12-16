@@ -377,16 +377,7 @@
   (function () {
     var page = document.querySelector('[data-id="me-contacter"]'), c = page.querySelector('.grille'), x = c.getContext('2d'), T = 46, cases = {}, raf = 0, W = 0, H = 0;
     /* la grille est dessinée à la taille réelle du canevas : jamais étirée, même quand la barre du navigateur du téléphone apparaît ou disparaît */
-    function taille() { var d = window.devicePixelRatio || 1; W = c.clientWidth || page.clientWidth; H = c.clientHeight || page.clientHeight; T = W < 700 ? 32 : 46; ajuster(); cases = {}; c.width = Math.round(W * d); c.height = Math.round(H * d); x.setTransform(d, 0, 0, d, 0, 0); dessiner(); poser(); }
-    /* les lignes du texte tombent sur celles de la grille : la case est réglée pour que l'interligne en vaille un nombre entier */
-    var svg = page.querySelector('.ct__c');
-    function ajuster() { svg.style.transform = ''; var w = svg.getBoundingClientRect().width; if (!w) return; var pas = w / 3000 * 215, k = Math.max(1, Math.round(pas / T)); T = pas / k; }
-    /* … et la ligne de base du premier texte se pose sur une ligne de la grille */
-    function poser() {
-      svg.style.transform = ''; var r = svg.getBoundingClientRect(), o = c.getBoundingClientRect(), s = r.width / 3000; if (!r.width) return;
-      var base = r.top - o.top + 160 * s, oy = (H % T) / 2, cible = oy + Math.round((base - oy) / T) * T;
-      svg.style.transform = 'translateY(' + (cible - base) + 'px)';
-    }
+    function taille() { var d = window.devicePixelRatio || 1; W = c.clientWidth || page.clientWidth; H = c.clientHeight || page.clientHeight; T = W < 700 ? 32 : 46; cases = {}; c.width = Math.round(W * d); c.height = Math.round(H * d); x.setTransform(d, 0, 0, d, 0, 0); dessiner(); }
     function dessiner() {
       x.clearRect(0, 0, W, H);
       var ox = (W % T) / 2, oy = (H % T) / 2, reste = false;
