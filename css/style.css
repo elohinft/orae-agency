@@ -673,3 +673,9 @@ html:not(.police) .hero svg, html:not(.police) .ct__c { visibility: hidden; }
   .pj__fil sup { display: inline; position: relative; top: .22em; vertical-align: top; font-size: max(10px, .24em); font-weight: 400; letter-spacing: 0; line-height: 0; margin-left: .3em; margin-right: .1em; }
   .pj__fil sup::before, .pj__fil sup::after { content: none; }
 }
+
+/* desktop : la fiche projet monte du dessous, comme sur mobile (pas en pleine page) */
+@media (min-width: 901px) {
+  body.gal-mode .fiche:not(.is-legal) { inset: max(56px, 9vh) 0 0 0; box-shadow: 0 -18px 50px rgba(20, 22, 22, .22); animation: feuille .55s cubic-bezier(.2, .8, .2, 1) both; }
+  body.gal-mode .fiche:not(.is-legal).is-closing { animation: feuilleOut .42s cubic-bezier(.6, 0, .8, .4) both; }
+}
