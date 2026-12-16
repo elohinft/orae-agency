@@ -61,7 +61,6 @@
       });
     }, Promise.resolve());
   }
-  if (document.readyState === 'complete') setTimeout(prechargerFilms, 0); else window.addEventListener('load', prechargerFilms);
   function apStop() { clearInterval(apT); cancelAnimationFrame(apRaf); }
   function vivant() { return ids[cur] === 'mes-projets' && fiche.hidden && !document.hidden; }
   function cadence(ms, pas) { if (!reduce) apT = setInterval(function () { if (vivant()) pas(); }, ms); }
@@ -128,7 +127,33 @@
   grid.addEventListener('mouseover', function (e) { var c = e.target.closest('.pj__c'); if (c && c !== actif) montrer(c); });
   grid.addEventListener('focusin', function (e) { montrer(e.target.closest('.pj__c')); });
   apercu.addEventListener('click', function () { if (actif) actif.click(); });
-  setTimeout(function () { montrer(grid.firstElementChild); if (!tel.matches) P.forEach(function (p) { var i = new Image(); i.src = p.hd || p.src; }); }, 0);
+  /* chargement en douceur : l'accueil passe d'abord, puis les images des projets arrivent deux par deux, en arrière-plan */
+  var amorce = false;
+  function amorcer() { if (amorce) return; amorce = true; montrer(grid.firstElementChild); }
+  function apresAccueil(fn) {
+    var fait = false; function go() { if (fait) return; fait = true; setTimeout(fn, 800); }
+    if (window.collagePret) go(); else window.addEventListener('collage-pret', go, { once: true });
+    window.addEventListener('load', function () { setTimeout(go, 6000); });
+  }
+  function precharger(urls, simultanes) {
+    var file = urls.filter(function (u, i, t) { return u && t.indexOf(u) === i; }), actifs = 0;
+    return new Promise(function (fini) {
+      function suivant() {
+        if (!file.length) { if (!actifs) fini(); return; }
+        while (actifs < simultanes && file.length) { actifs++; (function (i) { i.onload = i.onerror = function () { actifs--; suivant(); }; i.src = file.shift(); })(new Image()); }
+      }
+      suivant();
+    });
+  }
+  function imagesDe(p) { return [p.hd || p.src].concat(p.d.imgs || [], p.d.mockup || []); }
+  apresAccueil(function () {
+    amorcer();
+    if (tel.matches || (navigator.connection && navigator.connection.saveData)) return;
+    precharger(P.map(function (p) { return p.hd || p.src; }), 2).then(prechargerFilms);
+  });
+  /* on devance le geste : dès qu'on touche ou survole un projet, ses visuels se chargent */
+  function devancer(e) { var c = e.target.closest('.pj__c'); if (c && P[+c.dataset.i]) precharger(imagesDe(P[+c.dataset.i]), 3); }
+  grid.addEventListener('pointerdown', devancer, { passive: true }); grid.addEventListener('touchstart', devancer, { passive: true });
   tel.addEventListener('change', function () { if (actif) montrer(actif); });
   function filtrer(g) {
     [].forEach.call(fil.children, function (b) { b.setAttribute('aria-pressed', b.dataset.g === g); });
@@ -161,6 +186,7 @@
     [].slice.call(corps.children).forEach(function (el) { if (el !== info) media.appendChild(el); });
     corps.appendChild(media); depF.page.innerHTML = '';
     mettreEnPage(corps, media, d);
+    [].slice.call(media.querySelectorAll('img')).slice(0, 3).forEach(function (im) { im.loading = 'eager'; });   /* les premiers visuels s'ouvrent tout de suite */
     depF.page.scrollTop = 0; titre.textContent = d.title; depF.ouvrir(false);
     clearTimeout(fermeture); fiche.classList.remove('is-closing'); fiche.hidden = false; fiche.scrollTop = 0; fiche.tabIndex = -1; fiche.focus({ preventScroll: true });
     telephone(); demoBureau();
@@ -328,7 +354,7 @@
       from.classList.add('is-moving'); from.style.transform = 'translateY(' + -dir * 100 + '%)'; to.style.transform = 'translateY(0)';
       done = setTimeout(function () { from.classList.remove('is-on', 'is-moving'); from.style.transform = ''; to.classList.remove('is-moving'); to.style.transform = ''; to.classList.add('is-on'); }, reduce ? 20 : 1150);
     } else to.classList.add('is-on');
-    cur = n;
+    cur = n; if (ids[n] === 'mes-projets') amorcer();
     to.querySelector('.scroll') && (to.querySelector('.scroll').scrollTop = 0);
     nav.classList.toggle('is-dark', n !== 0 && ids[n] !== 'me-contacter' );   /* logo et MENU clairs sur les fonds sombres */ document.querySelector('.ft').dataset.page = ids[n]; nav.classList.toggle('is-services', ids[n] === 'mes-services');
     [].forEach.call(document.querySelectorAll('.menu a'), function (a) { if (a.hash === '#' + ids[n]) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });

@@ -434,3 +434,5 @@ html:not(.police) .hero svg, html:not(.police) .ct__c { visibility: hidden; }
   .pj__fil button { font-size: clamp(11px, 3.45vw, 16px); letter-spacing: -.02em; }
   .pj__fil sup { margin-left: .15em; font-size: .6em; }
 }
+/* projets : les rubriques en rouge, pour les distinguer */
+.pj__fil button { color: var(--rouge); }

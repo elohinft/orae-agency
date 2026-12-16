@@ -3,7 +3,9 @@
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var IMGS = ['ostal-book','lueur-mockup','megaera-sceau','drop-3d','orae-mockup','breath-2','megaera-broderie','site-lumina','louis-book','drop-jean','poster05','megaera-gaufrage','orae-2','obscura','noir','drop-liquid','site-deco','orae-sticker'];
   var home = document.querySelector('.home'), bg = document.querySelector('.bg'), k = 0, cases = [], W = 0, H = 0, cols = 0, rangs = 0, t = 0;
-  var photos = IMGS.map(function (nom) { var i = new Image(); i.src = 'media/collage/' + nom + '.webp'; i.alt = ''; return i; });
+  /* les 4 premières seulement au départ : elles se partagent toute la bande passante ; les autres suivent dès que le mur peut démarrer */
+  var photos = IMGS.map(function (nom, n) { var i = new Image(); i.alt = ''; i.dataset.src = 'media/collage/' + nom + '.webp'; if (n < 4) i.src = i.dataset.src; return i; });
+  function suivantes() { photos.forEach(function (i) { if (!i.src) i.src = i.dataset.src; }); Promise.all(photos.map(function (i) { return i.decode().catch(function () {}); })).then(function () { window.collagePret = true; window.dispatchEvent(new Event('collage-pret')); }); }
   function alea(a, b) { return a + Math.random() * (b - a); }
   function melange(l) { for (var i = l.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = l[i]; l[i] = l[j]; l[j] = x; } return l; }
   function mesurer() { W = window.innerWidth; H = window.innerHeight; cols = W / H > 1.2 ? 4 : W / H > .75 ? 3 : 2; rangs = cols === 4 ? 2 : cols === 3 ? 3 : 4; cases = []; }
@@ -56,7 +58,7 @@
     for (var i = 0; i < cols * rangs * 2; i++) coller(false);
     if (!reduce) suite();
   }
-  var parti = false; function go() { if (!parti) { parti = true; demarrer(); } }
+  var parti = false; function go() { if (!parti) { parti = true; suivantes(); demarrer(); } }
   Promise.all(photos.slice(0, 4).map(function (i) { return i.decode(); })).then(go, go);
   setTimeout(go, 1500);
   var attente = 0, avant = window.innerWidth;
