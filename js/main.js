@@ -159,7 +159,9 @@
     /* visuels et animations d'un côté, texte et infos de l'autre */
     var info = corps.querySelector('.fiche__head'), media = document.createElement('div'); media.className = 'fiche__media';
     [].slice.call(corps.children).forEach(function (el) { if (el !== info) media.appendChild(el); });
-    corps.appendChild(media); depF.page.innerHTML = ''; depF.page.appendChild(info); depF.page.scrollTop = 0; titre.textContent = d.title; depF.ouvrir(false);
+    corps.appendChild(media); depF.page.innerHTML = '';
+    mettreEnPage(corps, media, d);
+    depF.page.scrollTop = 0; titre.textContent = d.title; depF.ouvrir(false);
     clearTimeout(fermeture); fiche.classList.remove('is-closing'); fiche.hidden = false; fiche.scrollTop = 0; fiche.tabIndex = -1; fiche.focus({ preventScroll: true });
     telephone();
     var film = corps.querySelector('.fiche__video'); if (film) { film.muted = true; if (!reduce) { var lecture = film.play(); if (lecture) lecture.catch(function () { film.controls = true; }); } }
@@ -189,6 +191,18 @@
     }
     function go() { phT = setTimeout(function () { phRaf = requestAnimationFrame(step); }, 500); }
     if (im.complete) go(); else im.addEventListener('load', go, { once: true });
+  }
+  /* fiche projet : le titre est dans le bandeau, puis le texte en petit, les infos en lignes régulières, puis les visuels */
+  function mettreEnPage(corps, media, d) {
+    function li(l, v) { return v ? '<div class="ed__r"><dt>' + l + '</dt><dd>' + v + '</dd></div>' : ''; }
+    var meta = '<dl class="ed__meta">' + li('Type', esc(d.type)) + li('Missions', (d.items || []).map(esc).join('<br>')) + li('Outils', esc(d.tools || '')) + li('Format', esc(d.format || '')) + '</dl>';
+    corps.innerHTML = '<div class="ed"><p class="ed__txt">' + esc(d.desc || '') + '</p>' + meta + '<div class="ed__v"></div></div>';
+    corps.querySelector('.ed__v').appendChild(media);
+    /* rangée de plusieurs images : même hauteur, bords alignés, rien n'est rogné */
+    [].forEach.call(media.querySelectorAll('.fiche__row:not(.fiche__row--5) img'), function (im) {
+      function regler() { if (im.naturalWidth) im.style.flexGrow = im.naturalWidth / im.naturalHeight; }
+      if (im.complete) regler(); else im.addEventListener('load', regler, { once: true });
+    });
   }
   var fermeture = 0;
   function videoStop() { [].forEach.call(fiche.querySelectorAll('video'), function (v) { v.pause(); }); }

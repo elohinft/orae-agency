@@ -376,3 +376,20 @@ html:not(.police) .hero svg, html:not(.police) .ct__c { visibility: hidden; }
 .dep__onglet { animation: ongletAppel 5s ease-in-out 1.5s infinite; }
 .is-deplie .dep__onglet, .dep__onglet:hover, .dep__onglet:focus-visible { animation: none; }
 @media (prefers-reduced-motion: reduce) { .dep__onglet { animation: none; } }
+
+/* ---------- fiche projet : texte en petit, infos en lignes régulières, puis les visuels ---------- */
+.tiroir { display: none !important; }
+.ed { padding-bottom: 12px; }
+.ed__txt { margin: 6px 0 clamp(18px, 3vh, 28px); max-width: 34em; font-size: clamp(13px, .95vw, 16px); line-height: 1.35; white-space: pre-line; }
+.ed__meta { margin-bottom: clamp(28px, 5vh, 56px); font-size: clamp(12px, .85vw, 15px); line-height: 1.35; border-top: 1px solid rgba(20,22,22,.3); }
+.ed__r { display: grid; grid-template-columns: minmax(90px, 1fr) 3fr; column-gap: 16px; padding: 7px 0; border-bottom: 1px solid rgba(20,22,22,.3); }
+.ed__r dt { font-weight: 400; color: rgba(20,22,22,.5); }
+.ed__r dd { margin: 0; }
+/* visuels : tous alignés sur la même colonne, mêmes espaces */
+.ed__v { --gap: 14px; }
+.ed__v .fiche__img, .ed__v .fiche__img.is-wide { width: 100%; max-width: none; margin: 0 0 var(--gap); }
+.ed__v .fiche__video { width: 100%; max-width: none; margin: 0 0 var(--gap); }
+.ed__v .fiche__row:not(.fiche__row--5) { display: flex; gap: var(--gap); align-items: flex-start; margin-bottom: var(--gap); }
+.ed__v .fiche__row:not(.fiche__row--5) img { flex: 1 1 0; min-width: 0; width: 0; height: auto; }
+.ed__v .fiche__row--5 { gap: var(--gap); margin-bottom: var(--gap); }
+@media (max-width: 600px) { .ed__v .fiche__row:not(.fiche__row--5) { flex-direction: column; } .ed__v .fiche__row:not(.fiche__row--5) img { width: 100%; flex: none; } }
