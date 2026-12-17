@@ -36,9 +36,13 @@
   function pad(n) { return (n < 10 ? '0' : '') + n; }
 
   /* les projets du filtre choisi, chacun une seule fois */
+  /* l'ordre des projets est tiré au hasard à chaque visite (et à chaque changement de rubrique) */
+  var ordre = [];
+  function melanger() { ordre = P.map(function (_, i) { return i; }); for (var k = ordre.length - 1; k > 0; k--) { var r = Math.floor(Math.random() * (k + 1)), t = ordre[k]; ordre[k] = ordre[r]; ordre[r] = t; } }
+  melanger();
   function pool() {
     var b = fil.querySelector('[aria-pressed="true"]'), g = b ? b.dataset.g : 'all', out = [];
-    P.forEach(function (p, i) { if (g === 'all' || p.g === g) out.push(i); });
+    ordre.forEach(function (i) { if (g === 'all' || P[i].g === g) out.push(i); });
     return out;
   }
   /* proportions réelles de chaque visuel, pour que le cadre épouse l'image */
@@ -160,7 +164,7 @@
     if (!reduce) minuterie = setInterval(echanger, 6500);
   }).observe(fiche, { attributes: true, attributeFilter: ['hidden', 'class'] });
 
-  fil.addEventListener('click', function () { setTimeout(function () { if (!ouvert) creer(); }, 0); });
+  fil.addEventListener('click', function () { melanger(); setTimeout(function () { if (!ouvert) creer(); }, 0); });
   var t; function relancer() { clearTimeout(t); t = setTimeout(function () { if (!ouvert) creer(); }, 150); }
   window.addEventListener('resize', relancer);
   if (window.ResizeObserver) new ResizeObserver(relancer).observe(gal);

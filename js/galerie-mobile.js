@@ -16,10 +16,14 @@
   var zoom = null;
 
   function tmp0(h) { var d = document.createElement('div'); d.innerHTML = h; return d; }
+  /* l'ordre des projets est tiré au hasard à chaque visite (et à chaque changement de rubrique) */
+  var ordre = [];
+  function melanger() { ordre = P.map(function (_, i) { return i; }); for (var k = ordre.length - 1; k > 0; k--) { var r = Math.floor(Math.random() * (k + 1)), t = ordre[k]; ordre[k] = ordre[r]; ordre[r] = t; } }
+  melanger();
   function creer() {
     var b = fil.querySelector('[aria-pressed="true"]'), g = b ? b.dataset.g : 'all', html = '';
-    P.forEach(function (p, i) {
-      if (g !== 'all' && p.g !== g) return;
+    ordre.forEach(function (i) {
+      var p = P[i]; if (g !== 'all' && p.g !== g) return;
       var soon = p.d && p.d.soon;
       html += '<button type="button" class="galm__c' + (soon ? ' is-soon' : '') + '" data-i="' + i + '"' + (soon ? ' disabled' : '') + ' aria-label="' + esc(nom(p)) + '"><img src="' + esc(vis(i)) + '" alt="" loading="lazy" decoding="async"><span>' + esc(nom(p)) + '</span></button>';
     });
@@ -40,6 +44,6 @@
     /* sur téléphone : pas d'animation, la page projet s'ouvre directement */
     boutons[+c.dataset.i].click();
   });
-  fil.addEventListener('click', function () { setTimeout(creer, 0); });
+  fil.addEventListener('click', function () { melanger(); setTimeout(creer, 0); });
   creer();
 })();

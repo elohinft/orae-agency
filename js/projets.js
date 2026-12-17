@@ -268,7 +268,7 @@ window.PROJETS = [
     "d": {
       "title": "Compagnie Megaera",
       "type": "Identité visuelle · Compagnie de théâtre",
-      "desc": "La Compagnie Megaera est une compagnie de théâtre basée à Montpellier, portée par Noémie Nicoloso, comédienne et metteuse en scène. Son nom renvoie à Mégère, l’une des trois Érinyes, figure vengeresse qui punit les trahisons et les injustices. Ses créations explorent les violences sociales et intimes inscrites dans le corps des femmes, la métamorphose comme moyen de survie et la transformation par l’épreuve.\n\nLa cliente tenait à un logo explicite, artistique et parlant, avec un côté authentique, fait main. Nous avons exploré plusieurs pistes graphiques avant de nous mettre d’accord sur celle-ci : « Compagnie » en capitales à empattements, posé sur « Megaera » aux courbes liées, comme tracées d’un seul geste, dont naît le monogramme. Le détail le plus important : la forme du M dessine un serpent dont on distingue la tête, un clin d’œil à l’animal qui représente Megaera. Le noir et le blanc laissent parler les photos des spectacles ; le rouge, féminité et colère, les relève.",
+      "desc": "Compagnie de théâtre montpelliéraine portée par Noémie Nicoloso, qui explore les violences sociales et intimes inscrites dans le corps des femmes. Le logo associe « Compagnie » en capitales à empattements à « Megaera » aux courbes liées, tracées d’un seul geste : la forme du M dessine un serpent, clin d’œil à l’animal qui représente Megaera. Le noir et le blanc laissent parler les photos, le rouge dit la féminité et la colère.",
       "items": [
         "Identité visuelle",
         "Logo",
