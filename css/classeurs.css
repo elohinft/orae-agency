@@ -190,3 +190,13 @@ body.cl-on .fiche.cl-vue .dos .carton{padding:clamp(28px,3vw,52px) calc(var(--o)
  body.cl-on .cl .pile .couverture{height:196px!important}
  body.cl-on .cl .pile .carton::before{opacity:.85;background:linear-gradient(transparent 22px,rgba(255,255,255,.55) 23px,transparent 30px),linear-gradient(115deg,rgba(255,255,255,.28) 0,transparent 38%,rgba(255,255,255,.18) 62%,transparent 80%),url(../media/classeurs/film.png) right var(--dy,0px)/420px 1200px}
 }
+
+/* bouton de retour : texte sur ordinateur, simple flèche au-dessus de la carte sur mobile (un long titre d'étiquette ne passe plus dessous) */
+body.cl-on .fiche.cl-vue .fiche__bar .cl-fleche{display:none}
+@media (max-width:800px){
+ body.cl-on .fiche.cl-vue .dos{margin-top:58px}
+ body.cl-on .fiche.cl-vue:not(.is-legal) .fiche__bar{left:0;right:auto;top:0;width:auto;height:58px;padding:0 10px;display:flex;align-items:center;background:none}
+ body.cl-on .fiche.cl-vue:not(.is-legal) .fiche__bar button{color:#141616!important;opacity:1!important;width:44px;height:44px;display:flex;align-items:center;justify-content:center}
+ body.cl-on .fiche.cl-vue .fiche__bar .cl-lib{display:none}
+ body.cl-on .fiche.cl-vue .fiche__bar .cl-fleche{display:block}
+}

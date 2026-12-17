@@ -159,7 +159,8 @@
       });
       ed.appendChild(bas);
     }
-    var fermer = fiche.querySelector('.fiche__bar button'); if (fermer) fermer.textContent = M ? 'Fermer ×' : '← Tous les projets';
+    var fermer = fiche.querySelector('.fiche__bar button');
+    if (fermer) { fermer.innerHTML = '<svg class="cl-fleche" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></svg><span class="cl-lib">← Tous les projets</span>'; fermer.setAttribute('aria-label', 'Retour à tous les projets'); }
     /* « Rejouer » : une simple flèche ronde au centre de la vidéo, visible seulement quand elle est finie */
     var rev = planche.querySelector('.fiche__revoir'), vid = intro && intro.querySelector('video');
     if (rev) { var sp = rev.querySelector('span'); if (sp) sp.textContent = 'Rejouer'; rev.setAttribute('aria-label', 'Rejouer la vidéo');
@@ -179,7 +180,10 @@
   function tailler() {
     var dos = fiche.querySelector('.dos'); if (!dos || fiche.hidden) return;
     var c = dos.querySelector('.carton'), l = dos.querySelector('.languette'), o = O, W = dos.clientWidth, H = dos.clientHeight, x = W - o, y = M ? 40 : 96;
-    if (M) { var T = 26, X = 14, w = Math.ceil(l.firstElementChild.offsetWidth) + 44; l.style.left = X + 'px'; l.style.width = w + 'px';
+    if (M) { var T = 26, X = 14, sp = l.firstElementChild;
+      sp.style.fontSize = ''; var dispo = W - 2 * X - 44, lg = sp.offsetWidth;   /* un long titre rétrécit pour rester entier sur l'étiquette */
+      if (lg > dispo) sp.style.fontSize = Math.max(8, parseFloat(getComputedStyle(sp).fontSize) * dispo / lg) + 'px';
+      var w = Math.ceil(sp.offsetWidth) + 44; l.style.left = X + 'px'; l.style.width = w + 'px';
       c.style.clipPath = "path('M 0 " + (T + 6) + ' Q 0 ' + T + ' 6 ' + T + ' H ' + X + ' C ' + (X + 9) + ' ' + T + ' ' + (X + 7) + ' 0 ' + (X + 18) + ' 0 H ' + (X + w - 18) + ' C ' + (X + w - 7) + ' 0 ' + (X + w - 9) + ' ' + T + ' ' + (X + w) + ' ' + T + ' H ' + (W - 6) + ' Q ' + W + ' ' + T + ' ' + W + ' ' + (T + 6) + ' V ' + H + " H 0 Z')"; return; }
     var h = Math.min(l.firstElementChild.offsetWidth + 56, H - y - 20);
     l.style.top = y + 'px'; l.style.height = h + 'px';
