@@ -152,25 +152,30 @@
     var planche = dos.querySelector('.planche'); dos.querySelector('.languette span').textContent = 'Projet_' + num(k) + ' // ' + r[2];
     var lgt = dos.querySelector('.languette'); lgt.insertAdjacentHTML('afterbegin', '<svg class="cl-fl" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>');
     if (intro) planche.appendChild(intro); if (ev) planche.appendChild(ev);
-    /* books : un carrousel des pages séparées sous le livre à feuilleter */
-    var dP = P[idx[r[0]]].d, pages = (dP.flip && dP.flip.pages) || dP.book || [];
+    /* books : toutes les pages d'un coup, en petit, sous le livre qui tourne seul ; clic ou survol = agrandi */
+    var dP = P[idx[r[0]]].d, pages = (dP.flip && dP.flip.pages) || dP.book || [], land = !!dP.book;
     if (pages.length > 1 && planche.querySelector('.livre')) {
-      var cp = document.createElement('div'); cp.className = 'cl-pages'; cp.setAttribute('aria-label', 'Pages du book');
-      var pi = document.createElement('div'); pi.className = 'cl-pages__piste'; pi.tabIndex = 0;
+      var cp = document.createElement('div'); cp.className = 'cl-pages ' + (land ? 'cl-pages--land' : 'cl-pages--port'); cp.setAttribute('aria-label', 'Pages du book');
+      var pi = document.createElement('div'); pi.className = 'cl-pages__grille';
       pages.forEach(function (u, q) { var im = document.createElement('img'); im.src = u; im.alt = dP.title + ', page ' + (q + 1); im.loading = 'lazy'; im.decoding = 'async'; im.draggable = false; pi.appendChild(im); });
-      var gx = null;   /* glisser à la souris */
-      var ind = document.createElement('p'); ind.className = 'cl-pages__ind'; ind.innerHTML = '<span>Glisser pour parcourir les ' + pages.length + ' pages</span><svg viewBox="0 0 24 12" width="22" height="11" aria-hidden="true"><path d="M1 6h21M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
-      cp.appendChild(pi); cp.appendChild(ind); planche.appendChild(cp);
-      /* survol : la page s'affiche en grand */
-      if (matchMedia('(hover:hover)').matches) {
-        var zm = document.createElement('div'); zm.className = 'cl-zoom'; var zi = document.createElement('img'); zm.appendChild(zi); planche.appendChild(zm);
-        pi.addEventListener('pointerover', function (e) { var t = e.target; if (t.tagName !== 'IMG' || gx && gx.on) return; zi.src = t.currentSrc || t.src; zm.classList.add('on'); });
+      cp.appendChild(pi); planche.appendChild(cp);
+      var zm = document.createElement('div'); zm.className = 'cl-zoom'; var zi = document.createElement('img'); zm.appendChild(zi); planche.appendChild(zm);
+      var survol = matchMedia('(hover:hover)').matches;
+      if (survol) {
+        pi.addEventListener('pointerover', function (e) { if (e.target.tagName !== 'IMG') return; zi.src = e.target.currentSrc || e.target.src; zm.classList.add('on'); });
         pi.addEventListener('pointerout', function (e) { if (e.target.tagName === 'IMG') zm.classList.remove('on'); });
-        pi.addEventListener('pointerdown', function () { zm.classList.remove('on'); });
+      } else {
+        pi.addEventListener('click', function (e) { if (e.target.tagName !== 'IMG') return; zi.src = e.target.currentSrc || e.target.src; zm.classList.add('on'); });
+        zm.addEventListener('click', function () { zm.classList.remove('on'); });
       }
-      pi.addEventListener('pointerdown', function (e) { if (e.pointerType === 'mouse') gx = { x: e.clientX, l: pi.scrollLeft, on: false }; });
-      pi.addEventListener('pointermove', function (e) { if (!gx) return; var dx = e.clientX - gx.x; if (!gx.on && Math.abs(dx) > 5) { gx.on = true; pi.classList.add('is-glisse'); try { pi.setPointerCapture(e.pointerId); } catch (_) {} } if (gx.on) pi.scrollLeft = gx.l - dx; });
-      var fgx = function () { gx = null; pi.classList.remove('is-glisse'); }; pi.addEventListener('pointerup', fgx); pi.addEventListener('pointercancel', fgx);
+    }
+    /* livre à feuilleter (Camille) : il tourne seul jusqu'à ce qu'on y touche */
+    var bkN = planche.querySelector('#bkNext');
+    if (bkN && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
+      var tb = 0, arret = function () { clearInterval(tb); };
+      tb = setInterval(function () { if (!bkN.isConnected || fiche.hidden) return arret(); bkN.click(); }, 2400);
+      ['pointerdown', 'touchstart', 'keydown'].forEach(function (ev) { planche.querySelector('.livre').addEventListener(ev, arret, { passive: true, once: true }); });
+      new MutationObserver(function () { if (fiche.hidden) arret(); }).observe(fiche, { attributes: true, attributeFilter: ['hidden'] });
     }
     /* mobile : la fenêtre ordinateur défile toute seule dans un cadre court, comme le téléphone */
     var sw = M && planche.querySelector('.duo__win .duo__scr');

@@ -317,3 +317,23 @@ body.cl-on .fiche.cl-vue .cl-bas .cl-prec svg{transform:scaleX(-1)}
 body.cl-on .fiche.cl-vue .planche .bk__stage{width:calc(100% - 28px)!important;max-width:none!important;margin:18px 14px 0!important}
 body.cl-on .fiche.cl-vue .planche .livre .bk{max-width:none!important}
 body.cl-on .fiche.cl-vue.pj--book .planche .livre{height:auto!important;min-height:0!important;padding-bottom:6px}
+
+/* pages du book : toutes visibles d'un coup, petites, à la largeur du livre */
+body.cl-on .fiche.cl-vue .cl-pages{margin:12px 14px 0}
+body.cl-on .fiche.cl-vue .cl-pages__grille{display:grid;gap:5px;overflow:visible}
+body.cl-on .fiche.cl-vue .cl-pages--land .cl-pages__grille{grid-template-columns:repeat(6,minmax(0,1fr))}
+body.cl-on .fiche.cl-vue .cl-pages--port .cl-pages__grille{grid-template-columns:repeat(10,minmax(0,1fr))}
+body.cl-on .fiche.cl-vue .cl-pages__grille img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block;cursor:zoom-in;outline:1px solid rgba(255,255,255,.12);-webkit-user-drag:none}
+body.cl-on .fiche.cl-vue .cl-pages--port .cl-pages__grille img{aspect-ratio:1/1.414}
+@media (max-width:800px){
+ body.cl-on .fiche.cl-vue .cl-pages--land .cl-pages__grille{grid-template-columns:repeat(4,minmax(0,1fr))}
+ body.cl-on .fiche.cl-vue .cl-pages--port .cl-pages__grille{grid-template-columns:repeat(6,minmax(0,1fr))}
+}
+@media (hover:none){body.cl-on .fiche.cl-vue .cl-zoom.on{pointer-events:auto;cursor:zoom-out}}
+body.cl-on .fiche.cl-vue .cl-pages__ind{display:none}
+/* livre (Camille) : petites flèches à côté du compteur, pas d'indication */
+body.cl-on .fiche.cl-vue .bk__hint{display:none}
+body.cl-on .fiche.cl-vue .bk__ctrl{gap:8px}
+body.cl-on .fiche.cl-vue .bk__btn{width:24px;height:24px;border:0!important;background:none!important;color:#F4F4F1!important}
+body.cl-on .fiche.cl-vue .bk__btn svg{width:13px;height:13px}
+body.cl-on .fiche.cl-vue .bk__n{color:#F4F4F1;min-width:52px}
