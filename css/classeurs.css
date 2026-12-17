@@ -73,7 +73,7 @@
 :is(.cl,.fiche.cl-vue) .pile .languette{top:0;right:auto;height:22px;width:auto}
 :is(.cl,.fiche.cl-vue) .pile .languette span{position:static;transform:none;font-size:10px!important;letter-spacing:.05em}
 :is(.cl,.fiche.cl-vue) .couverture{height:142px!important;margin-top:0}
-:is(.cl,.fiche.cl-vue) .couverture .titre{transform:none;top:32px;left:16px!important}
+:is(.cl,.fiche.cl-vue) .couverture .titre{transform:none;top:46px;left:16px!important}
 :is(.cl,.fiche.cl-vue) .couverture .plume{transform:none}
 :is(.cl,.fiche.cl-vue) .couverture .sous,:is(.cl,.fiche.cl-vue) .couverture .ref{display:none}
 }
@@ -187,7 +187,7 @@ body.cl-on .fiche.cl-vue .dos .carton{padding:clamp(28px,3vw,52px) calc(var(--o)
 
 /* mobile : couverture plus haute pour que « Projets » ne soit plus coupé ; pochette plastique plus visible */
 @media (max-width:800px){
- body.cl-on .cl .pile .couverture{height:164px!important}
+ body.cl-on .cl .pile .couverture{height:178px!important}
  body.cl-on .cl .pile .carton::before{opacity:.85;background:linear-gradient(transparent 22px,rgba(255,255,255,.55) 23px,transparent 30px),linear-gradient(115deg,rgba(255,255,255,.28) 0,transparent 38%,rgba(255,255,255,.18) 62%,transparent 80%),url(../media/classeurs/film.png) right var(--dy,0px)/420px 1200px}
 }
 
@@ -312,3 +312,8 @@ body.cl-on .fiche.cl-vue .cl-bas .cl-prec svg{transform:scaleX(-1)}
 
 /* « 2025-2026 » passe sous le calque comme le reste de la couverture */
 .cl .couverture .languette span{opacity:.62;filter:blur(.25px)}
+
+/* book à feuilleter (Camille) : la page est centrée et à la même largeur que le carrousel dessous */
+body.cl-on .fiche.cl-vue .planche .bk__stage{width:calc(100% - 28px)!important;max-width:none!important;margin:18px 14px 0!important}
+body.cl-on .fiche.cl-vue .planche .livre .bk{max-width:none!important}
+body.cl-on .fiche.cl-vue.pj--book .planche .livre{height:auto!important;min-height:0!important;padding-bottom:6px}
