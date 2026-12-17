@@ -92,7 +92,7 @@
 .pj.has-cl{position:static}
 .pj.has-cl>.pj__fil,.pj.has-cl>.pj__corps,.pj.has-cl>.gal,.pj.has-cl>.galm{display:none!important}
 [data-id="mes-projets"] .scroll{bottom:0;overflow:hidden}
-.ft[data-page="mes-projets"]{background:rgba(20,22,22,.55);color:#fff}
+@media (max-width:800px){[data-id="mes-projets"] .scroll{bottom:var(--foot)}}
 .cl .cl-fil{padding-top:clamp(8px,2vh,24px)}
 .cl .feuille.is-soon .carton{cursor:default}
 .cl .carton:focus-visible{outline:2px solid #000;outline-offset:-4px}
@@ -175,3 +175,10 @@ body.cl-on .fiche.cl-vue .dos .carton{padding:clamp(28px,3vw,52px) calc(var(--o)
 @media (max-width:800px){body.cl-on .fiche.cl-vue .dos .carton{padding:46px 18px 22px}}
 
 .cl-ferme{cursor:pointer}
+
+/* les titres restent nets : l'étiquette passe au-dessus de la pochette, et un peu plus grande sur mobile */
+:is(.cl,.fiche.cl-vue) .languette{z-index:5}
+@media (max-width:800px){
+ .cl .pile .languette span{font-size:12px!important;font-weight:600!important}
+ body.cl-on .fiche.cl-vue .dos .languette span{font-size:12px;font-weight:600}
+}
