@@ -174,3 +174,5 @@ body.cl-on .fiche.cl-vue .planche .fiche__revoir svg path{stroke-width:2}
 /* de l'air entre le contenu et le bord du classeur */
 body.cl-on .fiche.cl-vue .dos .carton{padding:clamp(28px,3vw,52px) calc(var(--o) + clamp(20px,2.2vw,36px)) clamp(28px,3vw,52px) clamp(28px,3vw,52px)}
 @media (max-width:800px){body.cl-on .fiche.cl-vue .dos .carton{padding:46px 18px 22px}}
+
+.cl-ferme{cursor:pointer}

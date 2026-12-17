@@ -158,6 +158,9 @@
     var rev = planche.querySelector('.fiche__revoir'), vid = intro && intro.querySelector('video');
     if (rev) { var sp = rev.querySelector('span'); if (sp) sp.textContent = 'Rejouer'; rev.setAttribute('aria-label', 'Rejouer la vidéo');
       if (vid) { var fin = function (oui) { rev.classList.toggle('is-fin', oui); }; fin(vid.ended); vid.addEventListener('ended', function () { fin(true); }); vid.addEventListener('play', function () { fin(false); }); } }
+    /* un clic sur l'étiquette du classeur ouvert ou sur le titre referme le projet */
+    var retour = function () { var b = fiche.querySelector('.fiche__bar button'); if (b) b.click(); };
+    [dos.querySelector('.languette'), tete.querySelector('h2')].forEach(function (el) { el.classList.add('cl-ferme'); el.addEventListener('click', retour); });
     fiche.classList.add('cl-pret');
     tailler();
     if (sens && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
