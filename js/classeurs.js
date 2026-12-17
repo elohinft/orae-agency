@@ -148,6 +148,7 @@
     var dos = document.createElement('div'); dos.className = 'dos clair'; dos.style.setProperty('--o', O + 'px'); dos.style.setProperty('--p', 'url("' + new URL(DIR + 'grain-0.jpg', document.baseURI).href + '")');
     dos.innerHTML = '<div class="carton"><div class="planche"></div><div class="languette"><span class="encre"></span></div></div>';
     var planche = dos.querySelector('.planche'); dos.querySelector('.languette span').textContent = 'Projet_' + num(k) + ' // ' + r[2];
+    var lgt = dos.querySelector('.languette'); lgt.insertAdjacentHTML('afterbegin', '<svg class="cl-fl" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>');
     if (intro) planche.appendChild(intro); if (ev) planche.appendChild(ev);
     /* books : un carrousel des pages séparées sous le livre à feuilleter */
     var dP = P[idx[r[0]]].d, pages = (dP.flip && dP.flip.pages) || dP.book || [];
@@ -216,12 +217,12 @@
   function tailler() {
     var dos = fiche.querySelector('.dos'); if (!dos || fiche.hidden) return;
     var c = dos.querySelector('.carton'), l = dos.querySelector('.languette'), o = O, W = dos.clientWidth, H = dos.clientHeight, x = W - o, y = M ? 40 : 96;
-    if (M) { var T = 26, X = 14, sp = l.firstElementChild;
-      sp.style.fontSize = ''; var dispo = W - 2 * X - 44, lg = sp.offsetWidth;   /* un long titre rétrécit pour rester entier sur l'étiquette */
+    if (M) { var T = 26, X = 14, sp = l.querySelector('span');
+      sp.style.fontSize = ''; var dispo = W - 2 * X - 44 - 22, lg = sp.offsetWidth;   /* un long titre rétrécit pour rester entier sur l'étiquette */
       if (lg > dispo) sp.style.fontSize = Math.max(8, parseFloat(getComputedStyle(sp).fontSize) * dispo / lg) + 'px';
-      var w = Math.ceil(sp.offsetWidth) + 44; l.style.left = X + 'px'; l.style.width = w + 'px';
+      var w = Math.ceil(sp.offsetWidth) + 44 + 22; l.style.left = X + 'px'; l.style.width = w + 'px';
       c.style.clipPath = "path('M 0 " + (T + 6) + ' Q 0 ' + T + ' 6 ' + T + ' H ' + X + ' C ' + (X + 9) + ' ' + T + ' ' + (X + 7) + ' 0 ' + (X + 18) + ' 0 H ' + (X + w - 18) + ' C ' + (X + w - 7) + ' 0 ' + (X + w - 9) + ' ' + T + ' ' + (X + w) + ' ' + T + ' H ' + (W - 6) + ' Q ' + W + ' ' + T + ' ' + W + ' ' + (T + 6) + ' V ' + H + " H 0 Z')"; return; }
-    var h = Math.min(l.firstElementChild.offsetWidth + 56, H - y - 20);
+    var h = Math.min(l.querySelector('span').offsetWidth + 56, H - y - 20);
     /* l'étiquette reste en place à l'écran quand on fait défiler le projet */
     var dec = Math.max(0, Math.min(fiche.scrollTop, H - y - h - 20)); y += dec;
     l.style.top = y + 'px'; l.style.height = h + 'px';

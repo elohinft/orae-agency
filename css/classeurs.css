@@ -279,3 +279,14 @@ body.cl-on .fiche.cl-vue .cl-bas button{width:46px!important;height:46px!importa
 body.cl-on .fiche.cl-vue .cl-bas .cl-prec svg{transform:scaleX(-1)}
 
 body.cl-on .fiche.cl-vue:not(.is-legal) .ed .cl-bas button{width:46px!important;height:46px!important;border:1.5px solid #141616!important;border-radius:50%!important;background:none!important;padding:0!important}
+
+/* pas de « Projet_NN » au-dessus du titre */
+body.cl-on .fiche.cl-vue .cl-num{display:none}
+.cl-fl{display:none}
+@media (max-width:800px){
+ /* la flèche de retour est intégrée à l'étiquette du classeur */
+ body.cl-on .fiche.cl-vue:not(.is-legal) .fiche__bar{display:none!important}
+ body.cl-on .fiche.cl-vue .dos{margin-top:14px!important}
+ body.cl-on .fiche.cl-vue .dos .languette .cl-fl{display:block;position:absolute;left:20px;top:5px;color:#F4F4F1}
+ body.cl-on .fiche.cl-vue .dos .languette span{display:inline-block;margin-left:22px}
+}
