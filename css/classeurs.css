@@ -349,9 +349,9 @@ body.cl-on .fiche.cl-vue .cl-pages__ligne img{flex:none;width:calc((100% - 5px*(
 
 /* mobile : maquette web au format ordinateur, le téléphone posé en bas à droite, qui déborde du cadre */
 @media (max-width:800px){
- body.cl-on .fiche.cl-vue .duo{display:block!important;position:relative;height:auto!important;margin:0 0 56px}
+ body.cl-on .fiche.cl-vue .duo{display:block!important;position:relative;height:auto!important;margin:0 0 6px}
  body.cl-on .fiche.cl-vue .duo__win{display:flex!important;width:100%!important;flex:none!important}
  body.cl-on .fiche.cl-vue .duo__win .duo__scr{flex:none!important;height:auto!important;aspect-ratio:16/10!important}
- body.cl-on .fiche.cl-vue .duo__phone{display:block!important;position:absolute!important;right:10px;bottom:-46px;width:27%!important;height:auto!important;aspect-ratio:9/18.5;margin:0!important;z-index:3;box-shadow:0 10px 26px rgba(0,0,0,.55)}
+ body.cl-on .fiche.cl-vue .duo__phone{display:block!important;position:static!important;width:44%!important;height:auto!important;aspect-ratio:9/18.5;margin:18px auto 0!important}
  body.cl-on .fiche.cl-vue .duo__phone .duo__scr{height:100%}
 }
