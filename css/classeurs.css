@@ -309,3 +309,6 @@ body.cl-on .fiche.cl-vue .cl-bas .cl-prec svg{transform:scaleX(-1)}
 /* dernier classeur : zoom fort pour ne dévoiler qu'un détail */
 .cl .feuille.est-dern .fenetre{overflow:hidden}
 .cl .feuille.est-dern .fenetre img{transform:scale(1.35);transform-origin:var(--zo,50% 50%)}
+
+/* « 2025-2026 » passe sous le calque comme le reste de la couverture */
+.cl .couverture .languette span{opacity:.62;filter:blur(.25px)}
