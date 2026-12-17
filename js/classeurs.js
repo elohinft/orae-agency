@@ -143,6 +143,18 @@
     dos.innerHTML = '<div class="carton"><div class="planche"></div><div class="languette"><span class="encre"></span></div></div>';
     var planche = dos.querySelector('.planche'); dos.querySelector('.languette span').textContent = 'Projet_' + num(k) + ' // ' + r[2];
     if (intro) planche.appendChild(intro); if (ev) planche.appendChild(ev);
+    /* books : un carrousel des pages séparées sous le livre à feuilleter */
+    var dP = P[idx[r[0]]].d, pages = (dP.flip && dP.flip.pages) || dP.book || [];
+    if (pages.length > 1 && planche.querySelector('.livre')) {
+      var cp = document.createElement('div'); cp.className = 'cl-pages'; cp.setAttribute('aria-label', 'Pages du book');
+      var pi = document.createElement('div'); pi.className = 'cl-pages__piste'; pi.tabIndex = 0;
+      pages.forEach(function (u, q) { var im = document.createElement('img'); im.src = u; im.alt = dP.title + ', page ' + (q + 1); im.loading = 'lazy'; im.decoding = 'async'; im.draggable = false; pi.appendChild(im); });
+      cp.appendChild(pi); planche.appendChild(cp);
+      var gx = null;   /* glisser à la souris */
+      pi.addEventListener('pointerdown', function (e) { if (e.pointerType === 'mouse') gx = { x: e.clientX, l: pi.scrollLeft, on: false }; });
+      pi.addEventListener('pointermove', function (e) { if (!gx) return; var dx = e.clientX - gx.x; if (!gx.on && Math.abs(dx) > 5) { gx.on = true; pi.classList.add('is-glisse'); try { pi.setPointerCapture(e.pointerId); } catch (_) {} } if (gx.on) pi.scrollLeft = gx.l - dx; });
+      var fgx = function () { gx = null; pi.classList.remove('is-glisse'); }; pi.addEventListener('pointerup', fgx); pi.addEventListener('pointercancel', fgx);
+    }
     var film = !!(intro || planche.querySelector('video'));
     fiche.classList.toggle('film', film);
     corps.insertBefore(dos, corps.firstChild);
@@ -186,10 +198,13 @@
       var w = Math.ceil(sp.offsetWidth) + 44; l.style.left = X + 'px'; l.style.width = w + 'px';
       c.style.clipPath = "path('M 0 " + (T + 6) + ' Q 0 ' + T + ' 6 ' + T + ' H ' + X + ' C ' + (X + 9) + ' ' + T + ' ' + (X + 7) + ' 0 ' + (X + 18) + ' 0 H ' + (X + w - 18) + ' C ' + (X + w - 7) + ' 0 ' + (X + w - 9) + ' ' + T + ' ' + (X + w) + ' ' + T + ' H ' + (W - 6) + ' Q ' + W + ' ' + T + ' ' + W + ' ' + (T + 6) + ' V ' + H + " H 0 Z')"; return; }
     var h = Math.min(l.firstElementChild.offsetWidth + 56, H - y - 20);
+    /* l'étiquette reste en place à l'écran quand on fait défiler le projet */
+    var dec = Math.max(0, Math.min(fiche.scrollTop, H - y - h - 20)); y += dec;
     l.style.top = y + 'px'; l.style.height = h + 'px';
     c.style.clipPath = "path('M 0 0 H " + (x - 6) + ' Q ' + x + ' 0 ' + x + ' 6 V ' + y + ' C ' + x + ' ' + (y + 10) + ' ' + (x + o) + ' ' + (y + 8) + ' ' + (x + o) + ' ' + (y + 20) + ' V ' + (y + h - 20) + ' C ' + (x + o) + ' ' + (y + h - 8) + ' ' + x + ' ' + (y + h - 10) + ' ' + x + ' ' + (y + h) + ' V ' + H + " H 0 Z')";
   }
   addEventListener('resize', tailler);
+  var rafS = 0; fiche.addEventListener('scroll', function () { if (M || rafS) return; rafS = requestAnimationFrame(function () { rafS = 0; tailler(); }); }, { passive: true });
   /* le classeur ouvert suit la hauteur de son contenu (images qui se chargent, vidéo, carrousels) : la découpe est refaite à chaque changement */
   var suivi = null, ro = window.ResizeObserver ? new ResizeObserver(function () { tailler(); }) : null;
   function suivre(dos) { if (!ro) return; ro.disconnect(); ro.observe(dos); var pl = dos.querySelector('.planche'); if (pl) ro.observe(pl); }

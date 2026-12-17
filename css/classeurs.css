@@ -200,3 +200,23 @@ body.cl-on .fiche.cl-vue .fiche__bar .cl-fleche{display:none}
  body.cl-on .fiche.cl-vue .fiche__bar .cl-lib{display:none}
  body.cl-on .fiche.cl-vue .fiche__bar .cl-fleche{display:block}
 }
+
+/* books : carrousel des pages séparées sous le livre */
+body.cl-on .fiche.cl-vue .cl-pages{margin:14px 0 0}
+body.cl-on .fiche.cl-vue .cl-pages__piste{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;cursor:grab;outline:none;padding-bottom:2px}
+body.cl-on .fiche.cl-vue .cl-pages__piste::-webkit-scrollbar{display:none}
+body.cl-on .fiche.cl-vue .cl-pages__piste.is-glisse{cursor:grabbing;scroll-snap-type:none;user-select:none}
+body.cl-on .fiche.cl-vue .cl-pages__piste img{flex:none;width:auto;height:clamp(110px,14vw,190px);max-width:none;display:block;scroll-snap-align:start;outline:1px solid rgba(255,255,255,.12);-webkit-user-drag:none}
+@media (max-width:800px){
+ body.cl-on .fiche.cl-vue .cl-pages__piste img{height:104px}
+ /* le livre ne s'étire plus sur tout l'écran : il se centre dans une boîte à sa taille */
+ body.cl-on .fiche.cl-vue .planche .livre{height:min(92vw,470px);min-height:0;margin-bottom:0}
+}
+
+/* précédent / suivant : tout en bas du volet */
+body.cl-on .fiche.cl-vue:not(.is-legal) .ed{padding-bottom:18px!important}
+body.cl-on .fiche.cl-vue .cl-bas{padding-top:40px}
+@media (max-width:800px){
+ body.cl-on .fiche.cl-vue .cl-bas{margin-top:48px;padding-top:24px;border-top:1px solid rgba(20,22,22,.14)}
+ body.cl-on .fiche.cl-vue:not(.is-legal) .ed{padding-bottom:34px!important}
+}
