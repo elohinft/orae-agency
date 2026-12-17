@@ -44,7 +44,7 @@
     f.style.setProperty('--c', c); f.style.setProperty('--t', t); f.style.setProperty('--o', O + 'px'); f.style.setProperty('--p', 'url("' + new URL(DIR + papier, document.baseURI).href + '")');
     f.innerHTML = '<div class="carton">' + html + '</div>'; pile.appendChild(f); return f;
   }
-  var couv = feuille(100, '#C82B0A', '#4A0E02', 'grain-0.jpg', '<div class="titre">Portfolio</div><div class="plume">Projets</div><div class="sous encre">Identité visuelle · Web design<br>Print et édition</div><div class="ref encre">ORAE_2026 //</div><div class="languette"><span class="encre">Sélection</span></div>');
+  var couv = feuille(100, '#C82B0A', '#4A0E02', 'grain-0.jpg', '<div class="titre">Portfolio</div><div class="plume">Projets</div><div class="sous encre">Identité visuelle · Web design<br>Print et édition</div><div class="ref encre">ORAE_2026 //</div><div class="languette"><span class="encre">2025-2026</span></div>');
   couv.classList.add('couverture');
   function num(i) { return String(i + 1).padStart(2, '0'); }
   var F = L.map(function (r, i) {
@@ -106,9 +106,9 @@
       couv.style.zIndex = 1; couv.style.width = ''; forme(couv, W - 132, 118);
       t.style.fontSize = '100px'; t.style.fontSize = Math.min(76, 100 * (W - 32) / t.offsetWidth) + 'px';
       pl.style.fontSize = '100px'; pl.style.fontSize = Math.min(100 * t.offsetWidth * .56 / pl.offsetWidth, 110) + 'px';
-      var vis = 158 - 50 - 4;   /* hauteur de la couverture moins ce que cache le premier classeur */
+      var vis = 164 - 50 - 4;   /* hauteur de la couverture moins ce que cache le premier classeur */
       if (pl.offsetHeight > vis - 6) pl.style.fontSize = (parseFloat(pl.style.fontSize) * (vis - 6) / pl.offsetHeight) + 'px';
-      pl.style.left = Math.min(16 + t.offsetWidth + 4 - pl.offsetWidth, W - pl.offsetWidth - 2) + 'px'; pl.style.top = Math.min(24 + t.offsetHeight * .72 - pl.offsetHeight / 2, vis - pl.offsetHeight) + 'px';
+      pl.style.left = Math.min(16 + t.offsetWidth + 4 - pl.offsetWidth, W - pl.offsetWidth - 2) + 'px'; pl.style.top = Math.min(32 + t.offsetHeight * .72 - pl.offsetHeight / 2, vis - pl.offsetHeight) + 'px';
       return;
     }
     couv.style.zIndex = 100;
