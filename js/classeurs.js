@@ -189,7 +189,7 @@
     var liste = visibles(), pos = liste.indexOf(k), n = liste.length;
     if (pos >= 0 && n > 1) {
       var bas = document.createElement('div'); bas.className = 'cl-bas';
-      var FL = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      var FL = '<svg viewBox="0 0 32 20" width="30" height="19" aria-hidden="true"><path d="M3 10h25M19 2.5 27.5 10 19 17.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
       [[liste[(pos - 1 + n) % n], 'cl-prec', 'Projet précédent', -1], [liste[(pos + 1) % n], 'cl-suiv', 'Projet suivant', 1]].forEach(function (z) {
         var b = document.createElement('button'); b.type = 'button'; b.className = z[1]; b.setAttribute('aria-label', z[2]); b.innerHTML = FL;
         b.onclick = function () { aller(z[0], z[3]); }; bas.appendChild(b);
