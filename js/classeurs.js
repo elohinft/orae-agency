@@ -168,7 +168,7 @@
     var retour = function () { var b = fiche.querySelector('.fiche__bar button'); if (b) b.click(); };
     [dos.querySelector('.languette'), tete.querySelector('h2')].forEach(function (el) { el.classList.add('cl-ferme'); el.addEventListener('click', retour); });
     fiche.classList.add('cl-pret');
-    tailler();
+    suivre(dos); tailler();
     if (sens && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       [dos, ed].forEach(function (el) { el.animate([{ transform: 'translateX(' + sens * 100 + 'px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 420, easing: 'cubic-bezier(.2,.8,.2,1)' }); });
     }
@@ -186,6 +186,9 @@
     c.style.clipPath = "path('M 0 0 H " + (x - 6) + ' Q ' + x + ' 0 ' + x + ' 6 V ' + y + ' C ' + x + ' ' + (y + 10) + ' ' + (x + o) + ' ' + (y + 8) + ' ' + (x + o) + ' ' + (y + 20) + ' V ' + (y + h - 20) + ' C ' + (x + o) + ' ' + (y + h - 8) + ' ' + x + ' ' + (y + h - 10) + ' ' + x + ' ' + (y + h) + ' V ' + H + " H 0 Z')";
   }
   addEventListener('resize', tailler);
+  /* le classeur ouvert suit la hauteur de son contenu (images qui se chargent, vidéo, carrousels) : la découpe est refaite à chaque changement */
+  var suivi = null, ro = window.ResizeObserver ? new ResizeObserver(function () { tailler(); }) : null;
+  function suivre(dos) { if (!ro) return; ro.disconnect(); ro.observe(dos); var pl = dos.querySelector('.planche'); if (pl) ro.observe(pl); }
   new MutationObserver(function () { if (fiche.hidden) { fiche.classList.remove('cl-vue', 'cl-pret', 'film'); courant = -1; } }).observe(fiche, { attributes: true, attributeFilter: ['hidden'] });
   /* clavier et glisser sur le côté : passer d'un projet à l'autre dans l'ordre de la rubrique */
   function voisin(s) { if (fiche.hidden || !fiche.classList.contains('cl-vue')) return; var b = fiche.querySelector(s > 0 ? '.cl-suiv' : '.cl-prec'); if (b) b.click(); }

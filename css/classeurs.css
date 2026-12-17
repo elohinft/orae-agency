@@ -109,8 +109,8 @@ body.cl-on .fiche.cl-vue:not(.is-legal) .fiche__body{display:contents!important;
 /* classeur sombre : il prend la hauteur du contenu, rien n'est coupé */
 body.cl-on .fiche.cl-vue .dos{grid-column:1;grid-row:1;position:relative;min-height:100vh;z-index:1;--c:#171717;--t:#F4F4F1}
 body.cl-on .fiche.cl-vue .dos .carton{position:relative;inset:auto;min-height:100vh;box-sizing:border-box;padding:13px calc(var(--o) + 8px) 13px 13px;cursor:default}
-/* pochette plastique transparente et brillante, aussi sur le projet ouvert */
-body.cl-on .fiche.cl-vue .dos .carton::before{display:block;opacity:.5}
+/* pas de pochette plastique une fois le projet ouvert */
+body.cl-on .fiche.cl-vue .dos .carton::before{display:none!important}
 body.cl-on .fiche.cl-vue .dos .carton::after{opacity:.16}
 body.cl-on .fiche.cl-vue .dos .planche{position:relative;z-index:3;display:block;color:#fff}
 body.cl-on .fiche.cl-vue .dos .languette span{font-size:12px}
