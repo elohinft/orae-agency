@@ -102,9 +102,9 @@
       couv.style.zIndex = 1; couv.style.width = ''; forme(couv, W - 132, 118);
       t.style.fontSize = '100px'; t.style.fontSize = Math.min(76, 100 * (W - 32) / t.offsetWidth) + 'px';
       pl.style.fontSize = '100px'; pl.style.fontSize = Math.min(100 * t.offsetWidth * .56 / pl.offsetWidth, 110) + 'px';
-      var vis = 186 - 50 - 6;   /* hauteur de la couverture moins ce que cache le premier classeur */
+      var vis = 158 - 50 - 4;   /* hauteur de la couverture moins ce que cache le premier classeur */
       if (pl.offsetHeight > vis - 6) pl.style.fontSize = (parseFloat(pl.style.fontSize) * (vis - 6) / pl.offsetHeight) + 'px';
-      pl.style.left = Math.min(16 + t.offsetWidth + 4 - pl.offsetWidth, W - pl.offsetWidth - 2) + 'px'; pl.style.top = Math.min(36 + t.offsetHeight * .72 - pl.offsetHeight / 2, vis - pl.offsetHeight) + 'px';
+      pl.style.left = Math.min(16 + t.offsetWidth + 4 - pl.offsetWidth, W - pl.offsetWidth - 2) + 'px'; pl.style.top = Math.min(24 + t.offsetHeight * .72 - pl.offsetHeight / 2, vis - pl.offsetHeight) + 'px';
       return;
     }
     couv.style.zIndex = 100;

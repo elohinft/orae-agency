@@ -73,7 +73,7 @@
 :is(.cl,.fiche.cl-vue) .pile .languette{top:0;right:auto;height:22px;width:auto}
 :is(.cl,.fiche.cl-vue) .pile .languette span{position:static;transform:none;font-size:10px!important;letter-spacing:.05em}
 :is(.cl,.fiche.cl-vue) .couverture{height:142px!important;margin-top:0}
-:is(.cl,.fiche.cl-vue) .couverture .titre{transform:none;top:36px;left:16px!important}
+:is(.cl,.fiche.cl-vue) .couverture .titre{transform:none;top:24px;left:16px!important}
 :is(.cl,.fiche.cl-vue) .couverture .plume{transform:none}
 :is(.cl,.fiche.cl-vue) .couverture .sous,:is(.cl,.fiche.cl-vue) .couverture .ref{display:none}
 }
@@ -187,7 +187,7 @@ body.cl-on .fiche.cl-vue .dos .carton{padding:clamp(28px,3vw,52px) calc(var(--o)
 
 /* mobile : couverture plus haute pour que « Projets » ne soit plus coupé ; pochette plastique plus visible */
 @media (max-width:800px){
- body.cl-on .cl .pile .couverture{height:186px!important}
+ body.cl-on .cl .pile .couverture{height:158px!important}
  body.cl-on .cl .pile .carton::before{opacity:.85;background:linear-gradient(transparent 22px,rgba(255,255,255,.55) 23px,transparent 30px),linear-gradient(115deg,rgba(255,255,255,.28) 0,transparent 38%,rgba(255,255,255,.18) 62%,transparent 80%),url(../media/classeurs/film.png) right var(--dy,0px)/420px 1200px}
 }
 
@@ -254,7 +254,7 @@ body.cl-on .fiche.cl-vue .cl-bas small{display:none}
 }
 
 /* « Projets » en écriture : plus de marge verticale pour que les jambages ne soient plus coupés */
-:is(.cl,.fiche.cl-vue) .plume{padding:.28em .4em .34em;line-height:1}
+:is(.cl,.fiche.cl-vue) .plume{padding:.2em .4em .24em;line-height:1}
 
 /* projet ouvert : le logo et le menu du site restent toujours visibles au-dessus */
 body.cl-open .nav{z-index:40;background:#fff;color:#141616!important;transition:none}
