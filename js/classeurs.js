@@ -83,7 +83,7 @@
     f.style.width = (x + O) + 'px'; l.style.top = y + 'px'; l.style.height = h + 'px';
     c.style.clipPath = "path('M 0 0 H " + (x - 6) + ' Q ' + x + ' 0 ' + x + ' 6 V ' + y + ' C ' + x + ' ' + (y + 10) + ' ' + (x + O) + ' ' + (y + 8) + ' ' + (x + O) + ' ' + (y + 20) + ' V ' + (y + h - 20) + ' C ' + (x + O) + ' ' + (y + h - 8) + ' ' + x + ' ' + (y + h - 10) + ' ' + x + ' ' + (y + h) + ' V ' + H + " H 0 Z')";
   }
-  var COUVS = { all: ['Portfolio', 'Identité visuelle · Web design<br>Print et édition', '#C82B0A', '#4A0E02'], ux: ['UX/UI Design', 'Web design', '#B5D6A4', '#1C4A28'], print: ['Édition & Print', 'Print et édition', '#ADC4EC', '#182C66'], id: ['Logo & Identité', 'Identité visuelle', '#EDB6C6', '#681838'] };
+  var COUVS = { all: ['Portfolio', 'Identité visuelle · Web design<br>Print et édition', '#C82B0A', '#4A0E02'], ux: ['UX/UI Design', 'Web design', '#C82B0A', '#4A0E02'], print: ['Édition & Print', 'Print et édition', '#C82B0A', '#4A0E02'], id: ['Logo & Identité', 'Identité visuelle', '#C82B0A', '#4A0E02'] };
   function placer() {
     if (!main.clientWidth) return;
     M = tel.matches; O = M ? 28 : 34; COUV = M ? 74 : 178;
@@ -102,8 +102,8 @@
       couv.style.zIndex = 1; couv.style.width = ''; forme(couv, W - 132, 118);
       t.style.fontSize = '100px'; t.style.fontSize = Math.min(76, 100 * (W - 32) / t.offsetWidth) + 'px';
       pl.style.fontSize = '100px'; pl.style.fontSize = Math.min(100 * t.offsetWidth * .56 / pl.offsetWidth, 110) + 'px';
-      var vis = 196 - 50 - 14;   /* hauteur de la couverture moins ce que cache le premier classeur */
-      if (pl.offsetHeight > vis - 36) pl.style.fontSize = (parseFloat(pl.style.fontSize) * (vis - 36) / pl.offsetHeight) + 'px';
+      var vis = 172 - 50 - 6;   /* hauteur de la couverture moins ce que cache le premier classeur */
+      if (pl.offsetHeight > vis - 30) pl.style.fontSize = (parseFloat(pl.style.fontSize) * (vis - 30) / pl.offsetHeight) + 'px';
       pl.style.left = (16 + t.offsetWidth * .73 - pl.offsetWidth / 2) + 'px'; pl.style.top = Math.min(36 + t.offsetHeight * .72 - pl.offsetHeight / 2, vis - pl.offsetHeight) + 'px';
       return;
     }
