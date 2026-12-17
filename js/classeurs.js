@@ -169,6 +169,15 @@
       pi.addEventListener('pointermove', function (e) { if (!gx) return; var dx = e.clientX - gx.x; if (!gx.on && Math.abs(dx) > 5) { gx.on = true; pi.classList.add('is-glisse'); try { pi.setPointerCapture(e.pointerId); } catch (_) {} } if (gx.on) pi.scrollLeft = gx.l - dx; });
       var fgx = function () { gx = null; pi.classList.remove('is-glisse'); }; pi.addEventListener('pointerup', fgx); pi.addEventListener('pointercancel', fgx);
     }
+    /* mobile : la fenêtre ordinateur défile toute seule dans un cadre court, comme le téléphone */
+    var sw = M && planche.querySelector('.duo__win .duo__scr');
+    if (sw && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
+      var st = false, pp = 0, lt = 0, imw = sw.querySelector('img');
+      ['pointerdown', 'touchstart', 'wheel'].forEach(function (ev) { sw.addEventListener(ev, function () { st = true; }, { passive: true, once: true }); });
+      var pas = function (ts) { if (st || !sw.isConnected || fiche.hidden) return; var dt = lt ? Math.min(ts - lt, 50) : 0; lt = ts; var mx = sw.scrollHeight - sw.clientHeight; pp += dt * .08; sw.scrollTop = Math.min(pp, mx); if (mx <= 0 || pp < mx) requestAnimationFrame(pas); };
+      var go = function () { setTimeout(function () { requestAnimationFrame(pas); }, 500); };
+      if (!imw || imw.complete) go(); else imw.addEventListener('load', go, { once: true });
+    }
     var film = !!(intro || planche.querySelector('video'));
     fiche.classList.toggle('film', film);
     corps.insertBefore(dos, corps.firstChild);
@@ -179,8 +188,9 @@
     var liste = visibles(), pos = liste.indexOf(k), n = liste.length;
     if (pos >= 0 && n > 1) {
       var bas = document.createElement('div'); bas.className = 'cl-bas';
-      [[liste[(pos - 1 + n) % n], 'cl-prec', '← Précédent', -1], [liste[(pos + 1) % n], 'cl-suiv', 'Suivant →', 1]].forEach(function (z) {
-        var b = document.createElement('button'); b.type = 'button'; b.className = z[1]; b.innerHTML = '<small>' + z[2] + '</small><span></span>'; b.lastChild.textContent = L[z[0]][2];
+      var FL = '<svg viewBox="0 0 40 16" width="40" height="16" aria-hidden="true"><path d="M1 8h37M31 1l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
+      [[liste[(pos - 1 + n) % n], 'cl-prec', 'Projet précédent', -1], [liste[(pos + 1) % n], 'cl-suiv', 'Projet suivant', 1]].forEach(function (z) {
+        var b = document.createElement('button'); b.type = 'button'; b.className = z[1]; b.setAttribute('aria-label', z[2]); b.innerHTML = FL;
         b.onclick = function () { aller(z[0], z[3]); }; bas.appendChild(b);
       });
       ed.appendChild(bas);

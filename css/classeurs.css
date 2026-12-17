@@ -239,3 +239,16 @@ body.cl-on .fiche.cl-vue .cl-bas{display:flex;flex-direction:row;flex-wrap:nowra
 body.cl-on .fiche.cl-vue .cl-bas button{display:block;flex:0 1 48%;max-width:48%;margin:0;vertical-align:top}
 body.cl-on .fiche.cl-vue .cl-bas button+button{margin-left:auto}
 body.cl-on .fiche.cl-vue .cl-bas small{white-space:nowrap;line-height:1.2;margin-bottom:6px}
+
+/* précédent / suivant : deux flèches seulement */
+body.cl-on .fiche.cl-vue .cl-bas button{flex:none;max-width:none;display:flex;align-items:center;justify-content:center;width:64px!important;height:44px!important;color:#141616}
+body.cl-on .fiche.cl-vue .cl-bas .cl-prec svg{transform:scaleX(-1)}
+body.cl-on .fiche.cl-vue .cl-bas small{display:none}
+
+/* mobile : maquettes web de même hauteur, chacune défile dans son cadre */
+@media (max-width:800px){
+ body.cl-on .fiche.cl-vue .duo{height:310px!important;align-items:stretch!important;margin-bottom:28px}
+ body.cl-on .fiche.cl-vue .duo__win{align-self:stretch!important;flex:1 1 0!important;min-width:0;display:flex;flex-direction:column}
+ body.cl-on .fiche.cl-vue .duo__win .duo__scr{flex:1 1 0!important;min-height:0;overflow-y:auto!important;overflow-x:hidden;aspect-ratio:auto!important;scrollbar-width:none}
+ body.cl-on .fiche.cl-vue .duo__phone{position:static!important;flex:none!important;width:auto!important;height:100%!important;aspect-ratio:9/18.5;align-self:stretch}
+}
