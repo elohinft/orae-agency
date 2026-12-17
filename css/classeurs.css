@@ -1,0 +1,176 @@
+/* Page Projets : classeurs. Ne s'applique qu'à la page Projets. */
+@font-face{font-family:A;font-weight:600;src:url(../media/classeurs/archivo-600.woff2)}
+@font-face{font-family:A;font-weight:800;src:url(../media/classeurs/archivo-800.woff2)}
+:is(.cl,.fiche.cl-vue) .cl-fil{flex:none;display:flex;justify-content:center;align-items:baseline;flex-wrap:wrap;gap:8px 34px;width:100%;padding:clamp(14px,4vh,44px) var(--edge) 0}
+:is(.cl,.fiche.cl-vue) .cl-fil button{display:inline-block;margin:0;font-size:clamp(18px,2vw,30px);font-weight:700;letter-spacing:-.022em;line-height:.99;text-transform:uppercase;white-space:nowrap;color:#000;opacity:.22;transition:opacity .18s}
+:is(.cl,.fiche.cl-vue) .cl-fil button:hover{opacity:.55}
+:is(.cl,.fiche.cl-vue) .cl-fil button[aria-pressed="true"]{opacity:1}
+:is(.cl,.fiche.cl-vue) .cl-fil sup{vertical-align:top;position:relative;top:.8em;font-size:max(10px,.4em);font-weight:400;letter-spacing:0;line-height:0;margin-left:.25em}
+@media (max-width:800px){
+:is(.cl,.fiche.cl-vue) .cl-fil button{font-size:18px}
+}
+:is(.cl,.fiche.cl-vue) .cl-main{flex:1;min-height:0;margin-top:clamp(40px,11vh,130px);overflow:auto hidden}
+:is(.cl,.fiche.cl-vue) .pile{position:relative;height:100%}
+:is(.cl,.fiche.cl-vue) .feuille{position:absolute;top:0;bottom:0;left:-24px;pointer-events:none;filter:drop-shadow(1px 0 0 rgba(0,0,0,.18));clip-path:inset(0 -30px 0 0);transition:transform .35s ease-out}
+:is(.cl,.fiche.cl-vue) .feuille.tiree{transform:translateX(14px)}
+:is(.cl,.fiche.cl-vue) .carton{position:absolute;inset:0;background:var(--c);pointer-events:auto;cursor:pointer;isolation:isolate}
+:is(.cl,.fiche.cl-vue) .carton::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:var(--p) right top/360px 360px;mix-blend-mode:hard-light}
+:is(.cl,.fiche.cl-vue) .fenetre{position:absolute;z-index:3;top:13px;bottom:72px;right:calc(var(--o) + 8px);overflow:hidden}
+:is(.cl,.fiche.cl-vue) .fenetre img{width:100%;height:100%;object-fit:cover;display:block}
+:is(.cl,.fiche.cl-vue) .fenetre::after{content:"";position:absolute;inset:0;border:1px solid rgba(0,0,0,.14)}
+:is(.cl,.fiche.cl-vue) .languette{position:absolute;z-index:1;right:0;width:var(--o);display:flex;align-items:center;justify-content:center;color:var(--t)}
+:is(.cl,.fiche.cl-vue) .encre{-webkit-mask:url(../media/classeurs/encre.png) 0 0/240px 240px;mask:url(../media/classeurs/encre.png) 0 0/240px 240px;mix-blend-mode:multiply}
+:is(.cl,.fiche.cl-vue) .clair .encre{mix-blend-mode:normal}
+:is(.cl,.fiche.cl-vue) .languette span{position:absolute;white-space:nowrap;transform:rotate(90deg);font:800 10.5px/1.3 A;letter-spacing:.09em;text-transform:uppercase}
+:is(.cl,.fiche.cl-vue) .pile{overflow:hidden;margin:0 auto}
+:is(.cl,.fiche.cl-vue) .carton::before{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;background:
+ linear-gradient(to left,transparent calc(var(--o) + 1px),rgba(255,255,255,.55) calc(var(--o) + 2px),rgba(255,255,255,0) calc(var(--o) + 7px)),
+ linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,0) 7px),
+ url(../media/classeurs/film.png) right var(--dy,0px)/420px 1200px}
+:is(.cl,.fiche.cl-vue) .languette{filter:url(#creux)}
+:is(.cl,.fiche.cl-vue) .languette span{font-size:11.5px}
+:is(.cl,.fiche.cl-vue) .titre{filter:url(#creux-tourne)}
+:is(.cl,.fiche.cl-vue) .couverture{--c:#C82B0A;--t:#4A0E02;transition:none}
+:is(.cl,.fiche.cl-vue) .couverture .carton{cursor:default}
+:is(.cl,.fiche.cl-vue) .cl-main{position:relative;z-index:0}
+:is(.cl,.fiche.cl-vue) .titre,:is(.cl,.fiche.cl-vue) .sous,:is(.cl,.fiche.cl-vue) .ref{position:absolute;color:var(--t);white-space:nowrap}
+:is(.cl,.fiche.cl-vue) .titre,:is(.cl,.fiche.cl-vue) .sous{transform-origin:0 0;transform:rotate(90deg) translateY(-100%)}
+:is(.cl,.fiche.cl-vue) .titre{z-index:1;top:22px;font:800 100px/1 A;letter-spacing:-.01em;text-transform:uppercase}
+:is(.cl,.fiche.cl-vue) .sous{z-index:1;font:600 10px/1.5 A;letter-spacing:.06em}
+:is(.cl,.fiche.cl-vue) .ref{z-index:1;bottom:64px;font:600 10px A;letter-spacing:.08em}
+@media (prefers-reduced-motion:reduce){
+
+}
+@media (max-width:800px){
+:is(.cl,.fiche.cl-vue) .cl-fil{gap:6px 18px;padding-top:6px}
+:is(.cl,.fiche.cl-vue) .cl-fil button{font-size:15px}
+:is(.cl,.fiche.cl-vue) .cl-main{margin-top:28px;overflow:auto hidden;scrollbar-width:none;overscroll-behavior-x:contain}
+:is(.cl,.fiche.cl-vue) .languette span{font-size:9.5px;letter-spacing:.06em}
+:is(.cl,.fiche.cl-vue) .couverture .sous,:is(.cl,.fiche.cl-vue) .couverture .ref{display:none}
+:is(.cl,.fiche.cl-vue) .fenetre{right:calc(var(--o) + 5px);top:9px}
+}
+@font-face{font-family:Plume;src:url(../media/classeurs/doulaise.woff2)}
+:is(.cl,.fiche.cl-vue) .plume{position:absolute;z-index:1;white-space:nowrap;padding:0 .35em;font:400 100px/1.1 Plume;color:#FFFAF6;letter-spacing:-.045em;transform:rotate(90deg);
+ -webkit-mask:url(../media/classeurs/craie.png) 0 0/240px 240px;mask:url(../media/classeurs/craie.png) 0 0/240px 240px;-webkit-text-stroke:.35px #FFFAF6}
+:is(.cl,.fiche.cl-vue) .cl-main{margin-top:clamp(22px,4.5vh,48px)}
+:is(.cl,.fiche.cl-vue) .cl-fil{flex-direction:column;flex-wrap:nowrap;align-items:center;gap:0;padding-top:4px}
+:is(.cl,.fiche.cl-vue) .cl-fil button{font-size:clamp(24px,2.5vw,36px);line-height:1.08;color:#141616;opacity:.18}
+:is(.cl,.fiche.cl-vue) .cl-fil button[aria-pressed="true"],:is(.cl,.fiche.cl-vue) .cl-fil button[aria-pressed="true"]:hover{opacity:1;color:#141616}
+:is(.cl,.fiche.cl-vue) .cl-fil sup{font-size:12px;top:.8em}
+@media (max-width:800px){
+:is(.cl,.fiche.cl-vue) .cl-fil button{font-size:22px;line-height:1.12}
+:is(.cl,.fiche.cl-vue) .cl-fil sup{font-size:10px}
+:is(.cl,.fiche.cl-vue) .cl-main{margin-top:20px}
+}
+@media (max-width:800px){
+:is(.cl,.fiche.cl-vue) .cl-main{overflow:hidden auto!important;margin-top:18px!important;scrollbar-width:none}
+:is(.cl,.fiche.cl-vue) .pile{width:100%!important;height:auto!important;overflow:visible;padding-bottom:40px}
+:is(.cl,.fiche.cl-vue) .feuille,:is(.cl,.fiche.cl-vue) .feuille.tiree{position:relative;left:0;top:auto;bottom:auto;width:100%!important;height:94px;margin-top:-50px;transform:none!important;filter:drop-shadow(0 -1px 0 rgba(0,0,0,.18));clip-path:none}
+:is(.cl,.fiche.cl-vue) .feuille[hidden]{display:none}
+:is(.cl,.fiche.cl-vue) .feuille:last-child{height:132px}
+:is(.cl,.fiche.cl-vue) .pile .carton::before{opacity:.5;background:linear-gradient(transparent 22px,rgba(255,255,255,.5) 23px,transparent 28px),url(../media/classeurs/film.png) right var(--dy,0px)/420px 1200px}
+:is(.cl,.fiche.cl-vue) .pile .fenetre{top:27px!important;bottom:6px!important;left:6px;right:6px!important;width:auto!important}
+:is(.cl,.fiche.cl-vue) .pile .languette{top:0;right:auto;height:22px;width:auto}
+:is(.cl,.fiche.cl-vue) .pile .languette span{position:static;transform:none;font-size:10px!important;letter-spacing:.05em}
+:is(.cl,.fiche.cl-vue) .couverture{height:142px!important;margin-top:0}
+:is(.cl,.fiche.cl-vue) .couverture .titre{transform:none;top:36px;left:16px!important}
+:is(.cl,.fiche.cl-vue) .couverture .plume{transform:none}
+:is(.cl,.fiche.cl-vue) .couverture .sous,:is(.cl,.fiche.cl-vue) .couverture .ref{display:none}
+}
+@font-face{font-family:Mono;src:url(../media/classeurs/mono.woff2)}
+:is(.cl,.fiche.cl-vue) .languette{filter:none!important}
+:is(.cl,.fiche.cl-vue) .languette .encre{-webkit-mask:none;mask:none;mix-blend-mode:normal}
+:is(.cl,.fiche.cl-vue) .languette span{font-family:Mono,monospace!important;font-weight:400!important;text-transform:none!important;letter-spacing:0!important}
+:is(.cl,.fiche.cl-vue) .languette span{font-size:12px}
+:is(.cl,.fiche.cl-vue) .pile .carton::before{display:none}
+:is(.cl,.fiche.cl-vue) .dos .carton::before{display:none}
+@media (max-width:800px){
+:is(.cl,.fiche.cl-vue) .pile .languette span{font-size:10.5px!important}
+}
+
+/* ===== Page Projets : classeurs (liste + projet ouvert) — tout est limité à cette page ===== */
+.cl{--ink:#141616;--fond:#EAEAEA;position:absolute;inset:0;display:flex;flex-direction:column;color:var(--ink);font-family:Inter,sans-serif}
+.cl button{border:0;background:none;color:inherit;font:inherit;cursor:pointer}
+.pj.has-cl{position:static}
+.pj.has-cl>.pj__fil,.pj.has-cl>.pj__corps,.pj.has-cl>.gal,.pj.has-cl>.galm{display:none!important}
+[data-id="mes-projets"] .scroll{bottom:0;overflow:hidden}
+.ft[data-page="mes-projets"]{background:rgba(20,22,22,.55);color:#fff}
+.cl .cl-fil{padding-top:clamp(8px,2vh,24px)}
+.cl .feuille.is-soon .carton{cursor:default}
+.cl .carton:focus-visible{outline:2px solid #000;outline-offset:-4px}
+.cl .cl-main{overflow:hidden}
+@media (max-width:800px){.cl .cl-main{overflow:hidden auto}}
+
+/* projet ouvert */
+body.cl-on .fiche.cl-vue:not(.is-legal){--cl-l:56%;inset:0;width:100%;padding:0;background:#fff;color:var(--ink,#141616);box-shadow:none;animation:clVue .35s both;overflow-x:hidden;overflow-y:auto;scrollbar-width:none;display:grid;grid-template-columns:var(--cl-l) minmax(0,1fr);align-items:start}
+body.cl-on .fiche.cl-vue.film:not(.is-legal){--cl-l:66%}
+@keyframes clVue{from{background:transparent}}
+body.cl-on .fiche.cl-vue:not(.is-legal)::-webkit-scrollbar{display:none}
+body.cl-on .fiche.cl-vue:not(.is-legal)+.voile,body.cl-on .fiche.cl-vue:not(.is-legal)~.tiroir{display:none}
+body.cl-on .fiche.cl-vue:not(.is-legal) .fiche__body{display:contents!important;max-width:none;margin:0;padding:0}
+/* classeur sombre : il prend la hauteur du contenu, rien n'est coupé */
+body.cl-on .fiche.cl-vue .dos{grid-column:1;grid-row:1;position:relative;min-height:100vh;z-index:1;--c:#171717;--t:#F4F4F1}
+body.cl-on .fiche.cl-vue .dos .carton{position:relative;inset:auto;min-height:100vh;box-sizing:border-box;padding:13px calc(var(--o) + 8px) 13px 13px;cursor:default}
+body.cl-on .fiche.cl-vue .dos .carton::before{display:none}
+body.cl-on .fiche.cl-vue .dos .carton::after{opacity:.16}
+body.cl-on .fiche.cl-vue .dos .planche{position:relative;z-index:3;display:block;color:#fff}
+body.cl-on .fiche.cl-vue .dos .languette span{font-size:12px}
+/* le classeur reste sombre : on rend aux visuels leurs propres couleurs, sans cadre ni fond de page */
+body.cl-on .fiche.cl-vue .planche .fiche__intro{margin:0 0 clamp(24px,4vh,48px)!important;position:static!important;grid-column:auto!important;grid-row:auto!important;width:100%!important}
+body.cl-on .fiche.cl-vue .planche .ed__v{width:100%;max-width:none;margin:0}
+body.cl-on .fiche.cl-vue .planche .fiche__media{max-width:none}
+body.cl-on .fiche.cl-vue .planche .fiche__video{width:100%;max-width:100%;aspect-ratio:auto;border-radius:0;margin:0 0 12px}
+body.cl-on .fiche.cl-vue .planche video{display:block;width:100%;height:auto;border-radius:0}
+body.cl-on .fiche.cl-vue .planche .fiche__intro video{aspect-ratio:16/9;object-fit:cover}
+body.cl-on .fiche.cl-vue .planche .fiche__img{display:block;width:100%;max-width:100%;max-height:none;margin:0 0 12px;outline:1px solid rgba(255,255,255,.1)}
+/* volet blanc : numéro, titre, texte, infos */
+body.cl-on .fiche.cl-vue:not(.is-legal) .ed{grid-column:2!important;grid-row:1!important;display:flex!important;flex-direction:column;position:sticky;top:0;height:100vh;box-sizing:border-box;padding:92px clamp(24px,4vw,70px) 28px!important;overflow-y:auto;grid-template-columns:none!important;scrollbar-width:none;background:#fff;z-index:2;color:var(--ink,#141616)}
+body.cl-on .fiche.cl-vue .cl-tete{margin:auto 0 0}
+body.cl-on .fiche.cl-vue .cl-num{font:800 11px A,Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;opacity:.5}
+body.cl-on .fiche.cl-vue .cl-tete h2{font:700 clamp(30px,3.6vw,56px)/.98 Inter,sans-serif;letter-spacing:-.04em;text-transform:uppercase;margin:12px 0 22px;color:var(--ink,#141616)}
+body.cl-on .fiche.cl-vue.film .cl-tete h2{font-size:clamp(28px,3vw,48px)}
+body.cl-on .fiche.cl-vue:not(.is-legal) .ed__txt{grid-column:auto!important;grid-row:auto!important;margin:0;max-width:46ch;font:400 clamp(14px,1.05vw,17px)/1.45 Inter,sans-serif;color:var(--ink,#141616)}
+body.cl-on .fiche.cl-vue:not(.is-legal) .ed__meta{grid-column:auto!important;grid-row:auto!important;margin:32px 0 0;align-self:stretch}
+body.cl-on .fiche.cl-vue:not(.is-legal) .ed__tags{grid-column:auto!important;grid-row:auto!important;margin:22px 0 0;align-self:start;opacity:.6}
+body.cl-on .fiche.cl-vue .ed__r{border-color:rgba(20,22,22,.14)}
+.cl-bas{display:flex;justify-content:space-between;gap:20px;flex:none;padding-top:28px;margin-top:auto}
+.cl-bas button{text-align:left;max-width:46%;font:900 clamp(13px,1.1vw,17px) Poppins,Inter,sans-serif;text-transform:uppercase;color:var(--ink,#141616)}
+.cl-bas button+button{text-align:right;margin-left:auto}
+.cl-bas small{display:block;font:600 10px A,Inter,sans-serif;letter-spacing:.1em;opacity:.45;margin-bottom:4px}
+/* haut du volet blanc : un simple lien pour revenir à la liste */
+body.cl-on .fiche.cl-vue:not(.is-legal) .fiche__bar{position:fixed;top:0;right:0;left:auto;width:calc(100% - var(--cl-l));height:72px;margin:0;padding:0 clamp(24px,4vw,70px);display:flex;justify-content:flex-start;align-items:center;background:#fff;z-index:30;pointer-events:auto}
+body.cl-on .fiche.cl-vue:not(.is-legal) .fiche__logo,body.cl-on .fiche.cl-vue:not(.is-legal) .fiche__titre{display:none}
+body.cl-on .fiche.cl-vue:not(.is-legal) .fiche__bar button{border:0;background:none;padding:0;box-shadow:none;font:900 clamp(13px,1.1vw,17px) Poppins,Inter,sans-serif;text-transform:uppercase;color:var(--ink,#141616);cursor:pointer}
+@media (max-width:800px){
+ body.cl-on .fiche.cl-vue:not(.is-legal){display:block;overflow-x:hidden}
+ body.cl-on .fiche.cl-vue .dos,body.cl-on .fiche.cl-vue .dos .carton{min-height:0}
+ body.cl-on .fiche.cl-vue .dos{margin-top:30px}
+ body.cl-on .fiche.cl-vue .dos .carton{padding:35px 9px 9px}
+ body.cl-on .fiche.cl-vue .dos .languette{top:0;right:auto;height:26px}
+ body.cl-on .fiche.cl-vue .dos .languette span{position:static;transform:none;font-size:11px}
+ body.cl-on .fiche.cl-vue:not(.is-legal) .ed{display:block!important;position:static;height:auto;padding:22px 20px 24px!important;overflow:visible}
+ body.cl-on .fiche.cl-vue .cl-tete{margin:0}
+ body.cl-on .fiche.cl-vue:not(.is-legal) .fiche__bar{position:absolute;top:0;right:0;left:auto;width:auto;height:44px;padding:6px 12px 0;background:none}
+ body.cl-on .fiche.cl-vue:not(.is-legal) .fiche__bar button{font:600 10px A,Inter,sans-serif;letter-spacing:.1em;opacity:.7;color:#fff}
+}
+
+/* volet blanc : textes en encre, jamais en clair (le reste de la fiche est sombre ailleurs) */
+body.cl-on .fiche.cl-vue:not(.is-legal) .ed,body.cl-on .fiche.cl-vue:not(.is-legal) .ed *{color:#141616!important;-webkit-text-fill-color:#141616}
+body.cl-on .fiche.cl-vue:not(.is-legal) .ed .ed__r dt{opacity:.55}
+body.cl-on .fiche.cl-vue:not(.is-legal) .ed .cl-num{opacity:.5}
+body.cl-on .fiche.cl-vue:not(.is-legal) .ed .cl-bas button{border:0!important;background:none!important;padding:0!important;box-shadow:none!important;border-radius:0!important;width:auto!important;height:auto!important}
+body.cl-on .fiche.cl-vue:not(.is-legal) .ed .ed__tags{opacity:.5}
+body.cl-on .fiche.cl-vue:not(.is-legal) .ed .ed__tags span{color:#141616!important}
+body.cl-on .fiche.cl-vue:not(.is-legal) .fiche__bar button{opacity:1!important;color:#141616!important}
+@media (max-width:800px){body.cl-on .fiche.cl-vue:not(.is-legal) .fiche__bar button{color:#141616!important;opacity:.6!important}}
+
+/* bouton « Rejouer » : léger, centré sur la vidéo, une flèche ronde et le mot */
+body.cl-on .fiche.cl-vue .planche .fiche__intro{position:relative!important}
+body.cl-on .fiche.cl-vue .planche .fiche__revoir{position:absolute!important;left:50%!important;top:50%!important;right:auto!important;bottom:auto!important;transform:translate(-50%,-50%)!important;display:flex;flex-direction:column;align-items:center;gap:8px;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;color:#fff!important;font:600 11px A,Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:0;pointer-events:none;transition:opacity .3s;text-shadow:0 0 12px rgba(0,0,0,.45)}
+body.cl-on .fiche.cl-vue .planche .fiche__revoir.is-fin{opacity:1;pointer-events:auto}
+body.cl-on .fiche.cl-vue .planche .fiche__revoir svg{width:34px;height:34px;padding:9px;border:1.5px solid currentColor;border-radius:50%;box-sizing:border-box;filter:drop-shadow(0 0 8px rgba(0,0,0,.35))}
+body.cl-on .fiche.cl-vue .planche .fiche__revoir svg path{stroke-width:2}
+
+/* de l'air entre le contenu et le bord du classeur */
+body.cl-on .fiche.cl-vue .dos .carton{padding:clamp(28px,3vw,52px) calc(var(--o) + clamp(20px,2.2vw,36px)) clamp(28px,3vw,52px) clamp(28px,3vw,52px)}
+@media (max-width:800px){body.cl-on .fiche.cl-vue .dos .carton{padding:46px 18px 22px}}

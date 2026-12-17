@@ -1,0 +1,188 @@
+/* Page Projets : classeurs verticaux (liste) et projet ouvert en deux volets.
+   Ce fichier ne touche que la page « Projets » : il habille la liste et la fiche existantes (main.js)
+   sans les remplacer, donc vidéos, mockups de sites et feuilletage des books restent ceux du site. */
+(function () {
+  var page = document.querySelector('[data-id="mes-projets"]'), pj = page && page.querySelector('.pj'), fiche = document.querySelector('.fiche');
+  var P = window.PROJETS || [], boutons = pj ? [].slice.call(pj.querySelectorAll('.pj__c')) : [];
+  if (!pj || !fiche || !P.length || !boutons.length) return;
+  var DIR = 'media/classeurs/';
+  /* id, rubrique, nom, couleur du carton, couleur du texte, cadrage de l'image, papier, image, -, texte clair */
+  var L = [
+    ['megaera','id','Compagnie Megaera','#F9F8FF','#F34646','43% 50%','grain-0.jpg','megaera.jpg','',0],
+    ['obscura','ux','Obscura','#DEDAD0','#1F1B1D','50% 40%','grain-0.jpg','obscura.jpg','',0],
+    ['camille-book','print','Book photographie · Camille','#CDBEA5','#1F1B1D','50% 50%','grain-3.jpg','camille-book.jpg','',0],
+    ['lueur-mockup','id','Lueur','#D9D395','#1F1B1D','55% 50%','grain-1.jpg','lueur-mockup.jpg','',0],
+    ['poster05','print','Festival','#BE8156','#1F1B1D','38% 50%','grain-2.jpg','poster05.jpg','',0],
+    ['mira','print','Mira Magazine','#B23218','#F6F2EE','55% 50%','grain-0.jpg','mira.jpg','',1],
+    ['site-lumina','ux','Lumina','#8C2814','#F6F2EE','55% 50%','grain-3.jpg','site-lumina.jpg','',1],
+    ['ostal-book','print','Book design mobilier · Atelier Ostal','#9C7A5C','#F6F2EE','62% 50%','grain-4.jpg','ostal-book.jpg','',1],
+    ['reborn-mockup','id','Reborn','#A8917C','#1F1B1D','45% 50%','grain-0.jpg','reborn-mockup.jpg','',0],
+    ['site-deco','ux','Alma · Décoration d’intérieur','#B5AB9A','#1F1B1D','55% 50%','grain-1.jpg','site-deco.jpg','',0],
+    ['breath-2','print','Breath','#BDBFAA','#1F1B1D','52% 50%','grain-3.jpg','breath-2.jpg','',0],
+    ['louis-book','print','Book gastronomique · Louis','#8D8F6C','#1F1B1D','30% 50%','grain-0.jpg','louis-book.jpg','',0],
+    ['affiche-2','print','Game Over','#8FA090','#1F1B1D','50% 50%','grain-2.jpg','affiche-2.jpg','',0],
+    ['affiche-3','print','Oxytocine','#647F89','#F6F2EE','62% 50%','grain-4.jpg','affiche-3.jpg','',1],
+    ['cobra','print','Armanoïde','#606B83','#F6F2EE','50% 50%','grain-0.jpg','cobra.jpg','',1],
+    ['megaera-site','ux','Compagnie Megaera · Site web','#77716C','#F6F2EE','50% 50%','grain-1.jpg','megaera-site.jpg','',1],
+    ['noir','print','Noir Expo','#4A4743','#F6F2EE','50% 50%','grain-3.jpg','noir.jpg','',1],
+    ['drop-3d','id','Drop','#3B3B3E','#F6F2EE','50% 50%','grain-0.jpg','drop-main.jpg','',1]
+  ];
+  var idx = {}; P.forEach(function (p, i) { idx[p.id] = i; });
+  L = L.filter(function (r) { return idx[r[0]] !== undefined; });
+  var tel = matchMedia('(max-width:800px)'), M = tel.matches;
+  var O = M ? 28 : 34, COUV = M ? 74 : 178, DEC = 24;
+  document.body.classList.add('cl-on'); pj.classList.add('has-cl');
+
+  var root = document.createElement('div'); root.className = 'cl';
+  root.innerHTML = '<div class="cl-fil" role="group" aria-label="Filtrer les projets"></div><div class="cl-main"><div class="pile"></div></div>';
+  pj.appendChild(root);
+  var main = root.querySelector('.cl-main'), pile = root.querySelector('.pile'), fil = root.querySelector('.cl-fil');
+  var vrai = pj.querySelector('.pj__fil'), filtre = 'all';
+
+  function feuille(z, c, t, papier, html) {
+    var f = document.createElement('div'); f.className = 'feuille'; f.style.zIndex = z;
+    f.style.setProperty('--c', c); f.style.setProperty('--t', t); f.style.setProperty('--o', O + 'px'); f.style.setProperty('--p', 'url("' + new URL(DIR + papier, document.baseURI).href + '")');
+    f.innerHTML = '<div class="carton">' + html + '</div>'; pile.appendChild(f); return f;
+  }
+  var couv = feuille(100, '#C82B0A', '#4A0E02', 'grain-0.jpg', '<div class="titre">Portfolio</div><div class="plume">Projets</div><div class="sous encre">Identité visuelle · Web design<br>Print et édition</div><div class="ref encre">ORAE_2026 //</div><div class="languette"><span class="encre">Sélection</span></div>');
+  couv.classList.add('couverture');
+  function num(i) { return String(i + 1).padStart(2, '0'); }
+  var F = L.map(function (r, i) {
+    var soon = P[idx[r[0]]].d.soon;
+    var f = feuille(L.length - i, r[3], r[4], r[6], '<div class="fenetre"><img src="' + DIR + r[7] + '" alt="" style="object-position:' + r[5] + '"></div><div class="languette"><span class="encre">Projet_' + num(i) + ' // ' + r[2] + '</span></div>');
+    if (r[9]) f.classList.add('clair'); if (soon) f.classList.add('is-soon');
+    var c = f.querySelector('.carton'); c.setAttribute('role', 'button'); c.tabIndex = soon ? -1 : 0; c.setAttribute('aria-label', r[2]);
+    c.onmouseenter = function () { if (soon) return; f.classList.add('tiree'); if (f === F.filter(function (g) { return !g.hidden; }).pop()) f.style.transform = 'translateX(-10px)'; };
+    c.onmouseleave = function () { f.classList.remove('tiree'); f.style.transform = ''; };
+    c.onclick = function () { if (!soon) ouvrir(i, f); };
+    c.onkeydown = function (e) { if ((e.key === 'Enter' || e.key === ' ') && !soon) { e.preventDefault(); ouvrir(i, f); } };
+    return f;
+  });
+
+  /* rubriques : elles pilotent les boutons d'origine (le reste du site, comme les liens des services, continue de fonctionner) */
+  var CATS = [['all', 'Tout'], ['ux', 'Web design'], ['print', 'Print et édition'], ['id', 'Identité visuelle']];
+  function compte(g) { var n = L.filter(function (r) { return g === 'all' || r[1] === g; }).length; return (n < 10 ? '0' : '') + n; }
+  CATS.forEach(function (c) {
+    var x = document.createElement('button'); x.type = 'button'; x.dataset.g = c[0]; x.innerHTML = c[1] + '<sup>' + compte(c[0]) + '</sup>'; x.setAttribute('aria-pressed', c[0] === 'all');
+    x.onclick = function () { var v = vrai.querySelector('[data-g="' + c[0] + '"]'); if (v) v.click(); poser(c[0]); };
+    fil.appendChild(x); fil.appendChild(document.createTextNode(' '));
+  });
+  function poser(g) { if (g === filtre) return; filtre = g; [].forEach.call(fil.querySelectorAll('button'), function (y) { y.setAttribute('aria-pressed', y.dataset.g === g); }); placer(); }
+  new MutationObserver(function () { var b = vrai.querySelector('[aria-pressed="true"]'); if (b) poser(b.dataset.g); }).observe(vrai, { attributes: true, attributeFilter: ['aria-pressed'], subtree: true });
+
+  /* découpe d'une feuille : bord droit en x, onglet de hauteur h à partir de y */
+  function decoupe(f, x, y, h) {
+    var H = f.offsetHeight, c = f.querySelector('.carton'), l = f.querySelector('.languette');
+    f.style.width = (x + O) + 'px'; l.style.top = y + 'px'; l.style.height = h + 'px';
+    c.style.clipPath = "path('M 0 0 H " + (x - 6) + ' Q ' + x + ' 0 ' + x + ' 6 V ' + y + ' C ' + x + ' ' + (y + 10) + ' ' + (x + O) + ' ' + (y + 8) + ' ' + (x + O) + ' ' + (y + 20) + ' V ' + (y + h - 20) + ' C ' + (x + O) + ' ' + (y + h - 8) + ' ' + x + ' ' + (y + h - 10) + ' ' + x + ' ' + (y + h) + ' V ' + H + " H 0 Z')";
+  }
+  var COUVS = { all: ['Portfolio', 'Identité visuelle · Web design<br>Print et édition', '#C82B0A', '#4A0E02'], ux: ['UX/UI Design', 'Web design', '#B5D6A4', '#1C4A28'], print: ['Édition & Print', 'Print et édition', '#ADC4EC', '#182C66'], id: ['Logo & Identité', 'Identité visuelle', '#EDB6C6', '#681838'] };
+  function placer() {
+    if (!main.clientWidth) return;
+    M = tel.matches; O = M ? 28 : 34; COUV = M ? 74 : 178;
+    F.forEach(function (f, i) { f.hidden = !(filtre === 'all' || L[i][1] === filtre); f.style.setProperty('--o', O + 'px'); }); couv.style.setProperty('--o', O + 'px');
+    var vus = F.filter(function (f) { return !f.hidden; }), n = vus.length, W = main.clientWidth, H = main.clientHeight;
+    var cv = COUVS[filtre], t = couv.querySelector('.titre'), s = couv.querySelector('.sous'), pl = couv.querySelector('.plume');
+    couv.style.setProperty('--c', cv[2]); couv.style.setProperty('--t', cv[3]); t.textContent = cv[0];
+    if (M) {
+      pile.style.width = ''; pile.style.height = '';
+      var T = 22;
+      var forme = function (f, x, w) { var HH = f.offsetHeight, l = f.querySelector('.languette'); l.style.left = x + 'px'; l.style.width = w + 'px'; f.querySelector('.carton').style.clipPath = "path('M 0 " + (T + 6) + ' Q 0 ' + T + ' 6 ' + T + ' H ' + x + ' C ' + (x + 9) + ' ' + T + ' ' + (x + 7) + ' 0 ' + (x + 18) + ' 0 H ' + (x + w - 18) + ' C ' + (x + w - 7) + ' 0 ' + (x + w - 9) + ' ' + T + ' ' + (x + w) + ' ' + T + ' H ' + (W - 6) + ' Q ' + W + ' ' + T + ' ' + W + ' ' + (T + 6) + ' V ' + HH + " H 0 Z')"; };
+      vus.forEach(function (f, i) { f.style.zIndex = i + 2; f.style.width = ''; var w = Math.ceil(f.querySelector('.languette span').offsetWidth) + 44; forme(f, 6 + [0, .5, 1][i % 3] * (W - w - 12), w); });
+      couv.style.zIndex = 1; couv.style.width = ''; forme(couv, W - 132, 118);
+      t.style.fontSize = '100px'; t.style.fontSize = Math.min(76, 100 * (W - 32) / t.offsetWidth) + 'px';
+      pl.style.fontSize = '100px'; pl.style.fontSize = Math.min(100 * t.offsetWidth * .56 / pl.offsetWidth, 110) + 'px';
+      pl.style.left = (16 + t.offsetWidth * .73 - pl.offsetWidth / 2) + 'px'; pl.style.top = (36 + t.offsetHeight * .72 - pl.offsetHeight / 2) + 'px';
+      return;
+    }
+    couv.style.zIndex = 100;
+    var base = Math.max(66, (W - COUV - O) / n);
+    pile.style.width = (COUV + base * n + O) + 'px';
+    var h = Math.ceil(Math.max.apply(null, F.map(function (f) { return f.querySelector('.languette span').offsetWidth || 0; }))) + 40;
+    vus.forEach(function (f, i) {
+      var x = DEC + COUV + base * (i + 1), y = 22 + (i % 3) * Math.max(0, Math.min(62, (H - h - 130) / 2));
+      decoupe(f, x, y, h); f.querySelector('.fenetre').style.width = (base - 16) + 'px';
+    });
+    decoupe(couv, DEC + COUV, 34, 150);
+    s.innerHTML = filtre === 'all' ? cv[1] : cv[1] + '<br>' + (n < 10 ? '0' : '') + n + ' projets';
+    var r = couv.querySelector('.ref');
+    t.style.fontSize = '100px'; var taille = Math.min(132, 100 * (H - 130) / t.offsetWidth); t.style.fontSize = taille + 'px';
+    t.style.left = (DEC + COUV - O + 4 - t.offsetHeight) + 'px';
+    var Lg = t.offsetWidth; pl.style.fontSize = '100px'; pl.style.fontSize = Math.min(100 * Lg * .56 / pl.offsetWidth, 240) + 'px';
+    var cx = parseFloat(t.style.left) + t.offsetHeight / 2, cy = 22 + Lg * .73;
+    pl.style.left = (cx - pl.offsetWidth / 2) + 'px'; pl.style.top = (cy - pl.offsetHeight / 2) + 'px';
+    s.style.left = (DEC + 14) + 'px'; s.style.top = '24px'; r.style.left = (DEC + 18) + 'px';
+  }
+  var raf = 0; function replacer() { cancelAnimationFrame(raf); raf = requestAnimationFrame(placer); }
+  addEventListener('resize', replacer); tel.addEventListener && tel.addEventListener('change', replacer);
+  document.fonts.ready.then(placer);
+  new ResizeObserver(replacer).observe(main);
+  document.addEventListener('langue', function () { setTimeout(placer, 30); });
+
+  /* ---------- projet ouvert ---------- */
+  var courant = -1, sens = 0;
+  function visibles() { return L.map(function (r, k) { return k; }).filter(function (k) { return (filtre === 'all' || L[k][1] === filtre) && !P[idx[L[k][0]]].d.soon; }); }
+  function ouvrir(k) { var b = boutons[idx[L[k][0]]]; if (!b) return; courant = k; b.click(); }
+  /* la fiche d'origine se construit (main.js) ; on la range ensuite dans le classeur sombre et le volet blanc */
+  pj.querySelector('.pj__row').addEventListener('click', function (e) {
+    if (courant < 0 || !e.target.closest('.pj__c')) return;
+    habiller();
+  });
+  function habiller() {
+    var k = courant, r = L[k], corps = fiche.querySelector('.fiche__body'); if (!corps || fiche.classList.contains('is-legal')) return;
+    var intro = corps.querySelector('.fiche__intro'), ed = corps.querySelector('.ed'); if (!ed) return;
+    var ev = ed.querySelector('.ed__v');
+    fiche.classList.add('cl-vue'); fiche.style.setProperty('--o', O + 'px');
+    var dos = document.createElement('div'); dos.className = 'dos clair'; dos.style.setProperty('--o', O + 'px'); dos.style.setProperty('--p', 'url("' + new URL(DIR + 'grain-0.jpg', document.baseURI).href + '")');
+    dos.innerHTML = '<div class="carton"><div class="planche"></div><div class="languette"><span class="encre"></span></div></div>';
+    var planche = dos.querySelector('.planche'); dos.querySelector('.languette span').textContent = 'Projet_' + num(k) + ' // ' + r[2];
+    if (intro) planche.appendChild(intro); if (ev) planche.appendChild(ev);
+    var film = !!(intro || planche.querySelector('video'));
+    fiche.classList.toggle('film', film);
+    corps.insertBefore(dos, corps.firstChild);
+    var d = P[idx[r[0]]].d, txt = ed.querySelector('.ed__txt');
+    var tete = document.createElement('div'); tete.className = 'cl-tete';
+    tete.innerHTML = '<p class="cl-num">Projet_' + num(k) + '</p><h2></h2>'; tete.querySelector('h2').textContent = d.title;
+    ed.insertBefore(tete, ed.firstChild);
+    var liste = visibles(), pos = liste.indexOf(k), n = liste.length;
+    if (pos >= 0 && n > 1) {
+      var bas = document.createElement('div'); bas.className = 'cl-bas';
+      [[liste[(pos - 1 + n) % n], 'cl-prec', '← Précédent', -1], [liste[(pos + 1) % n], 'cl-suiv', 'Suivant →', 1]].forEach(function (z) {
+        var b = document.createElement('button'); b.type = 'button'; b.className = z[1]; b.innerHTML = '<small>' + z[2] + '</small><span></span>'; b.lastChild.textContent = L[z[0]][2];
+        b.onclick = function () { aller(z[0], z[3]); }; bas.appendChild(b);
+      });
+      ed.appendChild(bas);
+    }
+    var fermer = fiche.querySelector('.fiche__bar button'); if (fermer) fermer.textContent = M ? 'Fermer ×' : '← Tous les projets';
+    /* « Rejouer » : une simple flèche ronde au centre de la vidéo, visible seulement quand elle est finie */
+    var rev = planche.querySelector('.fiche__revoir'), vid = intro && intro.querySelector('video');
+    if (rev) { var sp = rev.querySelector('span'); if (sp) sp.textContent = 'Rejouer'; rev.setAttribute('aria-label', 'Rejouer la vidéo');
+      if (vid) { var fin = function (oui) { rev.classList.toggle('is-fin', oui); }; fin(vid.ended); vid.addEventListener('ended', function () { fin(true); }); vid.addEventListener('play', function () { fin(false); }); } }
+    fiche.classList.add('cl-pret');
+    tailler();
+    if (sens && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      [dos, ed].forEach(function (el) { el.animate([{ transform: 'translateX(' + sens * 100 + 'px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 420, easing: 'cubic-bezier(.2,.8,.2,1)' }); });
+    }
+    sens = 0;
+  }
+  function aller(k, s) { sens = s; fiche.classList.remove('cl-pret'); ouvrir(k); }
+  /* la languette du classeur ouvert : même découpe que dans le modèle */
+  function tailler() {
+    var dos = fiche.querySelector('.dos'); if (!dos || fiche.hidden) return;
+    var c = dos.querySelector('.carton'), l = dos.querySelector('.languette'), o = O, W = dos.clientWidth, H = dos.clientHeight, x = W - o, y = M ? 40 : 96;
+    if (M) { var T = 26, X = 14, w = Math.ceil(l.firstElementChild.offsetWidth) + 44; l.style.left = X + 'px'; l.style.width = w + 'px';
+      c.style.clipPath = "path('M 0 " + (T + 6) + ' Q 0 ' + T + ' 6 ' + T + ' H ' + X + ' C ' + (X + 9) + ' ' + T + ' ' + (X + 7) + ' 0 ' + (X + 18) + ' 0 H ' + (X + w - 18) + ' C ' + (X + w - 7) + ' 0 ' + (X + w - 9) + ' ' + T + ' ' + (X + w) + ' ' + T + ' H ' + (W - 6) + ' Q ' + W + ' ' + T + ' ' + W + ' ' + (T + 6) + ' V ' + H + " H 0 Z')"; return; }
+    var h = Math.min(l.firstElementChild.offsetWidth + 56, H - y - 20);
+    l.style.top = y + 'px'; l.style.height = h + 'px';
+    c.style.clipPath = "path('M 0 0 H " + (x - 6) + ' Q ' + x + ' 0 ' + x + ' 6 V ' + y + ' C ' + x + ' ' + (y + 10) + ' ' + (x + o) + ' ' + (y + 8) + ' ' + (x + o) + ' ' + (y + 20) + ' V ' + (y + h - 20) + ' C ' + (x + o) + ' ' + (y + h - 8) + ' ' + x + ' ' + (y + h - 10) + ' ' + x + ' ' + (y + h) + ' V ' + H + " H 0 Z')";
+  }
+  addEventListener('resize', tailler);
+  new MutationObserver(function () { if (fiche.hidden) { fiche.classList.remove('cl-vue', 'cl-pret', 'film'); courant = -1; } }).observe(fiche, { attributes: true, attributeFilter: ['hidden'] });
+  /* clavier et glisser sur le côté : passer d'un projet à l'autre dans l'ordre de la rubrique */
+  function voisin(s) { if (fiche.hidden || !fiche.classList.contains('cl-vue')) return; var b = fiche.querySelector(s > 0 ? '.cl-suiv' : '.cl-prec'); if (b) b.click(); }
+  addEventListener('keydown', function (e) { if ((e.key === 'ArrowRight' || e.key === 'ArrowLeft') && !/input|textarea|select/i.test((e.target.tagName || '')) && !(e.target.closest && e.target.closest('.car__piste,.carv__piste'))) voisin(e.key === 'ArrowRight' ? 1 : -1); });
+  var x0 = null, y0 = 0, pris = false, tp = 0;
+  fiche.addEventListener('touchstart', function (e) { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; y0 = e.touches[0].clientY; }, { passive: true });
+  fiche.addEventListener('touchend', function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null; if (Math.abs(dx) > 70 && Math.abs(dx) > 1.6 * Math.abs(dy) && !e.target.closest('.car__piste,.duo__scr,.livre')) voisin(dx < 0 ? 1 : -1); }, { passive: true });
+  fiche.addEventListener('wheel', function (e) { if (!fiche.classList.contains('cl-vue') || Math.abs(e.deltaX) <= Math.abs(e.deltaY) || e.target.closest('.car__piste,.duo__scr,.livre')) return; e.preventDefault(); clearTimeout(tp); tp = setTimeout(function () { pris = false; }, 220); if (!pris && Math.abs(e.deltaX) > 25) { pris = true; voisin(e.deltaX > 0 ? 1 : -1); } }, { passive: false });
+})();
