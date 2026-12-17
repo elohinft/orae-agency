@@ -187,7 +187,7 @@ body.cl-on .fiche.cl-vue .dos .carton{padding:clamp(28px,3vw,52px) calc(var(--o)
 
 /* mobile : couverture plus haute pour que « Projets » ne soit plus coupé ; pochette plastique plus visible */
 @media (max-width:800px){
- body.cl-on .cl .pile .couverture{height:172px!important}
+ body.cl-on .cl .pile .couverture{height:186px!important}
  body.cl-on .cl .pile .carton::before{opacity:.85;background:linear-gradient(transparent 22px,rgba(255,255,255,.55) 23px,transparent 30px),linear-gradient(115deg,rgba(255,255,255,.28) 0,transparent 38%,rgba(255,255,255,.18) 62%,transparent 80%),url(../media/classeurs/film.png) right var(--dy,0px)/420px 1200px}
 }
 
@@ -257,7 +257,7 @@ body.cl-on .fiche.cl-vue .cl-bas small{display:none}
 :is(.cl,.fiche.cl-vue) .plume{padding:.28em .4em .34em;line-height:1}
 
 /* projet ouvert : le logo et le menu du site restent toujours visibles au-dessus */
-body.cl-open .nav{z-index:40;background:#EAEAEA;color:#141616!important;transition:none}
+body.cl-open .nav{z-index:40;background:#fff;color:#141616!important;transition:none}
 body.cl-on .fiche.cl-vue:not(.is-legal){inset:var(--nav) 0 0 0!important}
 body.cl-on .fiche.cl-vue .dos{min-height:calc(100vh - var(--nav))}
 body.cl-on .fiche.cl-vue .dos .carton{min-height:calc(100vh - var(--nav))}
@@ -273,3 +273,9 @@ body.cl-on .fiche.cl-vue:not(.is-legal) .fiche__bar{top:var(--nav)}
  body.cl-on .fiche.cl-vue:not(.is-legal) .fiche__bar{position:fixed!important;top:var(--nav)!important;left:0!important;z-index:35;pointer-events:none}
  body.cl-on .fiche.cl-vue:not(.is-legal) .fiche__bar button{pointer-events:auto;background:rgba(255,255,255,.92)!important;border-radius:50%!important;width:40px!important;height:40px!important;box-shadow:none;margin-left:4px}
 }
+
+/* précédent / suivant : deux petits boutons ronds */
+body.cl-on .fiche.cl-vue .cl-bas button{width:46px!important;height:46px!important;border:1.5px solid #141616!important;border-radius:50%!important;background:none!important}
+body.cl-on .fiche.cl-vue .cl-bas .cl-prec svg{transform:scaleX(-1)}
+
+body.cl-on .fiche.cl-vue:not(.is-legal) .ed .cl-bas button{width:46px!important;height:46px!important;border:1.5px solid #141616!important;border-radius:50%!important;background:none!important;padding:0!important}

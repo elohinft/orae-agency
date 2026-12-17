@@ -102,9 +102,9 @@
       couv.style.zIndex = 1; couv.style.width = ''; forme(couv, W - 132, 118);
       t.style.fontSize = '100px'; t.style.fontSize = Math.min(76, 100 * (W - 32) / t.offsetWidth) + 'px';
       pl.style.fontSize = '100px'; pl.style.fontSize = Math.min(100 * t.offsetWidth * .56 / pl.offsetWidth, 110) + 'px';
-      var vis = 172 - 50 - 6;   /* hauteur de la couverture moins ce que cache le premier classeur */
-      if (pl.offsetHeight > vis - 30) pl.style.fontSize = (parseFloat(pl.style.fontSize) * (vis - 30) / pl.offsetHeight) + 'px';
-      pl.style.left = (16 + t.offsetWidth * .73 - pl.offsetWidth / 2) + 'px'; pl.style.top = Math.min(36 + t.offsetHeight * .72 - pl.offsetHeight / 2, vis - pl.offsetHeight) + 'px';
+      var vis = 186 - 50 - 6;   /* hauteur de la couverture moins ce que cache le premier classeur */
+      if (pl.offsetHeight > vis - 6) pl.style.fontSize = (parseFloat(pl.style.fontSize) * (vis - 6) / pl.offsetHeight) + 'px';
+      pl.style.left = Math.min(16 + t.offsetWidth + 4 - pl.offsetWidth, W - pl.offsetWidth - 2) + 'px'; pl.style.top = Math.min(36 + t.offsetHeight * .72 - pl.offsetHeight / 2, vis - pl.offsetHeight) + 'px';
       return;
     }
     couv.style.zIndex = 100;
@@ -188,7 +188,7 @@
     var liste = visibles(), pos = liste.indexOf(k), n = liste.length;
     if (pos >= 0 && n > 1) {
       var bas = document.createElement('div'); bas.className = 'cl-bas';
-      var FL = '<svg viewBox="0 0 40 16" width="40" height="16" aria-hidden="true"><path d="M1 8h37M31 1l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
+      var FL = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
       [[liste[(pos - 1 + n) % n], 'cl-prec', 'Projet précédent', -1], [liste[(pos + 1) % n], 'cl-suiv', 'Projet suivant', 1]].forEach(function (z) {
         var b = document.createElement('button'); b.type = 'button'; b.className = z[1]; b.setAttribute('aria-label', z[2]); b.innerHTML = FL;
         b.onclick = function () { aller(z[0], z[3]); }; bas.appendChild(b);
