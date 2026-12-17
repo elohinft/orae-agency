@@ -92,7 +92,7 @@
 .pj.has-cl{position:static}
 .pj.has-cl>.pj__fil,.pj.has-cl>.pj__corps,.pj.has-cl>.gal,.pj.has-cl>.galm{display:none!important}
 [data-id="mes-projets"] .scroll{bottom:0;overflow:hidden}
-@media (max-width:800px){[data-id="mes-projets"] .scroll{bottom:var(--foot)}}
+@media (max-width:800px){.ft[data-page="mes-projets"]{display:none}}
 .cl .cl-fil{padding-top:clamp(8px,2vh,24px)}
 .cl .feuille.is-soon .carton{cursor:default}
 .cl .carton:focus-visible{outline:2px solid #000;outline-offset:-4px}
