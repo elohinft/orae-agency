@@ -177,9 +177,9 @@
     } else h = head;
     var livre = h.indexOf('class="livre"') > -1;
     Livre.stop();
-    if (d.mockup) h += img(d.mockup, d.title, 'is-wide');
-    if (!d.browser && !livre) { if (!list.length && !d.mockup) list = [p.src]; h += d.colonnes ? row(list, d.title).replace('fiche__row', 'fiche__row fiche__row--5') : d.imgsRow || list.length > 1 ? row(list, d.title) : list.map(function (s) { return img(s, d.title); }).join(''); }
-    if (d.video) h = '<video class="fiche__video" src="' + esc(srcFilm(d.video)) + '" poster="' + esc(d.poster || '') + '" muted loop playsinline preload="auto"' + (reduce ? ' controls' : ' autoplay') + ' aria-label="' + esc(d.title) + ', animation"></video>' + h;
+    if (d.mockup && !d.introSeul) h += img(d.mockup, d.title, 'is-wide');
+    if (!d.browser && !livre && !d.sansImages) { if (!list.length && !d.mockup) list = [p.src]; h += d.colonnes ? row(list, d.title).replace('fiche__row', 'fiche__row fiche__row--5') : d.imgsRow || list.length > 1 ? row(list, d.title) : list.map(function (s) { return img(s, d.title); }).join(''); }
+    if (d.video && !d.introSeul) h = '<video class="fiche__video" src="' + esc(srcFilm(d.video)) + '" poster="' + esc(d.poster || '') + '" muted loop playsinline preload="auto"' + (reduce ? ' controls' : ' autoplay') + ' aria-label="' + esc(d.title) + ', animation"></video>' + h;
     lastCard = b; var corps = fiche.querySelector('.fiche__body'); corps.innerHTML = h;
     /* visuels et animations d'un côté, texte et infos de l'autre */
     var info = corps.querySelector('.fiche__head'), media = document.createElement('div'); media.className = 'fiche__media';
@@ -189,6 +189,27 @@
     [].slice.call(media.querySelectorAll('img')).slice(0, 3).forEach(function (im) { im.loading = 'eager'; });   /* les premiers visuels s'ouvrent tout de suite */
     depF.page.scrollTop = 0; titre.textContent = d.title; depF.ouvrir(false);
     clearTimeout(fermeture); fiche.classList.remove('is-closing'); fiche.hidden = false; fiche.scrollTop = 0; fiche.tabIndex = -1; fiche.focus({ preventScroll: true });
+    /* vidéo d'ouverture : lue tout de suite en grand ; une fois finie, la fiche descend toute seule vers le texte */
+    if (d.intro) {
+      var sec = document.createElement('div'); sec.className = 'fiche__intro';
+      sec.innerHTML = '<video src="' + esc(d.intro) + '" poster="' + esc(d.introPoster || '') + '" muted playsinline preload="auto"' + (reduce ? ' controls' : ' autoplay') + ' aria-label="' + esc(d.title) + ', présentation"></video>';
+      corps.insertBefore(sec, corps.firstChild);
+      var pc = corps.querySelector('.car');
+      if (!pc) { var rg = corps.querySelector('.fiche__row'); if (rg) { pc = document.createElement('div'); pc.className = 'car' + (rg.querySelectorAll('img').length <= 5 ? ' car--peu' : ''); var pp = document.createElement('div'); pp.className = 'car__piste'; [].slice.call(rg.querySelectorAll('img')).forEach(function (im) { im.loading = 'eager'; pp.appendChild(im); }); pc.appendChild(pp); rg.remove(); } }
+      if (pc) { if (d.vignettes === 'paysage') pc.classList.add('car--paysage'); var nb = pc.querySelectorAll('img').length; pc.style.setProperty('--cols', nb > 5 ? Math.ceil(nb / 2) : nb); sec.appendChild(pc); }   /* le petit carrousel d'images se range sous la vidéo */
+      var iv = sec.firstChild, lu = false;
+      iv.muted = true;
+      var stopAuto = function () { lu = true; };
+      var armer = function () { lu = false; ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(function (n) { fiche.addEventListener(n, stopAuto, { passive: true, once: true }); }); };
+      armer();
+      iv.addEventListener('ended', function () { if (lu || fiche.hidden) return; var cible = corps.querySelector('.ed'); if (cible) fiche.scrollTo({ top: fiche.scrollTop + cible.getBoundingClientRect().top - fiche.getBoundingClientRect().top - 74, behavior: reduce ? 'auto' : 'smooth' }); });
+      /* bouton pour revoir la vidéo depuis le début */
+      var rev = document.createElement('button'); rev.type = 'button'; rev.className = 'fiche__revoir'; rev.setAttribute('aria-label', 'Revoir la vidéo');
+      rev.innerHTML = '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v5h5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg><span>Revoir</span>';
+      rev.addEventListener('click', function () { armer(); fiche.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); iv.currentTime = 0; var r = iv.play(); if (r) r.catch(function () { iv.controls = true; }); });
+      sec.appendChild(rev);
+      if (!reduce) { var pl = iv.play(); if (pl) pl.catch(function () { iv.controls = true; }); }
+    }
     telephone(); demoBureau();
     var film = corps.querySelector('.fiche__video'); if (film) { film.muted = true; if (!reduce) { var lecture = film.play(); if (lecture) lecture.catch(function () { film.controls = true; }); } }
     if (livre) Livre.ouvrir(d);
@@ -266,11 +287,14 @@
         [].slice.call(media.children).forEach(function (n) { if (n.tagName !== 'VIDEO') n.remove(); });
         cv.appendChild(pv); cv.appendChild(nv); media.appendChild(cv);
         var nn = nv.querySelector('.car__n');
-        var pasV = function () { var a1 = autres[0], b1 = autres[1]; return b1.offsetTop - a1.offsetTop || a1.offsetHeight; };
-        pv.addEventListener('scroll', function () { var fin = pv.scrollTop + pv.clientHeight >= pv.scrollHeight - 3; nn.textContent = (fin ? autres.length : Math.min(autres.length, Math.round(pv.scrollTop / (pasV() || 1)) + 1)) + ' / ' + autres.length; }, { passive: true });
-        nv.addEventListener('click', function (e) { var b = e.target.closest('.car__b'); if (b) pv.scrollBy({ top: +b.dataset.d * pasV(), behavior: 'smooth' }); });
+        var relV = function (k) { return autres[k].offsetTop - autres[0].offsetTop; };
+        var courV = function () { var k = 0; for (var q = 0; q < autres.length; q++) if (relV(q) <= pv.scrollTop + 4) k = q; return k; };
+        var cibleV = function (dir) { var cur = pv.scrollTop, mx = pv.scrollHeight - pv.clientHeight, t = cur, q; if (dir > 0) { for (q = 0; q < autres.length; q++) if (relV(q) > cur + 4) { t = relV(q); break; } if (t === cur) t = mx; } else { for (q = autres.length - 1; q >= 0; q--) if (relV(q) < cur - 4) { t = relV(q); break; } if (t === cur) t = 0; } return Math.max(0, Math.min(mx, t)); };
+        var pasV = function () { return Math.max(1, cibleV(1) - pv.scrollTop); };
+        pv.addEventListener('scroll', function () { var fin = pv.scrollTop + pv.clientHeight >= pv.scrollHeight - 3; nn.textContent = (fin ? autres.length : courV() + 1) + ' / ' + autres.length; }, { passive: true });
+        nv.addEventListener('click', function (e) { var b = e.target.closest('.car__b'); if (b) pv.scrollTo({ top: cibleV(+b.dataset.d), behavior: 'smooth' }); });
         autoCarrousel(pv, true, pasV, nv);
-        pv.addEventListener('keydown', function (e) { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); pv.scrollBy({ top: (e.key === 'ArrowDown' ? 1 : -1) * pasV(), behavior: 'smooth' }); } });
+        pv.addEventListener('keydown', function (e) { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); pv.scrollTo({ top: cibleV(e.key === 'ArrowDown' ? 1 : -1), behavior: 'smooth' }); } });
       }
     }
     /* beaucoup d'images : un carrousel horizontal (flèches, glisser, défilement) au lieu d'une grille */
@@ -304,19 +328,30 @@
   }
   /* version ordinateur d'un site : petite démonstration de quelques secondes (elle descend puis remonte), arrêtée dès qu'on la prend en main */
   var demoRaf = 0, demoT = 0;
-  function demoStop() { cancelAnimationFrame(demoRaf); clearTimeout(demoT); }
+  function demoStop() { cancelAnimationFrame(demoRaf); clearTimeout(demoT); demoStops.forEach(function (f) { f(); }); demoStops = []; }
+  /* maquettes de sites (ordinateur, avec un écran fixe) : la page défile toute seule sur quelques écrans, puis revient en haut, en boucle ;
+     dès qu'on prend la main (molette, souris, doigt, clavier), l'animation s'arrête et on défile soi-même */
+  var demoStops = [];
   function demoBureau() {
-    demoStop(); var sc = fiche.querySelector('.duo__win .duo__scr'); if (!sc || reduce || innerWidth <= 760) return;
-    var fin = false; ['pointerdown', 'wheel', 'touchstart', 'keydown'].forEach(function (ev) { sc.addEventListener(ev, function () { fin = true; demoStop(); }, { passive: true, once: true }); });
-    function ease(t) { return t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
-    function etape(t0, de, vers, dur, suite) {
-      function f(ts) { if (fin || fiche.hidden) return; var t = Math.min((ts - t0) / dur, 1); sc.scrollTop = de + (vers - de) * ease(t); if (t < 1) demoRaf = requestAnimationFrame(f); else if (suite) suite(); }
-      demoRaf = requestAnimationFrame(f);
-    }
-    demoT = setTimeout(function () {
-      var max = Math.min(260, sc.scrollHeight - sc.clientHeight); if (max <= 0 || fin) return;
-      etape(performance.now(), 0, max, 1300, function () { demoT = setTimeout(function () { if (!fin) etape(performance.now(), max, 0, 1000); }, 350); });
-    }, 900);
+    demoStop(); if (reduce || innerWidth <= 760) return;
+    [].forEach.call(fiche.querySelectorAll('.duo__win .duo__scr, .duo__phone .duo__scr'), function (sc, k) {
+      var fin = false, raf = 0, tm = 0, im = sc.querySelector('img');
+      function arret() { fin = true; cancelAnimationFrame(raf); clearTimeout(tm); }
+      demoStops.push(arret);
+      ['pointerdown', 'wheel', 'touchstart', 'keydown'].forEach(function (ev) { sc.addEventListener(ev, arret, { passive: true, once: true }); });
+      function ease(x) { return x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; }
+      function aller(de, vers, dur, suite) {
+        var t0 = performance.now();
+        (function f(ts) { if (fin || fiche.hidden) return; var x = Math.min((ts - t0) / dur, 1); sc.scrollTop = de + (vers - de) * ease(x); if (x < 1) raf = requestAnimationFrame(f); else if (suite) suite(); })(t0);
+      }
+      function boucle() {
+        if (fin || fiche.hidden) return;
+        var max = Math.min(sc.scrollHeight - sc.clientHeight, sc.clientHeight * 3.4); if (max <= 0) return;
+        var dur = max / .11;                                 /* vitesse douce et régulière */
+        tm = setTimeout(function () { aller(0, max, dur, function () { tm = setTimeout(function () { aller(max, 0, 1500, function () { tm = setTimeout(boucle, 700); }); }, 900); }); }, 900 + k * 500);
+      }
+      if (im && !im.complete) im.addEventListener('load', boucle, { once: true }); else boucle();
+    });
   }
   var fermeture = 0;
   function videoStop() { [].forEach.call(fiche.querySelectorAll('video'), function (v) { v.pause(); }); }

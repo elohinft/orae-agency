@@ -695,3 +695,64 @@ html:not(.police) .hero svg, html:not(.police) .ct__c { visibility: hidden; }
 .fiche:not(.is-legal) .car__b:hover { color: var(--rouge); }
 .fiche:not(.is-legal) .livre, .fiche:not(.is-legal) .fiche__video { background-color: #141616; }
 .fiche:not(.is-legal) .duo__win, .fiche:not(.is-legal) .duo__phone { background: #141616; }
+
+/* vidéo d'ouverture d'une fiche : plein cadre sous le bandeau ; les vignettes ont exactement la largeur de la vidéo */
+.fiche__intro { display: flex; flex-direction: column; width: min(100%, calc((100vh - max(56px, 9vh) - 74px - 170px) * 16 / 9)); min-width: min(100%, 360px); margin: 0 auto clamp(28px, 5vh, 56px); background: #141616; }
+.fiche__intro video { display: block; flex: none; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; background: #141616; }
+.fiche__intro .car { flex: none; margin: 10px 0 0; }
+.fiche__intro .car__piste { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; overflow: hidden; cursor: default; scroll-snap-type: none; }
+.fiche__intro .car__piste img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+.fiche__intro .car__nav { display: none; }
+@media (max-width: 900px) { .fiche__intro { width: 100%; } .fiche__intro .car__piste { gap: 4px; } }
+.fiche__intro { position: relative; }
+.fiche__revoir { position: absolute; top: 12px; right: 12px; z-index: 2; display: inline-flex; align-items: center; gap: 7px; padding: 8px 12px; border: 0; cursor: pointer; background: #141616; color: #EDEDED; font-family: var(--titre); font-weight: 900; font-size: 12px; letter-spacing: .04em; text-transform: uppercase; }
+.fiche__revoir:hover { color: var(--rouge); }
+.fiche__revoir:focus-visible { outline: 2px solid var(--rouge); outline-offset: 2px; }
+
+/* tous les projets : le visuel en haut, la description (texte, infos, mots-clés) en dessous */
+@media (min-width: 901px) {
+  body.gal-mode .fiche:not(.is-legal) .ed .ed__v, body.gal-mode .fiche:not(.is-legal) .ed--solo .ed__v { grid-column: 1 / -1 !important; grid-row: 1 !important; margin-bottom: clamp(28px, 6vh, 64px); }
+  body.gal-mode .fiche:not(.is-legal) .ed .ed__txt, body.gal-mode .fiche:not(.is-legal) .ed--solo .ed__txt { grid-column: 1 !important; grid-row: 2 !important; margin: 0 0 clamp(24px, 5vh, 56px); }
+  body.gal-mode .fiche:not(.is-legal) .ed .ed__meta, body.gal-mode .fiche:not(.is-legal) .ed--solo .ed__meta { grid-column: 2 !important; grid-row: 2 !important; margin: 0 0 14px; }
+  body.gal-mode .fiche:not(.is-legal) .ed .ed__tags, body.gal-mode .fiche:not(.is-legal) .ed--solo .ed__tags { grid-column: 2 !important; grid-row: 3 !important; margin: 0 0 clamp(24px, 5vh, 56px); }
+}
+@media (max-width: 900px) {
+  .fiche:not(.is-legal) .ed { display: flex; flex-direction: column; }
+  .fiche:not(.is-legal) .ed .ed__v { order: -1; margin-bottom: clamp(24px, 5vh, 44px); }
+}
+
+/* au survol d'un projet : seulement son nom, sans le type ni le reste */
+.gal__t em { display: none; }
+
+/* web design (ordinateur) : vrais formats d'écran, et tout aligné sur la largeur du contenu */
+@media (min-width: 761px) {
+  .fiche .duo { height: auto; min-height: 0; max-height: none; align-items: flex-end; gap: clamp(12px, 1.6vw, 28px); margin-bottom: var(--gap, 14px); }
+  .fiche .duo__win { flex: 1 1 0; }
+  .fiche .duo__win .duo__scr { flex: none; aspect-ratio: 16 / 10; }
+  .fiche .duo__phone { flex: none; width: 15.5%; height: auto; aspect-ratio: 9 / 19; align-self: flex-end; }
+  .fiche .duo__phone .duo__scr { height: 100%; }
+  body.gal-mode .fiche:not(.is-legal) .ed:has(.duo) .ed__v .fiche__img { width: 100%; max-width: none; max-height: none; margin: 0 0 var(--gap); object-fit: fill; }
+}
+@media (min-width: 761px) { .fiche .duo__win:only-child .duo__scr { aspect-ratio: 16 / 9; } }
+
+/* maquettes web : un cadre visible (gris un peu plus clair + fin liseré) pour détacher l'écran et le téléphone du fond */
+.fiche:not(.is-legal) .duo__win, .fiche:not(.is-legal) .duo__phone { background: #2B2E2E; box-sizing: border-box; border: 1px solid #6B6F6F; }
+.fiche:not(.is-legal) .duo__bar i { background: #EDEDED; opacity: .45; }
+.fiche:not(.is-legal) .duo__phone { padding: 6px; }
+.fiche:not(.is-legal) .duo__phone .duo__scr, .fiche:not(.is-legal) .duo__win .duo__scr { background: #141616; }
+@media (max-width: 760px) { .fiche:not(.is-legal) .duo__phone { padding: 3px; } }
+/* maquettes web : coins arrondis */
+.fiche:not(.is-legal) .duo__win { border-radius: 12px; overflow: hidden; }
+.fiche:not(.is-legal) .duo__phone { border-radius: 26px; }
+.fiche:not(.is-legal) .duo__phone .duo__scr { border-radius: 20px; }
+@media (max-width: 760px) { .fiche:not(.is-legal) .duo__win { border-radius: 8px; } .fiche:not(.is-legal) .duo__phone { border-radius: 18px; } .fiche:not(.is-legal) .duo__phone .duo__scr { border-radius: 15px; } }
+/* peu d'images : même carrousel de vignettes carrées, à la même taille que celles des autres projets (5 par largeur de vidéo) */
+.fiche__intro .car--peu .car__piste { grid-auto-columns: calc((100% - 4 * 8px) / 5); }
+/* pages de charte graphique : vignettes en paysage (16/10), toutes visibles sur la largeur de la vidéo */
+.fiche__intro .car--paysage .car__piste img { aspect-ratio: 784 / 500; }
+/* téléphone : toutes les vignettes visibles, sur deux rangées quand il y en a beaucoup */
+@media (max-width: 700px) { .fiche__intro .car__piste { grid-auto-flow: row; grid-template-columns: repeat(var(--cols, 5), minmax(0, 1fr)); grid-auto-columns: auto; } }
+/* fiches à vidéo d'ouverture : le texte suit les visuels de près */
+.fiche__intro { margin-bottom: clamp(16px, 2.5vh, 28px); }
+body.gal-mode .fiche:not(.is-legal) .fiche__intro ~ .ed { padding-top: 0; }
+.fiche:not(.is-legal) .fiche__intro ~ .ed .ed__v { display: none; }

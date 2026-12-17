@@ -64,11 +64,21 @@ window.PROJETS = [
       "tools": "Illustrator · Photoshop",
       "format": "Branding · Logo",
       "imgs": [
-        "media/portfolio/lueur-brand-pop.webp",
-        "media/portfolio/lueur-mockup-pop.webp"
+        "media/portfolio/lueur-cg-1.webp",
+        "media/portfolio/lueur-cg-2.webp",
+        "media/portfolio/lueur-cg-3.webp",
+        "media/portfolio/lueur-cg-4.webp",
+        "media/portfolio/lueur-cg-5.webp",
+        "media/portfolio/lueur-cg-6.webp",
+        "media/portfolio/lueur-cg-7.webp",
+        "media/portfolio/lueur-cg-8.webp"
       ],
+      "vignettes": "paysage",
       "video": "media/video/lueur-collage.mp4",
-      "poster": "media/video/lueur-collage.jpg"
+      "poster": "media/video/lueur-collage.jpg",
+      "intro": "media/video/lueur-mockup-macbook.mp4",
+      "introPoster": "media/video/lueur-mockup-macbook.jpg",
+      "introSeul": true
     },
     "hd": "media/portfolio/lueur-mockup-pop.webp"
   },
@@ -134,11 +144,21 @@ window.PROJETS = [
       "tools": "Figma · Illustrator",
       "format": "Branding · Logo",
       "imgs": [
-        "media/portfolio/reborn-brand-pop.webp",
-        "media/portfolio/reborn-mockup-pop.webp"
+        "media/portfolio/reborn-cg-1.webp",
+        "media/portfolio/reborn-cg-2.webp",
+        "media/portfolio/reborn-cg-3.webp",
+        "media/portfolio/reborn-cg-4.webp",
+        "media/portfolio/reborn-cg-5.webp",
+        "media/portfolio/reborn-cg-6.webp",
+        "media/portfolio/reborn-cg-7.webp",
+        "media/portfolio/reborn-cg-8.webp"
       ],
+      "vignettes": "paysage",
       "video": "media/video/reborn-collage.mp4",
-      "poster": "media/video/reborn-collage.jpg"
+      "poster": "media/video/reborn-collage.jpg",
+      "intro": "media/video/reborn-mockup-ecran.mp4",
+      "introPoster": "media/video/reborn-mockup-ecran.jpg",
+      "introSeul": true
     },
     "hd": "media/portfolio/reborn-mockup-pop.webp"
   },
@@ -189,7 +209,10 @@ window.PROJETS = [
       ],
       "imgsRow": 4,
       "video": "media/video/drop-collage.mp4",
-      "poster": "media/video/drop-collage.jpg"
+      "poster": "media/video/drop-collage.jpg",
+      "intro": "media/video/drop-mockup-plein-cadre.mp4",
+      "introPoster": "media/video/drop-mockup-plein-cadre.jpg",
+      "introSeul": true
     },
     "hd": "media/portfolio/drop-2-pop.webp"
   },
@@ -292,7 +315,10 @@ window.PROJETS = [
       "mockup": "media/portfolio/megaera-brand-v4-pop.webp",
       "colonnes": 5,
       "video": "media/video/megaera-collage.mp4",
-      "poster": "media/video/megaera-collage.jpg"
+      "poster": "media/video/megaera-collage.jpg",
+      "intro": "media/video/megaera-mockup-studio-grain.mp4",
+      "introSeul": true,
+      "introPoster": "media/video/megaera-mockup-studio-grain.jpg"
     },
     "hd": "media/portfolio/megaera-card-v2.webp"
   },
