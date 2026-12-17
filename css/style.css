@@ -695,5 +695,3 @@ html:not(.police) .hero svg, html:not(.police) .ct__c { visibility: hidden; }
 .fiche:not(.is-legal) .car__b:hover { color: var(--rouge); }
 .fiche:not(.is-legal) .livre, .fiche:not(.is-legal) .fiche__video { background-color: #141616; }
 .fiche:not(.is-legal) .duo__win, .fiche:not(.is-legal) .duo__phone { background: #141616; }
-.fiche:not(.is-legal) .livre { background-image: none !important; }
-.fiche:not(.is-legal) .livre::before { display: none; }

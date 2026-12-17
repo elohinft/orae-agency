@@ -267,7 +267,7 @@
         cv.appendChild(pv); cv.appendChild(nv); media.appendChild(cv);
         var nn = nv.querySelector('.car__n');
         var pasV = function () { var a1 = autres[0], b1 = autres[1]; return b1.offsetTop - a1.offsetTop || a1.offsetHeight; };
-        pv.addEventListener('scroll', function () { nn.textContent = Math.min(autres.length, Math.round(pv.scrollTop / (pasV() || 1)) + 1) + ' / ' + autres.length; }, { passive: true });
+        pv.addEventListener('scroll', function () { var fin = pv.scrollTop + pv.clientHeight >= pv.scrollHeight - 3; nn.textContent = (fin ? autres.length : Math.min(autres.length, Math.round(pv.scrollTop / (pasV() || 1)) + 1)) + ' / ' + autres.length; }, { passive: true });
         nv.addEventListener('click', function (e) { var b = e.target.closest('.car__b'); if (b) pv.scrollBy({ top: +b.dataset.d * pasV(), behavior: 'smooth' }); });
         autoCarrousel(pv, true, pasV, nv);
         pv.addEventListener('keydown', function (e) { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); pv.scrollBy({ top: (e.key === 'ArrowDown' ? 1 : -1) * pasV(), behavior: 'smooth' }); } });
@@ -284,7 +284,7 @@
       car.appendChild(piste); car.appendChild(nav); rg.replaceWith(car);
       var num = nav.querySelector('.car__n');
       function pas() { var a = ims[0], b = ims[1]; return b ? b.offsetLeft - a.offsetLeft : a.offsetWidth; }
-      function maj() { num.textContent = (Math.min(ims.length, Math.round(piste.scrollLeft / (pas() || 1)) + 1)) + ' / ' + ims.length; }
+      function maj() { var fin = piste.scrollLeft + piste.clientWidth >= piste.scrollWidth - 3; num.textContent = (fin ? ims.length : Math.min(ims.length, Math.round(piste.scrollLeft / (pas() || 1)) + 1)) + ' / ' + ims.length; }
       piste.addEventListener('scroll', maj, { passive: true });
       nav.addEventListener('click', function (e) { var b = e.target.closest('.car__b'); if (b) piste.scrollBy({ left: +b.dataset.d * pas(), behavior: 'smooth' }); });
       piste.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); piste.scrollBy({ left: (e.key === 'ArrowRight' ? 1 : -1) * pas(), behavior: 'smooth' }); } });
