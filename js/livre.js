@@ -11,8 +11,8 @@ window.Livre = (function () {
     els.forEach(function (el, k) {
       var dd = k - bkI;
       el.classList.toggle('is-gone', dd < 0);
-      el.classList.toggle('is-far', dd > 5);
-      if (dd >= 0) { var m = Math.min(dd, 5); el.style.transform = 'translate(' + (m * 9) + 'px,' + (-m * 9) + 'px)'; el.style.filter = 'brightness(' + (1 - m * .045) + ')'; } else el.style.transform = '';
+      el.classList.toggle('is-far', dd > 1);
+      if (dd >= 0) { var m = Math.min(dd, 5); el.style.transform = ''; el.style.filter = ''; } else el.style.transform = '';
       el.style.zIndex = dd >= 0 ? (100 - dd) : (10 + k);
     });
     var c = document.getElementById('bkCount'); if (c) c.textContent = (bkI < 9 ? '0' : '') + (bkI + 1) + ' / ' + n;
