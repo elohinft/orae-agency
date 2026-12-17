@@ -182,3 +182,11 @@ body.cl-on .fiche.cl-vue .dos .carton{padding:clamp(28px,3vw,52px) calc(var(--o)
  .cl .pile .languette span{font-size:12px!important;font-weight:600!important}
  body.cl-on .fiche.cl-vue .dos .languette span{font-size:12px;font-weight:600}
 }
+
+@media (max-width:800px){.cl .pile{padding-bottom:0!important}}
+
+/* mobile : couverture plus haute pour que « Projets » ne soit plus coupé ; pochette plastique plus visible */
+@media (max-width:800px){
+ body.cl-on .cl .pile .couverture{height:196px!important}
+ body.cl-on .cl .pile .carton::before{opacity:.85;background:linear-gradient(transparent 22px,rgba(255,255,255,.55) 23px,transparent 30px),linear-gradient(115deg,rgba(255,255,255,.28) 0,transparent 38%,rgba(255,255,255,.18) 62%,transparent 80%),url(../media/classeurs/film.png) right var(--dy,0px)/420px 1200px}
+}

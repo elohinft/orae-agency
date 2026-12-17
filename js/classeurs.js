@@ -50,6 +50,7 @@
   var F = L.map(function (r, i) {
     var soon = P[idx[r[0]]].d.soon;
     var f = feuille(L.length - i, r[3], r[4], r[6], '<div class="fenetre"><img src="' + DIR + r[7] + '" alt="" style="object-position:' + r[5] + '"></div><div class="languette"><span class="encre">Projet_' + num(i) + ' // ' + r[2] + '</span></div>');
+    f.style.setProperty('--dy', -((i * 197) % 900) + 'px');
     if (r[9]) f.classList.add('clair'); if (soon) f.classList.add('is-soon');
     var c = f.querySelector('.carton'); c.setAttribute('role', 'button'); c.tabIndex = soon ? -1 : 0; c.setAttribute('aria-label', r[2]);
     c.onmouseenter = function () { if (soon) return; f.classList.add('tiree'); if (f === F.filter(function (g) { return !g.hidden; }).pop()) f.style.transform = 'translateX(-10px)'; };
@@ -88,11 +89,16 @@
       pile.style.width = ''; pile.style.height = '';
       var T = 22;
       var forme = function (f, x, w) { var HH = f.offsetHeight, l = f.querySelector('.languette'); l.style.left = x + 'px'; l.style.width = w + 'px'; f.querySelector('.carton').style.clipPath = "path('M 0 " + (T + 6) + ' Q 0 ' + T + ' 6 ' + T + ' H ' + x + ' C ' + (x + 9) + ' ' + T + ' ' + (x + 7) + ' 0 ' + (x + 18) + ' 0 H ' + (x + w - 18) + ' C ' + (x + w - 7) + ' 0 ' + (x + w - 9) + ' ' + T + ' ' + (x + w) + ' ' + T + ' H ' + (W - 6) + ' Q ' + W + ' ' + T + ' ' + W + ' ' + (T + 6) + ' V ' + HH + " H 0 Z')"; };
+      /* le dernier classeur s'étire jusqu'en bas de l'écran, même quand il y en a peu */
+      F.forEach(function (f) { f.style.height = ''; }); couv.style.height = '';
+      var dern = vus[vus.length - 1]; if (dern) dern.style.height = Math.max(132, main.clientHeight - dern.offsetTop) + 'px';
       vus.forEach(function (f, i) { f.style.zIndex = i + 2; f.style.width = ''; var w = Math.ceil(f.querySelector('.languette span').offsetWidth) + 44; forme(f, 6 + [0, .5, 1][i % 3] * (W - w - 12), w); });
       couv.style.zIndex = 1; couv.style.width = ''; forme(couv, W - 132, 118);
       t.style.fontSize = '100px'; t.style.fontSize = Math.min(76, 100 * (W - 32) / t.offsetWidth) + 'px';
       pl.style.fontSize = '100px'; pl.style.fontSize = Math.min(100 * t.offsetWidth * .56 / pl.offsetWidth, 110) + 'px';
-      pl.style.left = (16 + t.offsetWidth * .73 - pl.offsetWidth / 2) + 'px'; pl.style.top = (36 + t.offsetHeight * .72 - pl.offsetHeight / 2) + 'px';
+      var vis = 196 - 50 - 14;   /* hauteur de la couverture moins ce que cache le premier classeur */
+      if (pl.offsetHeight > vis - 36) pl.style.fontSize = (parseFloat(pl.style.fontSize) * (vis - 36) / pl.offsetHeight) + 'px';
+      pl.style.left = (16 + t.offsetWidth * .73 - pl.offsetWidth / 2) + 'px'; pl.style.top = Math.min(36 + t.offsetHeight * .72 - pl.offsetHeight / 2, vis - pl.offsetHeight) + 'px';
       return;
     }
     couv.style.zIndex = 100;
