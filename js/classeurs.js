@@ -144,7 +144,7 @@
     var k = courant, r = L[k], corps = fiche.querySelector('.fiche__body'); if (!corps || fiche.classList.contains('is-legal')) return;
     var intro = corps.querySelector('.fiche__intro'), ed = corps.querySelector('.ed'); if (!ed) return;
     var ev = ed.querySelector('.ed__v');
-    fiche.classList.add('cl-vue'); fiche.style.setProperty('--o', O + 'px');
+    fiche.classList.add('cl-vue'); document.body.classList.add('cl-open'); fiche.style.setProperty('--o', O + 'px');
     var dos = document.createElement('div'); dos.className = 'dos clair'; dos.style.setProperty('--o', O + 'px'); dos.style.setProperty('--p', 'url("' + new URL(DIR + 'grain-0.jpg', document.baseURI).href + '")');
     dos.innerHTML = '<div class="carton"><div class="planche"></div><div class="languette"><span class="encre"></span></div></div>';
     var planche = dos.querySelector('.planche'); dos.querySelector('.languette span').textContent = 'Projet_' + num(k) + ' // ' + r[2];
@@ -232,7 +232,7 @@
   /* le classeur ouvert suit la hauteur de son contenu (images qui se chargent, vidéo, carrousels) : la découpe est refaite à chaque changement */
   var suivi = null, ro = window.ResizeObserver ? new ResizeObserver(function () { tailler(); }) : null;
   function suivre(dos) { if (!ro) return; ro.disconnect(); ro.observe(dos); var pl = dos.querySelector('.planche'); if (pl) ro.observe(pl); }
-  new MutationObserver(function () { if (fiche.hidden) { fiche.classList.remove('cl-vue', 'cl-pret', 'film'); courant = -1; } }).observe(fiche, { attributes: true, attributeFilter: ['hidden'] });
+  new MutationObserver(function () { if (fiche.hidden) { fiche.classList.remove('cl-vue', 'cl-pret', 'film'); document.body.classList.remove('cl-open'); courant = -1; } }).observe(fiche, { attributes: true, attributeFilter: ['hidden'] });
   /* clavier et glisser sur le côté : passer d'un projet à l'autre dans l'ordre de la rubrique */
   function voisin(s) { if (fiche.hidden || !fiche.classList.contains('cl-vue')) return; var b = fiche.querySelector(s > 0 ? '.cl-suiv' : '.cl-prec'); if (b) b.click(); }
   addEventListener('keydown', function (e) { if ((e.key === 'ArrowRight' || e.key === 'ArrowLeft') && !/input|textarea|select/i.test((e.target.tagName || '')) && !(e.target.closest && e.target.closest('.car__piste,.carv__piste'))) voisin(e.key === 'ArrowRight' ? 1 : -1); });
