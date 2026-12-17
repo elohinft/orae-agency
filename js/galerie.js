@@ -12,7 +12,7 @@
 
   var cartes = [], bases = [], W = 0, H = 0, ouvert = false, zoom = null, ratio = {}, minuterie = null, prise = null, apresGlisse = false;
   /* visuels choisis pour la galerie (la liste d'origine garde les siens) */
-  var VISUEL = { 'megaera': 'media/portfolio/megaera-sceau-rouge-pop.webp', 'megaera-site': 'media/portfolio/megaera-logotype-pop.webp' };
+  var VISUEL = { 'megaera': 'media/portfolio/megaera-ecran-logo-card.webp', 'megaera-site': 'media/portfolio/megaera-logotype-pop.webp' };
   function vis(i) { return VISUEL[P[i].id] || P[i].src; }
   function grosVisuel(i) {
     var p = P[i], d = p.d;

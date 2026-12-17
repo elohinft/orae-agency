@@ -51,7 +51,7 @@ window.PROJETS = [
   {
     "id": "lueur-mockup",
     "g": "id",
-    "src": "media/portfolio/lueur-mockup-card.webp",
+    "src": "media/portfolio/lueur-ecran-logo-card.webp",
     "d": {
       "title": "Lueur",
       "type": "Identité visuelle · Branding · Logo",
@@ -77,6 +77,7 @@ window.PROJETS = [
       "video": "media/video/lueur-collage.mp4",
       "poster": "media/video/lueur-collage.jpg",
       "intro": "media/video/lueur-mockup-macbook.mp4",
+      "uneLigne": true,
       "introPoster": "media/video/lueur-mockup-macbook.jpg",
       "introSeul": true
     },
@@ -131,7 +132,7 @@ window.PROJETS = [
   {
     "id": "reborn-mockup",
     "g": "id",
-    "src": "media/portfolio/reborn-mockup-card.webp",
+    "src": "media/portfolio/reborn-ecran-logo-card.webp",
     "d": {
       "title": "Reborn",
       "type": "Identité visuelle · Branding · Logo",
@@ -157,6 +158,7 @@ window.PROJETS = [
       "video": "media/video/reborn-collage.mp4",
       "poster": "media/video/reborn-collage.jpg",
       "intro": "media/video/reborn-mockup-ecran.mp4",
+      "uneLigne": true,
       "introPoster": "media/video/reborn-mockup-ecran.jpg",
       "introSeul": true
     },
@@ -201,16 +203,20 @@ window.PROJETS = [
       "tools": "Illustrator · Photoshop",
       "format": "Branding · Logo",
       "imgs": [
-        "media/portfolio/drop-brand-pop.webp",
-        "media/portfolio/blue-drop-pop.webp",
-        "media/portfolio/yellow-drop-pop.webp",
-        "media/portfolio/drop-liquid-pop.webp",
-        "media/portfolio/drop-jean-pop.webp"
+        "media/portfolio/drop-cg-1.webp",
+        "media/portfolio/drop-cg-2.webp",
+        "media/portfolio/drop-cg-3.webp",
+        "media/portfolio/drop-cg-4.webp",
+        "media/portfolio/drop-cg-5.webp",
+        "media/portfolio/drop-cg-6.webp",
+        "media/portfolio/drop-cg-7.webp",
+        "media/portfolio/drop-cg-8.webp"
       ],
-      "imgsRow": 4,
+      "vignettes": "paysage",
       "video": "media/video/drop-collage.mp4",
       "poster": "media/video/drop-collage.jpg",
       "intro": "media/video/drop-mockup-plein-cadre.mp4",
+      "uneLigne": true,
       "introPoster": "media/video/drop-mockup-plein-cadre.jpg",
       "introSeul": true
     },
@@ -287,7 +293,7 @@ window.PROJETS = [
   {
     "id": "megaera",
     "g": "id",
-    "src": "media/portfolio/megaera-card-v2.webp",
+    "src": "media/portfolio/megaera-ecran-logo-card.webp",
     "d": {
       "title": "Compagnie Megaera",
       "type": "Identité visuelle · Compagnie de théâtre",
@@ -317,6 +323,7 @@ window.PROJETS = [
       "video": "media/video/megaera-collage.mp4",
       "poster": "media/video/megaera-collage.jpg",
       "intro": "media/video/megaera-mockup-studio-grain.mp4",
+      "uneLigne": true,
       "introSeul": true,
       "introPoster": "media/video/megaera-mockup-studio-grain.jpg"
     },
@@ -482,27 +489,6 @@ window.PROJETS = [
         "media/book/camille-p11.webp",
         "media/book/camille-p12.webp"
       ]
-    }
-  },
-  {
-    "id": "site-architecte",
-    "g": "ux",
-    "src": "media/sites/architecte-top.webp",
-    "d": {
-      "title": "Aubert - Architecte indépendante",
-      "type": "Site vitrine · Portfolio",
-      "desc": "Une identité et un site sobres pour une architecte : de grandes photographies, une typographie élégante et un parcours « du croquis à la clé ».",
-      "items": [
-        "Identité visuelle",
-        "Maquette UI / UX",
-        "Portfolio"
-      ],
-      "tools": "Figma",
-      "format": "Desktop · 1440 px",
-      "imgs": [
-        "media/sites/architecte-full.webp"
-      ],
-      "browser": true
     }
   },
   {

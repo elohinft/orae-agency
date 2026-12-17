@@ -439,14 +439,14 @@ html:not(.police) .hero svg, html:not(.police) .ct__c { visibility: hidden; }
 .pj__fil button { color: #000; }
 @media (min-width: 801px) {
   .pj__fil { display: block; max-width: min(62vw, 1000px); margin: 0 auto; text-align: center; padding-top: clamp(10px, 2.4vh, 30px); }
-  .pj__fil button { display: inline; margin: 0 .22em 0 0; font-size: clamp(28px, 3.3vw, 58px); font-weight: 500; letter-spacing: -.05em; line-height: 1.08; white-space: normal; color: rgba(0, 0, 0, .22); opacity: 1; transition: color .25s; }
-  .pj__fil button[aria-pressed="true"] { color: #000; }
-  .pj__fil button:hover { color: rgba(0, 0, 0, .6); opacity: 1; }
-  .pj__fil button[aria-pressed="true"]:hover { color: #000; }
-  .pj__fil button:not(:last-child)::after { content: ","; }
-  .pj__fil sup { display: inline; font-size: inherit; font-weight: inherit; letter-spacing: inherit; margin-left: .18em; vertical-align: baseline; }
-  .pj__fil sup::before { content: "("; }
-  .pj__fil sup::after { content: ")"; }
+  /* même typo que les services : majuscules grasses, la rubrique active en plein, les autres atténuées */
+  .pj__fil button { display: inline-block; margin: 0 .35em 0 0; font-size: min(5.1vw, 8.2vh); font-weight: 700; letter-spacing: -.022em; line-height: .99; text-transform: uppercase; white-space: nowrap; color: #000; opacity: .22; transition: opacity .18s; }
+  .pj__fil button[aria-pressed="true"], .pj__fil button[aria-pressed="true"]:hover { opacity: 1; }
+  .pj__fil button:hover { opacity: .55; }
+  .pj__fil button::after { content: none; }
+  .pj__fil sup { display: inline; vertical-align: top; position: relative; top: 1.1em; font-size: max(10px, .24em); font-weight: 400; letter-spacing: 0; line-height: 0; margin-left: .25em; }
+  .pj__fil sup::before, .pj__fil sup::after { content: none; }
+}
 }
 
 /* ---------- TEST : galerie animée des projets (?galerie=a ou ?galerie=b), ordinateur seulement ---------- */
@@ -756,3 +756,24 @@ html:not(.police) .hero svg, html:not(.police) .ct__c { visibility: hidden; }
 .fiche__intro { margin-bottom: clamp(16px, 2.5vh, 28px); }
 body.gal-mode .fiche:not(.is-legal) .fiche__intro ~ .ed { padding-top: 0; }
 .fiche:not(.is-legal) .fiche__intro ~ .ed .ed__v { display: none; }
+
+/* plus d'air entre les vignettes et la description */
+.fiche__intro { margin-bottom: clamp(48px, 9vh, 110px); }
+@media (max-width: 700px) { .fiche__intro { margin-bottom: 44px; } }
+
+/* fiche projet sur ordinateur : deux colonnes, la description à gauche, les visuels à droite */
+@media (min-width: 901px) {
+  body.gal-mode .fiche:not(.is-legal) .fiche__body:has(.fiche__intro) { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); column-gap: clamp(28px, 4vw, 72px); align-items: start; }
+  body.gal-mode .fiche:not(.is-legal) .fiche__body:has(.fiche__intro) .fiche__intro { grid-column: 2; grid-row: 1; width: 100%; min-width: 0; margin: 0; position: sticky; top: calc(var(--nav) + 12px); }
+  body.gal-mode .fiche:not(.is-legal) .fiche__body:has(.fiche__intro) > .ed { grid-column: 1; grid-row: 1; display: block; padding-top: 0; }
+  body.gal-mode .fiche:not(.is-legal) .fiche__body:has(.fiche__intro) > .ed .ed__txt { max-width: none; margin: 0 0 clamp(28px, 5vh, 56px); }
+  body.gal-mode .fiche:not(.is-legal) .fiche__body:has(.fiche__intro) > .ed .ed__meta { margin: 0 0 clamp(20px, 3vh, 32px); }
+  body.gal-mode .fiche:not(.is-legal) .fiche__body:has(.fiche__intro) > .ed .ed__tags { margin: 0; }
+
+  body.gal-mode .fiche:not(.is-legal) .ed:has(.ed__v) { grid-template-columns: minmax(0, 5fr) minmax(0, 8fr) !important; }
+  body.gal-mode .fiche:not(.is-legal) .fiche__body:not(:has(.fiche__intro)) .ed .ed__v { grid-column: 2 !important; grid-row: 1 / span 4 !important; margin: 0 !important; position: sticky; top: calc(var(--nav) + 12px); }
+  body.gal-mode .fiche:not(.is-legal) .fiche__body:not(:has(.fiche__intro)) .ed .ed__txt { grid-column: 1 !important; grid-row: 1 !important; margin: 0 0 clamp(28px, 5vh, 56px) !important; max-width: none; }
+  body.gal-mode .fiche:not(.is-legal) .fiche__body:not(:has(.fiche__intro)) .ed .ed__meta { grid-column: 1 !important; grid-row: 2 !important; margin: 0 0 clamp(20px, 3vh, 32px) !important; }
+  body.gal-mode .fiche:not(.is-legal) .fiche__body:not(:has(.fiche__intro)) .ed .ed__tags { grid-column: 1 !important; grid-row: 3 !important; margin: 0 !important; }
+}
+@media (min-width: 901px) { body.gal-mode .fiche:not(.is-legal) .ed:has(.ed__v) { align-content: start; align-items: start; grid-template-rows: auto auto auto 1fr !important; } }

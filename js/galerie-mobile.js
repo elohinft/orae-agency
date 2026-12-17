@@ -7,7 +7,7 @@
   var fiche = document.querySelector('.fiche'), boutons = [].slice.call(pj.querySelectorAll('.pj__c'));
   if (!P.length || !boutons.length) return;
   document.body.classList.add('galm-mode');
-  var VISUEL = { 'megaera': 'media/portfolio/megaera-sceau-rouge-pop.webp', 'megaera-site': 'media/portfolio/megaera-logotype-pop.webp' };
+  var VISUEL = { 'megaera': 'media/portfolio/megaera-ecran-logo-card.webp', 'megaera-site': 'media/portfolio/megaera-logotype-pop.webp' };
   function vis(i) { return VISUEL[P[i].id] || P[i].src; }
   function nom(p) { return p.d.title.split(' - ')[0]; }
   function esc(t) { return String(t || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }

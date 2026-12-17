@@ -1,5 +1,6 @@
 /* accueil : ondulation à plat du grand titre, repeint dans un canevas puis déformé autour du pointeur */
 window.Ondulation = (function () {
+  return null;   /* ondulation désactivée : le titre reste un simple texte, sans effet au survol */
   var home = document.querySelector('.home'), titre = document.querySelector('.hero svg'), c = document.createElement('canvas'), gl = !window.matchMedia('(prefers-reduced-motion: reduce)').matches && c.getContext('webgl');
   if (!gl) return null;
   c.className = 'pli'; c.setAttribute('aria-hidden', 'true'); home.appendChild(c);

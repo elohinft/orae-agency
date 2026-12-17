@@ -196,7 +196,7 @@
       corps.insertBefore(sec, corps.firstChild);
       var pc = corps.querySelector('.car');
       if (!pc) { var rg = corps.querySelector('.fiche__row'); if (rg) { pc = document.createElement('div'); pc.className = 'car' + (rg.querySelectorAll('img').length <= 5 ? ' car--peu' : ''); var pp = document.createElement('div'); pp.className = 'car__piste'; [].slice.call(rg.querySelectorAll('img')).forEach(function (im) { im.loading = 'eager'; pp.appendChild(im); }); pc.appendChild(pp); rg.remove(); } }
-      if (pc) { if (d.vignettes === 'paysage') pc.classList.add('car--paysage'); var nb = pc.querySelectorAll('img').length; pc.style.setProperty('--cols', nb > 5 ? Math.ceil(nb / 2) : nb); sec.appendChild(pc); }   /* le petit carrousel d'images se range sous la vidéo */
+      if (pc) { if (d.vignettes === 'paysage') pc.classList.add('car--paysage'); var nb = pc.querySelectorAll('img').length; pc.style.setProperty('--cols', nb > 5 && !d.uneLigne ? Math.ceil(nb / 2) : nb); sec.appendChild(pc); }   /* le petit carrousel d'images se range sous la vidéo */
       var iv = sec.firstChild, lu = false;
       iv.muted = true;
       var stopAuto = function () { lu = true; };
