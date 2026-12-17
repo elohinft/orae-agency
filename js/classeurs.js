@@ -23,7 +23,7 @@
     ['affiche-2','print','Game Over','#8FA090','#1F1B1D','50% 50%','grain-2.jpg','affiche-2.jpg','',0],
     ['affiche-3','print','Oxytocine','#647F89','#F6F2EE','62% 50%','grain-4.jpg','affiche-3.jpg','',1],
     ['cobra','print','Armanoïde','#606B83','#F6F2EE','50% 50%','grain-0.jpg','cobra.jpg','',1],
-    ['megaera-site','ux','Compagnie Megaera · Site web','#77716C','#F6F2EE','50% 50%','grain-1.jpg','megaera-site.jpg','',1],
+    ['megaera-site','ux','Compagnie Megaera · Site web','#77716C','#F6F2EE','50% 50%','grain-1.jpg','megaera-site-zip.jpg','',1],
     ['noir','print','Noir Expo','#4A4743','#F6F2EE','50% 50%','grain-3.jpg','noir.jpg','',1],
     ['drop-3d','id','Drop','#3B3B3E','#F6F2EE','50% 50%','grain-0.jpg','drop-main.jpg','',1]
   ];
@@ -90,7 +90,7 @@
     F.forEach(function (f, i) { f.hidden = !(filtre === 'all' || L[i][1] === filtre); f.style.setProperty('--o', O + 'px'); }); couv.style.setProperty('--o', O + 'px');
     var vus = F.filter(function (f) { return !f.hidden; }), n = vus.length, W = main.clientWidth, H = main.clientHeight;
     /* le dernier classeur reste discret : l'image est très zoomée sur un détail */
-    var ZO = { 'megaera-site': '50% 42%', 'drop-3d': '30% 52%', 'noir': '50% 50%' };
+    var ZO = { 'megaera-site': '50% 35%', 'drop-3d': '38% 50%', 'noir': '50% 50%' };
     F.forEach(function (f) { f.classList.remove('est-dern'); });
     if (vus.length) { var dd = vus[vus.length - 1]; dd.classList.add('est-dern'); dd.style.setProperty('--zo', ZO[L[F.indexOf(dd)][0]] || '50% 50%'); }
     var cv = COUVS[filtre], t = couv.querySelector('.titre'), s = couv.querySelector('.sous'), pl = couv.querySelector('.plume');
