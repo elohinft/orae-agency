@@ -157,7 +157,14 @@
     if (pages.length > 1 && planche.querySelector('.livre')) {
       var cp = document.createElement('div'); cp.className = 'cl-pages ' + (land ? 'cl-pages--land' : 'cl-pages--port'); cp.setAttribute('aria-label', 'Pages du book');
       var pi = document.createElement('div'); pi.className = 'cl-pages__grille';
-      pages.forEach(function (u, q) { var im = document.createElement('img'); im.src = u; im.alt = dP.title + ', page ' + (q + 1); im.loading = 'lazy'; im.decoding = 'async'; im.draggable = false; pi.appendChild(im); });
+      /* lignes équilibrées : jamais une ou deux pages seules à la fin */
+      var nP = pages.length, maxC = land ? (M ? 4 : 6) : (M ? 6 : 10), nl = Math.ceil(nP / maxC), bs = Math.floor(nP / nl), ex = nP % nl, qq = 0, nc = bs + (ex ? 1 : 0);
+      pi.style.setProperty('--nc', nc);
+      for (var ln = 0; ln < nl; ln++) {
+        var rw = document.createElement('div'); rw.className = 'cl-pages__ligne';
+        for (var m2 = bs + (ln < ex ? 1 : 0); m2 > 0; m2--, qq++) { var im = document.createElement('img'); im.src = pages[qq]; im.alt = dP.title + ', page ' + (qq + 1); im.loading = 'lazy'; im.decoding = 'async'; im.draggable = false; rw.appendChild(im); }
+        pi.appendChild(rw);
+      }
       cp.appendChild(pi); planche.appendChild(cp);
       var zm = document.createElement('div'); zm.className = 'cl-zoom'; var zi = document.createElement('img'); zm.appendChild(zi); planche.appendChild(zm);
       var survol = matchMedia('(hover:hover)').matches;
@@ -177,7 +184,15 @@
       ['pointerdown', 'touchstart', 'keydown'].forEach(function (ev) { planche.querySelector('.livre').addEventListener(ev, arret, { passive: true, once: true }); });
       new MutationObserver(function () { if (fiche.hidden) arret(); }).observe(fiche, { attributes: true, attributeFilter: ['hidden'] });
     }
-    /* mobile : la fenêtre ordinateur défile toute seule dans un cadre court, comme le téléphone */
+    /* mobile : la maquette ordinateur garde son format ; un bouton bascule vers la maquette téléphone */
+    var duoE = M && planche.querySelector('.duo'), winE = duoE && duoE.querySelector('.duo__win'), telE = duoE && duoE.querySelector('.duo__phone');
+    if (winE && telE) {
+      var bq = document.createElement('div'); bq.className = 'cl-bascule'; bq.setAttribute('role', 'group'); bq.setAttribute('aria-label', 'Format de la maquette');
+      bq.innerHTML = '<button type="button" aria-pressed="true" data-v="pc">Ordinateur</button><button type="button" aria-pressed="false" data-v="tel">Mobile</button>';
+      duoE.insertAdjacentElement('afterend', bq);
+      bq.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; var tel = b.dataset.v === 'tel'; duoE.classList.toggle('duo--tel', tel); [].forEach.call(bq.children, function (x) { x.setAttribute('aria-pressed', x === b); }); setTimeout(tailler, 30); });
+    }
+    /* mobile : la fenêtre ordinateur défile toute seule dans son cadre, comme le téléphone */
     var sw = M && planche.querySelector('.duo__win .duo__scr');
     if (sw && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
       var st = false, pp = 0, lt = 0, imw = sw.querySelector('img');
