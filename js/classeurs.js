@@ -68,7 +68,13 @@
     x.onclick = function () { var v = vrai.querySelector('[data-g="' + c[0] + '"]'); if (v) v.click(); poser(c[0]); };
     fil.appendChild(x); fil.appendChild(document.createTextNode(' '));
   });
-  function poser(g) { if (g === filtre) return; filtre = g; [].forEach.call(fil.querySelectorAll('button'), function (y) { y.setAttribute('aria-pressed', y.dataset.g === g); }); placer(); }
+  /* rubrique « Identité visuelle » : les cartes montrent le logo plutôt que la photo */
+  var LOGO = { 'megaera': 'logo-megaera.jpg', 'lueur-mockup': 'logo-lueur.jpg', 'reborn-mockup': 'logo-reborn.jpg', 'drop-3d': 'logo-drop.jpg' };
+  function visuels(g) {
+    L.forEach(function (r, i) { var im = F[i].querySelector('.fenetre img'), lg = g === 'id' && LOGO[r[0]]; im.src = DIR + (lg || r[7]); im.style.objectPosition = lg ? '50% 50%' : r[5]; });
+  }
+  Object.keys(LOGO).forEach(function (k) { new Image().src = DIR + LOGO[k]; });
+  function poser(g) { if (g === filtre) return; filtre = g; visuels(g); [].forEach.call(fil.querySelectorAll('button'), function (y) { y.setAttribute('aria-pressed', y.dataset.g === g); }); placer(); }
   new MutationObserver(function () { var b = vrai.querySelector('[aria-pressed="true"]'); if (b) poser(b.dataset.g); }).observe(vrai, { attributes: true, attributeFilter: ['aria-pressed'], subtree: true });
 
   /* découpe d'une feuille : bord droit en x, onglet de hauteur h à partir de y */
@@ -149,8 +155,16 @@
       var cp = document.createElement('div'); cp.className = 'cl-pages'; cp.setAttribute('aria-label', 'Pages du book');
       var pi = document.createElement('div'); pi.className = 'cl-pages__piste'; pi.tabIndex = 0;
       pages.forEach(function (u, q) { var im = document.createElement('img'); im.src = u; im.alt = dP.title + ', page ' + (q + 1); im.loading = 'lazy'; im.decoding = 'async'; im.draggable = false; pi.appendChild(im); });
-      cp.appendChild(pi); planche.appendChild(cp);
       var gx = null;   /* glisser à la souris */
+      var ind = document.createElement('p'); ind.className = 'cl-pages__ind'; ind.innerHTML = '<span>Glisser pour parcourir les ' + pages.length + ' pages</span><svg viewBox="0 0 24 12" width="22" height="11" aria-hidden="true"><path d="M1 6h21M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
+      cp.appendChild(pi); cp.appendChild(ind); planche.appendChild(cp);
+      /* survol : la page s'affiche en grand */
+      if (matchMedia('(hover:hover)').matches) {
+        var zm = document.createElement('div'); zm.className = 'cl-zoom'; var zi = document.createElement('img'); zm.appendChild(zi); planche.appendChild(zm);
+        pi.addEventListener('pointerover', function (e) { var t = e.target; if (t.tagName !== 'IMG' || gx && gx.on) return; zi.src = t.currentSrc || t.src; zm.classList.add('on'); });
+        pi.addEventListener('pointerout', function (e) { if (e.target.tagName === 'IMG') zm.classList.remove('on'); });
+        pi.addEventListener('pointerdown', function () { zm.classList.remove('on'); });
+      }
       pi.addEventListener('pointerdown', function (e) { if (e.pointerType === 'mouse') gx = { x: e.clientX, l: pi.scrollLeft, on: false }; });
       pi.addEventListener('pointermove', function (e) { if (!gx) return; var dx = e.clientX - gx.x; if (!gx.on && Math.abs(dx) > 5) { gx.on = true; pi.classList.add('is-glisse'); try { pi.setPointerCapture(e.pointerId); } catch (_) {} } if (gx.on) pi.scrollLeft = gx.l - dx; });
       var fgx = function () { gx = null; pi.classList.remove('is-glisse'); }; pi.addEventListener('pointerup', fgx); pi.addEventListener('pointercancel', fgx);

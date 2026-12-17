@@ -220,3 +220,22 @@ body.cl-on .fiche.cl-vue .cl-bas{padding-top:40px}
  body.cl-on .fiche.cl-vue .cl-bas{margin-top:48px;padding-top:24px;border-top:1px solid rgba(20,22,22,.14)}
  body.cl-on .fiche.cl-vue:not(.is-legal) .ed{padding-bottom:34px!important}
 }
+
+/* carrousel : même largeur que le livre, repère de défilement, zoom au survol */
+body.cl-on .fiche.cl-vue .cl-pages{margin:12px 14px 0}
+body.cl-on .fiche.cl-vue .cl-pages__piste{scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.35) transparent;padding-bottom:10px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 38px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 38px),transparent)}
+body.cl-on .fiche.cl-vue .cl-pages__piste::-webkit-scrollbar{display:block;height:3px}
+body.cl-on .fiche.cl-vue .cl-pages__piste::-webkit-scrollbar-thumb{background:rgba(255,255,255,.35);border-radius:3px}
+body.cl-on .fiche.cl-vue .cl-pages__ind{display:flex;align-items:center;gap:10px;margin:6px 0 0;font:500 11px/1 "Geist Mono",ui-monospace,monospace;letter-spacing:.04em;color:rgba(240,238,232,.6)}
+body.cl-on .fiche.cl-vue .cl-zoom{position:absolute;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:0;transition:opacity .15s;background:rgba(10,11,11,.82)}
+body.cl-on .fiche.cl-vue .cl-zoom.on{opacity:1}
+body.cl-on .fiche.cl-vue .cl-zoom img{max-width:92%;max-height:92%;object-fit:contain;display:block;outline:1px solid rgba(255,255,255,.14)}
+body.cl-on .fiche.cl-vue .planche{position:relative}
+body.cl-on .fiche.cl-vue .cl-pages__piste img{transition:transform .15s}
+@media (hover:hover){body.cl-on .fiche.cl-vue .cl-pages__piste img:hover{transform:scale(1.04)}}
+
+/* précédent / suivant : une seule ligne, un à chaque bout */
+body.cl-on .fiche.cl-vue .cl-bas{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:flex-start;justify-content:space-between;width:100%}
+body.cl-on .fiche.cl-vue .cl-bas button{display:block;flex:0 1 48%;max-width:48%;margin:0;vertical-align:top}
+body.cl-on .fiche.cl-vue .cl-bas button+button{margin-left:auto}
+body.cl-on .fiche.cl-vue .cl-bas small{white-space:nowrap;line-height:1.2;margin-bottom:6px}
