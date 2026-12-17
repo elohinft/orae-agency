@@ -290,3 +290,6 @@ body.cl-on .fiche.cl-vue .cl-num{display:none}
  body.cl-on .fiche.cl-vue .dos .languette .cl-fl{display:block;position:absolute;left:20px;top:5px;color:#F4F4F1}
  body.cl-on .fiche.cl-vue .dos .languette span{display:inline-block;margin-left:22px}
 }
+
+/* pas de mention « Sélection » sur la couverture */
+.cl .couverture .languette span{display:none}
