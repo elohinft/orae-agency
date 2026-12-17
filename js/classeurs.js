@@ -184,14 +184,6 @@
       ['pointerdown', 'touchstart', 'keydown'].forEach(function (ev) { planche.querySelector('.livre').addEventListener(ev, arret, { passive: true, once: true }); });
       new MutationObserver(function () { if (fiche.hidden) arret(); }).observe(fiche, { attributes: true, attributeFilter: ['hidden'] });
     }
-    /* mobile : la maquette ordinateur garde son format ; un bouton bascule vers la maquette téléphone */
-    var duoE = M && planche.querySelector('.duo'), winE = duoE && duoE.querySelector('.duo__win'), telE = duoE && duoE.querySelector('.duo__phone');
-    if (winE && telE) {
-      var bq = document.createElement('div'); bq.className = 'cl-bascule'; bq.setAttribute('role', 'group'); bq.setAttribute('aria-label', 'Format de la maquette');
-      bq.innerHTML = '<button type="button" aria-pressed="true" data-v="pc">Ordinateur</button><button type="button" aria-pressed="false" data-v="tel">Mobile</button>';
-      duoE.insertAdjacentElement('afterend', bq);
-      bq.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; var tel = b.dataset.v === 'tel'; duoE.classList.toggle('duo--tel', tel); [].forEach.call(bq.children, function (x) { x.setAttribute('aria-pressed', x === b); }); setTimeout(tailler, 30); });
-    }
     /* mobile : la fenêtre ordinateur défile toute seule dans son cadre, comme le téléphone */
     var sw = M && planche.querySelector('.duo__win .duo__scr');
     if (sw && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
