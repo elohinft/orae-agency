@@ -89,6 +89,10 @@
     M = tel.matches; O = M ? 28 : 34; COUV = M ? 74 : 178;
     F.forEach(function (f, i) { f.hidden = !(filtre === 'all' || L[i][1] === filtre); f.style.setProperty('--o', O + 'px'); }); couv.style.setProperty('--o', O + 'px');
     var vus = F.filter(function (f) { return !f.hidden; }), n = vus.length, W = main.clientWidth, H = main.clientHeight;
+    /* le dernier classeur reste discret : l'image est très zoomée sur un détail */
+    var ZO = { 'megaera-site': '50% 42%', 'drop-3d': '30% 52%', 'noir': '50% 50%' };
+    F.forEach(function (f) { f.classList.remove('est-dern'); });
+    if (vus.length) { var dd = vus[vus.length - 1]; dd.classList.add('est-dern'); dd.style.setProperty('--zo', ZO[L[F.indexOf(dd)][0]] || '50% 50%'); }
     var cv = COUVS[filtre], t = couv.querySelector('.titre'), s = couv.querySelector('.sous'), pl = couv.querySelector('.plume');
     couv.style.setProperty('--c', cv[2]); couv.style.setProperty('--t', cv[3]); t.textContent = cv[0];
     if (M) {

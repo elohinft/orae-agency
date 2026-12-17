@@ -305,3 +305,7 @@ body.cl-on .cl .pile .couverture .carton::before{opacity:.55!important}
 /* précédent / suivant : simples flèches courtes aux bouts arrondis, sans rond autour */
 body.cl-on .fiche.cl-vue:not(.is-legal) .ed .cl-bas button{width:auto!important;height:auto!important;min-width:44px;min-height:44px;border:0!important;border-radius:0!important;background:none!important;padding:0 6px!important;justify-content:center}
 body.cl-on .fiche.cl-vue .cl-bas .cl-prec svg{transform:scaleX(-1)}
+
+/* dernier classeur : zoom fort pour ne dévoiler qu'un détail */
+.cl .feuille.est-dern .fenetre{overflow:hidden}
+.cl .feuille.est-dern .fenetre img{transform:scale(2.8);transform-origin:var(--zo,50% 50%)}
