@@ -356,8 +356,8 @@ body.cl-on .fiche.cl-vue .cl-pages__ligne img{flex:none;width:calc((100% - 5px*(
  body.cl-on .fiche.cl-vue .duo--tel .duo__win{display:none!important}
  body.cl-on .fiche.cl-vue .duo--tel .duo__phone{display:block!important;position:relative!important;width:min(52%,200px)!important;height:auto!important;aspect-ratio:9/18.5;margin:0 auto!important;top:0!important;left:auto!important;right:auto!important;bottom:auto!important;transform:none!important}
  body.cl-on .fiche.cl-vue .duo--tel .duo__phone .duo__scr{height:100%!important;width:100%;overflow-y:auto!important}
- body.cl-on .fiche.cl-vue .cl-bascule{display:flex;align-items:center;gap:8px;margin:12px 0 18px auto;padding:6px 0;border:0;background:none;color:#F4F4F1;font:300 10.5px/1 Inter,sans-serif;letter-spacing:.02em;cursor:pointer}
- body.cl-on .fiche.cl-vue .cl-bascule svg{width:14px;height:9px}
+ body.cl-on .fiche.cl-vue .cl-bascule{display:flex;align-items:center;gap:8px;margin:8px 0 14px auto;padding:4px 0;gap:6px;border:0;background:none;color:#F4F4F1;font:300 9px/1 Inter,sans-serif;letter-spacing:.02em;cursor:pointer}
+ body.cl-on .fiche.cl-vue .cl-bascule svg{width:11px;height:7px}
 }
 @media (min-width:801px){.cl-bascule{display:none}}
 
