@@ -803,3 +803,5 @@ body.gal-mode .fiche:not(.is-legal) .fiche__intro ~ .ed { padding-top: 0; }
 .hero svg { width: 100%; height: auto; max-height: 100%; }
 @media (max-width: 760px) { .hero { inset: var(--nav) var(--edge) 118px; } }
 .hero text { word-spacing: 34px; fill: #E8E4DA; stroke: #E8E4DA; }
+.hero__m { display: none; }
+@media (max-width: 760px) { .hero__d { display: none; } .hero__m { display: block; } .hero { inset: var(--nav) var(--edge) 118px; align-items: center; justify-content: center; } .hero svg { width: 100%; max-height: 100%; } }
