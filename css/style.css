@@ -809,10 +809,7 @@ body.gal-mode .fiche:not(.is-legal) .fiche__intro ~ .ed { padding-top: 0; }
 @media (max-width: 760px) { .hero svg.hero__m { width: 100%; } .hero { align-items: flex-end; inset: var(--nav) var(--edge) 84px; } .hero__m text { text-anchor: middle; } }
 @media (max-width: 760px) { .ft { padding-bottom: 12px; font-size: 10.5px; gap: 12px; } .ft div { gap: 5px; } .ft div:last-child { align-items: flex-end; } .hero { bottom: 78px; } }
 
-/* accueil : enveloppe (certaines feuilles en sortent) et froissé (d'autres se déplient) */
-.env { position: absolute; z-index: 6; transform: translate(-50%, -50%) rotate(var(--er)); perspective: 600px; pointer-events: none; filter: drop-shadow(0 12px 18px rgba(30,20,5,.4)); }
-.env__poche { position: absolute; inset: 0; border-radius: 3px; background: linear-gradient(160deg, #E4D6B4, #CDBB92); clip-path: polygon(0 0, 50% 48%, 100% 0, 100% 100%, 0 100%); box-shadow: inset 0 0 0 1px rgba(90,70,30,.25); }
-.env__rabat { position: absolute; left: 0; right: 0; top: 0; height: 56%; background: linear-gradient(#D9C89F, #C9B687); clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: 50% 0; backface-visibility: visible; }
+/* accueil : papier froissé qui se déplie */
 .fr { position: absolute; inset: 0; z-index: 2; pointer-events: none; mix-blend-mode: multiply; background:
   linear-gradient(35deg, rgba(0,0,0,.28) 0 2%, transparent 2% 14%, rgba(255,255,255,.35) 14% 16%, transparent 16% 31%, rgba(0,0,0,.24) 31% 33%, transparent 33% 52%, rgba(255,255,255,.3) 52% 54%, transparent 54% 71%, rgba(0,0,0,.26) 71% 72.5%, transparent 72.5%),
   linear-gradient(-58deg, transparent 0 18%, rgba(0,0,0,.24) 18% 19.5%, transparent 19.5% 38%, rgba(255,255,255,.32) 38% 40%, transparent 40% 63%, rgba(0,0,0,.28) 63% 65%, transparent 65% 84%, rgba(255,255,255,.3) 84% 85.5%, transparent 85.5%),

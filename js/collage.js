@@ -63,7 +63,7 @@
     if (!anime) return;
     var ph = larg / ratio, v = Math.random(), dur = 760, T = 'translate(-50%, -50%) ';
     var ombre = [{ boxShadow: '0 4px 8px rgba(0,0,0,.2), 0 40px 60px rgba(0,0,0,.45)' }, { boxShadow: '0 1px 2px rgba(0,0,0,.35), 0 10px 26px rgba(0,0,0,.38)' }];
-    if (v < .6) {
+    if (v < .72) {
       /* la plupart : la feuille entre d'un côté tiré au sort (gauche, droite, haut ou bas), en stop-motion saccadé */
       var cote = Math.floor(Math.random() * 4), ex = 0, ey = 0;
       if (cote === 0) ex = -(p[0] * W + larg / 2 + 40); else if (cote === 1) ex = (1 - p[0]) * W + larg / 2 + 40;
@@ -75,21 +75,6 @@
       kf.push({ transform: T + 'rotate(' + r + 'deg)', offset: 1 });
       f.animate(kf, { duration: dur, fill: 'backwards' });
       feuille.animate(ombre, { duration: dur, easing: 'ease-in' });
-    } else if (v < .8) {
-      /* certaines sortent d'une enveloppe : elle se pose, le rabat s'ouvre, la feuille glisse vers le haut puis l'enveloppe s'efface */
-      dur = 1250;
-      var ew = Math.round(larg * .86), eh = Math.round(ew * .62), env = document.createElement('div');
-      env.className = 'env'; env.style.left = f.style.left; env.style.top = f.style.top; env.style.width = ew + 'px'; env.style.height = eh + 'px'; env.style.setProperty('--er', (r * .5) + 'deg');
-      env.innerHTML = '<i class="env__rabat"></i><i class="env__poche"></i>';
-      bg.appendChild(env);
-      var haut = -(ph / 2) + eh * .1, bas = eh * .32;
-      env.animate([{ opacity: 0, transform: T + 'translateY(30px) rotate(' + (r * .5) + 'deg) scale(.9)' }, { opacity: 1, transform: T + 'rotate(' + (r * .5) + 'deg) scale(1)' }], { duration: 260, easing: 'cubic-bezier(.3,.7,.3,1)', fill: 'backwards' });
-      env.querySelector('.env__rabat').animate([{ transform: 'rotateX(0deg)' }, { transform: 'rotateX(180deg)' }], { duration: 300, delay: 300, easing: 'steps(4, end)', fill: 'forwards' });
-      f.animate([{ transform: T + 'translateY(' + bas.toFixed(0) + 'px) rotate(' + r + 'deg) scale(.5)', offset: 0 }, { transform: T + 'translateY(' + bas.toFixed(0) + 'px) rotate(' + r + 'deg) scale(.5)', offset: .3 },
-        { transform: T + 'translateY(' + (haut * .55).toFixed(0) + 'px) rotate(' + (r - 3) + 'deg) scale(.78)', offset: .5, easing: 'steps(1, end)' }, { transform: T + 'translateY(' + (haut * .25).toFixed(0) + 'px) rotate(' + (r + 2) + 'deg) scale(.9)', offset: .68, easing: 'steps(1, end)' },
-        { transform: T + 'translateY(' + (haut * .08).toFixed(0) + 'px) rotate(' + r + 'deg) scale(.97)', offset: .84, easing: 'steps(1, end)' }, { transform: T + 'rotate(' + r + 'deg) scale(1)', offset: 1 }], { duration: dur, fill: 'backwards' });
-      feuille.animate(ombre, { duration: dur, easing: 'ease-in' });
-      env.animate([{ opacity: 1 }, { opacity: 1, offset: .75 }, { opacity: 0 }], { duration: dur + 350, fill: 'forwards' }).onfinish = function () { env.remove(); };
     } else {
       /* d'autres arrivent en boule de papier froissé qui se déplie, image après image */
       dur = 1000;
