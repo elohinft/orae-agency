@@ -61,11 +61,16 @@
     /* les plus anciennes, entièrement recouvertes, sont retirées */
     while (bg.children.length > cols * rangs * 3) bg.removeChild(bg.firstElementChild);
     if (!anime) return;
-    /* la feuille arrive en volant, claque contre le mur, puis le ruban est posé */
-    var de = 'translate(-50%, -50%) translate(' + alea(-30, 30) + 'px, ' + alea(-50, -20) + 'px) rotate(' + (r + alea(-8, 8)) + 'deg) scale(1.16)';
-    f.animate([{ transform: de, opacity: 0 }, { opacity: 1, offset: .25 }, { transform: 'translate(-50%, -50%) rotate(' + r + 'deg) scale(.992)', offset: .82 }, { transform: 'translate(-50%, -50%) rotate(' + r + 'deg) scale(1)', opacity: 1 }], { duration: 340, easing: 'cubic-bezier(.3,.7,.3,1)' });
-    feuille.animate([{ boxShadow: '0 4px 8px rgba(0,0,0,.2), 0 50px 70px rgba(0,0,0,.5)' }, { boxShadow: '0 1px 2px rgba(0,0,0,.35), 0 10px 26px rgba(0,0,0,.38)' }], { duration: 340, easing: 'ease-in' });
-    rubans.forEach(function (s, i) { s.animate([{ opacity: 0, scale: '1.45' }, { opacity: 1, scale: '1' }], { duration: 110, delay: 270 + i * 120, fill: 'backwards', easing: 'ease-out' }); });
+    /* la feuille entre par le côté le plus proche, en stop-motion : quelques « photos » successives, chaque image un peu plus loin sur sa trajectoire, avec un léger tremblé, puis elle se pose et le ruban est collé */
+    var gauche = p[0] < .5, dist = (gauche ? p[0] * W + larg / 2 + 40 : (1 - p[0]) * W + larg / 2 + 40) * (gauche ? -1 : 1);
+    var pas = [1, .66, .4, .21, .08, 0], kf = pas.map(function (q, n) {
+      var wob = q ? alea(-3.2, 3.2) : 0, dy = q ? alea(-9, 9) : 0;
+      return { transform: 'translate(-50%, -50%) translate(' + (dist * q).toFixed(1) + 'px, ' + dy.toFixed(1) + 'px) rotate(' + (r + wob).toFixed(2) + 'deg)', offset: n / pas.length, easing: 'steps(1, end)' };
+    });
+    kf.push({ transform: 'translate(-50%, -50%) rotate(' + r + 'deg)', offset: 1 });
+    f.animate(kf, { duration: 760, fill: 'backwards' });
+    feuille.animate([{ boxShadow: '0 4px 8px rgba(0,0,0,.2), 0 40px 60px rgba(0,0,0,.45)' }, { boxShadow: '0 1px 2px rgba(0,0,0,.35), 0 10px 26px rgba(0,0,0,.38)' }], { duration: 760, easing: 'ease-in' });
+    rubans.forEach(function (s, i) { s.animate([{ opacity: 0, scale: '1.45' }, { opacity: 1, scale: '1' }], { duration: 110, delay: 700 + i * 120, fill: 'backwards', easing: 'ease-out' }); });
   }
   /* on colle en permanence, sans fin, dès que l'accueil est à l'écran (même pendant qu'il glisse) */
   function suite() {
