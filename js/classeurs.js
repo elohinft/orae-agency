@@ -25,7 +25,7 @@
     ['cobra','print','Armanoïde','#606B83','#F6F2EE','50% 50%','grain-0.jpg','cobra.jpg','',1],
     ['megaera-site','ux','Compagnie Megaera · Site web','#77716C','#F6F2EE','50% 50%','grain-1.jpg','megaera-site-zip.jpg','',1],
     ['noir','print','Noir Expo','#4A4743','#F6F2EE','50% 50%','grain-3.jpg','noir.jpg','',1],
-    ['drop-3d','id','Drop','#3B3B3E','#F6F2EE','50% 50%','grain-0.jpg','drop-main.jpg','',1]
+    ['drop-3d','id','Drop','#3B3B3E','#F6F2EE','50% 50%','grain-0.jpg','drop-main-2.jpg','',1]
   ];
   var idx = {}; P.forEach(function (p, i) { idx[p.id] = i; });
   L = L.filter(function (r) { return idx[r[0]] !== undefined; });
@@ -69,7 +69,7 @@
     fil.appendChild(x); fil.appendChild(document.createTextNode(' '));
   });
   /* rubrique « Identité visuelle » : les cartes montrent le logo plutôt que la photo */
-  var LOGO = { 'megaera': 'logo-megaera.jpg', 'lueur-mockup': 'logo-lueur.jpg', 'reborn-mockup': 'logo-reborn.jpg', 'drop-3d': 'logo-drop.jpg' };
+  var LOGO = { 'megaera': 'logo-megaera.jpg', 'lueur-mockup': 'logo-lueur.jpg', 'reborn-mockup': 'logo-reborn.jpg', 'drop-3d': 'logo-drop-2.jpg' };
   function visuels(g) {
     L.forEach(function (r, i) { var im = F[i].querySelector('.fenetre img'), lg = g === 'id' && LOGO[r[0]]; im.src = DIR + (lg || r[7]); im.style.objectPosition = lg ? '50% 50%' : r[5]; });
   }
@@ -90,7 +90,7 @@
     F.forEach(function (f, i) { f.hidden = !(filtre === 'all' || L[i][1] === filtre); f.style.setProperty('--o', O + 'px'); }); couv.style.setProperty('--o', O + 'px');
     var vus = F.filter(function (f) { return !f.hidden; }), n = vus.length, W = main.clientWidth, H = main.clientHeight;
     /* le dernier classeur reste discret : l'image est très zoomée sur un détail */
-    var ZO = { 'megaera-site': '50% 35%', 'drop-3d': '38% 50%', 'noir': '50% 50%' };
+    var ZO = { 'megaera-site': '50% 35%', 'drop-3d': '50% 32%', 'noir': '50% 50%' };
     F.forEach(function (f) { f.classList.remove('est-dern'); });
     if (vus.length) { var dd = vus[vus.length - 1]; dd.classList.add('est-dern'); dd.style.setProperty('--zo', ZO[L[F.indexOf(dd)][0]] || '50% 50%'); }
     var cv = COUVS[filtre], t = couv.querySelector('.titre'), s = couv.querySelector('.sous'), pl = couv.querySelector('.plume');
@@ -206,6 +206,7 @@
     fiche.classList.toggle('film', film);
     corps.insertBefore(dos, corps.firstChild);
     var d = P[idx[r[0]]].d, txt = ed.querySelector('.ed__txt');
+    fiche.classList.toggle('cl-grille', !!d.grille);
     var tete = document.createElement('div'); tete.className = 'cl-tete';
     tete.innerHTML = '<p class="cl-num">Projet_' + num(k) + '</p><h2></h2>'; tete.querySelector('h2').textContent = d.title;
     ed.insertBefore(tete, ed.firstChild);

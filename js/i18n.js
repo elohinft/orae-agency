@@ -38,7 +38,7 @@
     "Maquette UI / UX": "UI / UX design",
     "Version mobile": "Mobile version",
     "Drop": "Drop",
-    "Une identité de marque au caractère streetwear : un logotype massif et arrondi, des objets, des affiches et des visuels pensés pour créer un univers reconnaissable à chaque apparition.": "A brand identity with a streetwear attitude: a bold, rounded logotype, objects, posters and visuals designed to build a world you recognise every time.",
+    "Une identité complète pour Drop, friperie streetwear et Y2K : un logotype chromé et étoilé, des écussons brodés, des tickets de caisse, de la papeterie, un packaging, des porte-clés et un brand book pour fixer l’univers.": "A complete identity for Drop, a streetwear and Y2K thrift shop: a chrome, star-studded logotype, embroidered patches, receipts, stationery, packaging, keyrings and a brand book to lock in the universe.",
     "Lumina - Studio photo portrait et mode": "Lumina - Portrait and fashion photo studio",
     "Landing page · Studio photo portrait et mode": "Landing page · Portrait and fashion photo studio",
     "Une landing page pour Lumina, un studio photo tourné vers le portrait et la mode : un grand titre qui passe derrière un portrait, des séries en noir et blanc et en couleur, le déroulé d’une séance et un formulaire de demande de projet. Présentée en version desktop et mobile, puis en situation.": "A landing page for Lumina, a photo studio focused on portrait and fashion: a large headline running behind a portrait, series in black and white and colour, the flow of a session and a project request form. Shown in desktop and mobile versions, then in context.",

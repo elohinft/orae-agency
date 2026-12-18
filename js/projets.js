@@ -190,11 +190,11 @@ window.PROJETS = [
   {
     "id": "drop-3d",
     "g": "id",
-    "src": "media/portfolio/drop-2-card.webp",
+    "src": "media/portfolio/drop-new-card.webp",
     "d": {
       "title": "Drop",
       "type": "Identité visuelle · Branding · Logo",
-      "desc": "Une identité de marque au caractère streetwear : un logotype massif et arrondi, des objets, des affiches et des visuels pensés pour créer un univers reconnaissable à chaque apparition.",
+      "desc": "Une identité complète pour Drop, friperie streetwear et Y2K : un logotype chromé et étoilé, des écussons brodés, des tickets de caisse, de la papeterie, un packaging, des porte-clés et un brand book pour fixer l’univers.",
       "items": [
         "Identité visuelle",
         "Branding",
@@ -202,25 +202,17 @@ window.PROJETS = [
       ],
       "tools": "Illustrator · Photoshop",
       "format": "Branding · Logo",
+      "grille": true,
       "imgs": [
-        "media/portfolio/drop-cg-1.webp",
-        "media/portfolio/drop-cg-2.webp",
-        "media/portfolio/drop-cg-3.webp",
-        "media/portfolio/drop-cg-4.webp",
-        "media/portfolio/drop-cg-5.webp",
-        "media/portfolio/drop-cg-6.webp",
-        "media/portfolio/drop-cg-7.webp",
-        "media/portfolio/drop-cg-8.webp"
-      ],
-      "vignettes": "paysage",
-      "video": "media/video/drop-collage.mp4",
-      "poster": "media/video/drop-collage.jpg",
-      "intro": "media/video/drop-mockup-plein-cadre.mp4",
-      "uneLigne": true,
-      "introPoster": "media/video/drop-mockup-plein-cadre.jpg",
-      "introSeul": true
+        "media/portfolio/drop-new-1.webp",
+        "media/portfolio/drop-new-2.webp",
+        "media/portfolio/drop-new-3.webp",
+        "media/portfolio/drop-new-4.webp",
+        "media/portfolio/drop-new-5.webp",
+        "media/portfolio/drop-new-6.webp"
+      ]
     },
-    "hd": "media/portfolio/drop-2-pop.webp"
+    "hd": "media/portfolio/drop-new-1.webp"
   },
   {
     "id": "site-lumina",

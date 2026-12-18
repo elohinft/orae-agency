@@ -377,3 +377,9 @@ body.cl-on .fiche.cl-vue .cl-pages__ligne img{flex:none;width:calc((100% - 5px*(
    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 .35' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .48 0 0 0 0 .3 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E") 0 0/240px 240px,
    linear-gradient(180deg,rgba(252,247,226,.40),rgba(246,239,212,.34))!important}
 }
+
+/* Drop : les visuels (portrait) en grille, 3 colonnes sur ordinateur, 2 sur mobile */
+body.cl-on .fiche.cl-vue.cl-grille .planche .car__piste{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;overflow:visible!important;cursor:default;scroll-snap-type:none}
+body.cl-on .fiche.cl-vue.cl-grille .planche .car__piste img{width:100%!important;height:auto!important;aspect-ratio:4/5;object-fit:cover}
+body.cl-on .fiche.cl-vue.cl-grille .planche .car__nav{display:none}
+@media (max-width:800px){body.cl-on .fiche.cl-vue.cl-grille .planche .car__piste{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}}
