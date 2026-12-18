@@ -408,3 +408,6 @@ body.cl-on .fiche.cl-vue .dos .cl-pages__grille img{outline-color:rgba(20,22,22,
  body.cl-on .fiche.cl-vue .dos .carton{display:flex!important;flex-direction:column}
  body.cl-on .fiche.cl-vue .dos .languette{order:-1;align-self:stretch;justify-content:flex-start;text-align:left;margin:0 0 6px!important;padding:8px 0 6px!important}
 }
+
+/* texte d'aide des maquettes web : lisible sur le fond blanc */
+body.cl-on .fiche.cl-vue:not(.is-legal) .duo__aide{color:#141616;font-size:12px;font-weight:500}
