@@ -347,11 +347,20 @@ body.cl-on .fiche.cl-vue .cl-pages__ligne img{flex:none;width:calc((100% - 5px*(
  body.cl-on .fiche.cl-vue .dos .planche:has(.livre){padding-top:26px}
 }
 
-/* mobile : maquette web au format ordinateur, le téléphone posé en bas à droite, qui déborde du cadre */
+/* mobile : écran ordinateur (rétréci) et téléphone côte à côte, parfaitement parallèles, même hauteur */
 @media (max-width:800px){
- body.cl-on .fiche.cl-vue .duo{display:block!important;position:relative;height:auto!important;margin:0 0 6px}
- body.cl-on .fiche.cl-vue .duo__win{display:flex!important;width:100%!important;flex:none!important}
- body.cl-on .fiche.cl-vue .duo__win .duo__scr{flex:none!important;height:auto!important;aspect-ratio:16/10!important}
- body.cl-on .fiche.cl-vue .duo__phone{display:block!important;position:static!important;width:44%!important;height:auto!important;aspect-ratio:9/18.5;margin:18px auto 0!important}
- body.cl-on .fiche.cl-vue .duo__phone .duo__scr{height:100%}
+ body.cl-on .fiche.cl-vue .duo{display:flex!important;flex-direction:row;align-items:stretch;justify-content:center;gap:10px;position:relative;height:calc((100vw - 64px)*.4125)!important;margin:0 0 6px}
+ body.cl-on .fiche.cl-vue .duo__win{display:flex!important;flex:0 0 66%!important;width:66%!important;height:100%!important;min-height:0;overflow:hidden}
+ body.cl-on .fiche.cl-vue .duo__win .duo__scr{flex:1 1 0!important;height:100%!important;aspect-ratio:auto!important;min-height:0;overflow-y:auto!important}
+ body.cl-on .fiche.cl-vue .duo__phone{display:block!important;position:relative!important;flex:0 0 auto!important;height:100%!important;width:auto!important;aspect-ratio:9/18.5;margin:0!important;right:auto!important;bottom:auto!important;top:0!important;left:auto!important;transform:none!important;align-self:flex-start!important;overflow:hidden}
+ body.cl-on .fiche.cl-vue .duo__phone .duo__scr{height:100%!important;width:100%;overflow-y:auto!important}
+}
+
+/* ordinateur : la carte sombre reste fixe, son bout en haut toujours visible ; seul son contenu défile à l'intérieur */
+@media (min-width:801px){
+ body.cl-on .fiche.cl-vue:not(.is-legal){overflow:hidden!important}
+ body.cl-on .fiche.cl-vue .dos{height:calc(100vh - var(--nav))!important;min-height:0!important}
+ body.cl-on .fiche.cl-vue .dos .carton{height:100%!important;min-height:0!important;display:flex!important;flex-direction:column;overflow:hidden}
+ body.cl-on .fiche.cl-vue .dos .planche{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;overscroll-behavior:contain;padding-bottom:72px}
+ body.cl-on .fiche.cl-vue .dos .planche::-webkit-scrollbar{display:none}
 }
