@@ -24,13 +24,24 @@
   document.fonts.load('900 200px Poppins', 'É@').then(policeLa, policeLa);
   document.fonts.addEventListener('loadingdone', lettrages);
 
-  /* accueil : le grand titre se révèle mot à mot (pâle puis plein) à chaque arrivée sur la page */
+  /* accueil : page d'introduction (une seule fois par visite). Le titre s'écrit mot à mot comme « Qui suis-je », puis la page monte vers le mur animé */
   (function () {
-    var home = document.querySelector('.home'), hw = [].slice.call(document.querySelectorAll('.hw')), tt = [], vu = false;
-    function stop() { tt.forEach(clearTimeout); tt = []; }
-    function jouer() { stop(); hw.forEach(function (w) { w.classList.remove('on'); }); hw.forEach(function (w, i) { tt.push(setTimeout(function () { w.classList.add('on'); }, 450 + i * 520)); }); }
-    new MutationObserver(function () { var on = home.classList.contains('is-on'); if (on && !vu) { vu = true; jouer(); } else if (!on && !home.classList.contains('is-moving')) { if (vu) { vu = false; stop(); hw.forEach(function (w) { w.classList.remove('on'); }); } } }).observe(home, { attributes: true, attributeFilter: ['class'] });
-    if (home.classList.contains('is-on')) { vu = true; jouer(); }
+    var home = document.querySelector('.home'), intro = home.querySelector('.intro'), t = intro.querySelector('.intro__t'), body = document.body, tt = [], fini = false;
+    var sansMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function finir(vite) {
+      if (fini) return; fini = true; tt.forEach(clearTimeout); body.classList.remove('intro-on'); intro.classList.add('is-up');
+      setTimeout(function () { intro.classList.add('is-fini'); intro.inert = true; }, vite || sansMotion ? 30 : 1250);
+    }
+    var h = location.hash.replace('#', '');
+    if (h && h !== 'accueil') { fini = true; intro.classList.add('is-fini'); intro.inert = true; return; }
+    var parts = t.textContent.trim().split(/\s+/), mots = [];
+    t.textContent = ''; parts.forEach(function (w, i) { var s = document.createElement('span'); s.className = 'iw'; s.textContent = w; t.appendChild(s); if (i < parts.length - 1) t.appendChild(document.createTextNode(' ')); mots.push(s); });
+    body.classList.add('intro-on');
+    mots.forEach(function (s, i) { tt.push(setTimeout(function () { s.classList.add('on'); }, 500 + i * 130)); });
+    /* dès que le titre est entièrement apparu, ça descend vers le mur */
+    tt.push(setTimeout(function () { finir(); }, 500 + mots.length * 130 + 1300));
+    intro.addEventListener('click', function () { finir(); });
+    new MutationObserver(function () { if (!home.classList.contains('is-on') && !home.classList.contains('is-moving')) finir(true); }).observe(home, { attributes: true, attributeFilter: ['class'] });
   })();
 
   /* texte de présentation : gris clair puis noir, mot par mot */
