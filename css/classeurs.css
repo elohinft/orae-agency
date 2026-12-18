@@ -382,3 +382,29 @@ body.cl-on .fiche.cl-vue .cl-pages__ligne img{flex:none;width:calc((100% - 5px*(
 body.cl-on .fiche.cl-vue.cl-grille .planche .car__piste{display:grid!important;grid-template-columns:minmax(0,1fr);gap:10px;overflow:visible!important;cursor:default;scroll-snap-type:none}
 body.cl-on .fiche.cl-vue.cl-grille .planche .car__piste img{width:100%!important;height:auto!important;aspect-ratio:auto;object-fit:contain}
 body.cl-on .fiche.cl-vue.cl-grille .planche .car__nav{display:none}
+
+/* projet ouvert : plus de classeur (ni onglet, ni découpe, ni fond sombre) — juste les visuels à côté du texte */
+body.cl-on .fiche.cl-vue .dos{--c:#fff;--t:#141616;background:#fff!important}
+body.cl-on .fiche.cl-vue .dos .carton{clip-path:none!important;background:#fff!important;border-radius:0!important;box-shadow:none!important;filter:none!important}
+body.cl-on .fiche.cl-vue .dos .carton::before,body.cl-on .fiche.cl-vue .dos .carton::after{display:none!important}
+body.cl-on .fiche.cl-vue .dos .planche{color:#141616}
+body.cl-on .fiche.cl-vue .dos .planche :is(.livre,.ap--flip,.bk,.fiche__video,.duo__win,.duo__phone,.cl-zoom),body.cl-on .fiche.cl-vue .dos .planche :is(.livre,.ap--flip,.bk,.fiche__video,.duo__win,.duo__phone,.cl-zoom) *{color:#F4F4F1}
+body.cl-on .fiche.cl-vue .dos .cl-bascule{color:#141616!important}
+body.cl-on .fiche.cl-vue .dos .cl-pages__grille img{outline-color:rgba(20,22,22,.14)}
+@media (min-width:801px){
+ body.cl-on .fiche.cl-vue .dos .languette{display:none!important}
+ body.cl-on .fiche.cl-vue .dos .carton{padding-top:clamp(28px,3vw,52px)}
+}
+@media (max-width:800px){
+ body.cl-on .fiche.cl-vue .dos{margin-top:8px!important}
+ body.cl-on .fiche.cl-vue .dos .carton{padding:6px 18px 18px!important}
+ body.cl-on .fiche.cl-vue .dos .languette{position:static!important;display:flex!important;align-items:center;width:auto!important;height:auto!important;left:auto!important;top:auto!important;right:auto!important;padding:10px 18px 4px;margin:0 -18px;background:none!important;clip-path:none!important}
+ body.cl-on .fiche.cl-vue .dos .languette,body.cl-on .fiche.cl-vue .dos .languette *{color:#141616!important}
+ body.cl-on .fiche.cl-vue .dos .languette .cl-fl{position:static!important;display:block;width:16px;height:10px;margin-right:2px}
+ body.cl-on .fiche.cl-vue .dos .languette span{margin-left:8px!important;font-size:12px}
+}
+
+@media (max-width:800px){
+ body.cl-on .fiche.cl-vue .dos .carton{display:flex!important;flex-direction:column}
+ body.cl-on .fiche.cl-vue .dos .languette{order:-1;align-self:stretch;justify-content:flex-start;text-align:left;margin:0 0 6px!important;padding:8px 0 6px!important}
+}
