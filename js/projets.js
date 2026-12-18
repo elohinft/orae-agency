@@ -277,7 +277,7 @@ window.PROJETS = [
   {
     "id": "megaera",
     "g": "id",
-    "src": "media/portfolio/megaera-ecran-logo-card.webp",
+    "src": "media/portfolio/megaera-new-card.webp",
     "d": {
       "title": "Compagnie Megaera",
       "type": "Identité visuelle · Compagnie de théâtre",
@@ -290,28 +290,17 @@ window.PROJETS = [
       ],
       "tools": "Illustrator · Figma",
       "format": "Logo · Charte graphique · Réseaux sociaux",
+      "grille": true,
       "imgs": [
-        "media/portfolio/megaera-broderie-pop.webp",
-        "media/portfolio/megaera-sceau-rouge-pop.webp",
-        "media/portfolio/megaera-broderie-noir-pop.webp",
-        "media/portfolio/megaera-gaufrage-pop.webp",
-        "media/portfolio/megaera-carte-pop.webp",
-        "media/portfolio/megaera-logotype-pop.webp",
-        "media/portfolio/megaera-tshirt-pop.webp",
-        "media/portfolio/megaera-monogramme-pop.webp",
-        "media/portfolio/megaera-sceau-blanc-pop.webp",
-        "media/portfolio/megaera-zip-pop.webp"
-      ],
-      "mockup": "media/portfolio/megaera-brand-v4-pop.webp",
-      "colonnes": 5,
-      "video": "media/video/megaera-collage.mp4",
-      "poster": "media/video/megaera-collage.jpg",
-      "intro": "media/video/megaera-mockup-studio-grain.mp4",
-      "uneLigne": true,
-      "introSeul": true,
-      "introPoster": "media/video/megaera-mockup-studio-grain.jpg"
+        "media/portfolio/megaera-new-1.webp",
+        "media/portfolio/megaera-new-2.webp",
+        "media/portfolio/megaera-new-3.webp",
+        "media/portfolio/megaera-new-4.webp",
+        "media/portfolio/megaera-new-5.webp",
+        "media/portfolio/megaera-new-6.webp"
+      ]
     },
-    "hd": "media/portfolio/megaera-card-v2.webp"
+    "hd": "media/portfolio/megaera-new-1.webp"
   },
   {
     "id": "mira",

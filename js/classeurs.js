@@ -8,7 +8,7 @@
   var DIR = 'media/classeurs/';
   /* id, rubrique, nom, couleur du carton, couleur du texte, cadrage de l'image, papier, image, -, texte clair */
   var L = [
-    ['megaera','id','Compagnie Megaera','#F9F8FF','#F34646','43% 50%','grain-0.jpg','megaera.jpg','',0],
+    ['megaera','id','Compagnie Megaera','#F9F8FF','#F34646','43% 50%','grain-0.jpg','megaera-main-2.jpg','',0],
     ['obscura','ux','Obscura','#DEDAD0','#1F1B1D','50% 40%','grain-0.jpg','obscura.jpg','',0],
     ['camille-book','print','Book photographie · Camille','#CDBEA5','#1F1B1D','50% 50%','grain-3.jpg','camille-book.jpg','',0],
     ['lueur-mockup','id','Lueur','#D9D395','#1F1B1D','55% 50%','grain-1.jpg','lueur-mockup.jpg','',0],
@@ -71,7 +71,7 @@
     fil.appendChild(x); fil.appendChild(document.createTextNode(' '));
   });
   /* rubrique « Identité visuelle » : les cartes montrent le logo plutôt que la photo */
-  var LOGO = { 'megaera': 'logo-megaera.jpg', 'lueur-mockup': 'logo-lueur.jpg', 'reborn-mockup': 'logo-reborn-2.jpg', 'drop-3d': 'logo-drop-2.jpg' };
+  var LOGO = { 'megaera': 'logo-megaera-2.jpg', 'lueur-mockup': 'logo-lueur.jpg', 'reborn-mockup': 'logo-reborn-2.jpg', 'drop-3d': 'logo-drop-2.jpg' };
   function visuels(g) {
     L.forEach(function (r, i) { var im = F[i].querySelector('.fenetre img'), lg = g === 'id' && LOGO[r[0]]; im.src = DIR + (lg || r[7]); im.style.objectPosition = lg ? '50% 50%' : r[5]; });
   }
