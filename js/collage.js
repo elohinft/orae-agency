@@ -1,11 +1,11 @@
 /* accueil : collage en boucle, chaque visuel est posé sur le mur puis scotché par-dessus les précédents */
 (function () {
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var IMGS = ['@megaera-1','@drop-1','@reborn-1','ostal-book','@megaera-3','@reborn-3','@drop-3','site-lumina','@megaera-6','@drop-5','breath-2','@reborn-4','@megaera-4','poster05','@drop-2','@reborn-5','obscura','noir','site-deco','orae-mockup'];
+  var IMGS = ['@megaera-1','@drop-1','@reborn-1','ostal-book','@megaera-3','@reborn-3','@drop-3','site-lumina','@megaera-6','@drop-5','orae-mockup','breath-2','@reborn-4','@megaera-4','poster05','@drop-2','@reborn-5','obscura','noir','site-deco'];
   var NOMS = { megaera: 'Compagnie Megaera', drop: 'Drop', reborn: 'Reborn', 'ostal-book': 'Atelier Ostal', 'site-lumina': 'Lumina', 'breath-2': 'Breath', poster05: 'Festival', 'louis-book': 'Book gastronomique', obscura: 'Obscura', noir: 'Noir Expo', 'site-deco': 'Alma', 'orae-mockup': 'ORAE' };
   function chemin(n) { return n.charAt(0) === '@' ? 'media/collage-new/' + n.slice(1) + '.webp' : 'media/collage/' + n + '.webp'; }
   function nomDe(n) { n = n.replace('@', '').replace(/-\d+$/, ''); return NOMS[n] || NOMS[n + '-2'] || n; }
-  var home = document.querySelector('.home'), bg = document.querySelector('.bg'), k = 0, cases = [], num = 0, W = 0, H = 0, cols = 0, rangs = 0, t = 0;
+  var home = document.querySelector('.home'), bg = document.querySelector('.bg'), k = 0, cases = [], recents = [], num = 0, W = 0, H = 0, cols = 0, rangs = 0, t = 0;
   /* les 4 premières seulement au départ : elles se partagent toute la bande passante ; les autres suivent dès que le mur peut démarrer */
   var photos = IMGS.map(function (nom, n) { var i = new Image(); i.alt = ''; i.dataset.src = chemin(nom); i.dataset.nom = nomDe(nom); if (n < 4) i.src = i.dataset.src; return i; });
   function suivantes() { photos.forEach(function (i) { if (!i.src) i.src = i.dataset.src; }); Promise.all(photos.map(function (i) { return i.decode().catch(function () {}); })).then(function () { window.collagePret = true; window.dispatchEvent(new Event('collage-pret')); }); }
@@ -25,6 +25,10 @@
   }
   function coller(anime) {
     var photo = photos[k]; k = (k + 1) % photos.length;
+    /* deux visuels chromés très proches (ORAE et Compagnie Megaera gaufrés) ne doivent jamais être à l'écran en même temps */
+    var chrome = /megaera-1\.webp|orae-mockup\.webp/, cle = photo.dataset.src || photo.src || '';
+    if (chrome.test(cle) && recents.some(function (c) { return chrome.test(c) && c !== cle; })) { photo = photos[k]; k = (k + 1) % photos.length; cle = photo.dataset.src || photo.src || ''; }
+    recents.push(cle); if (recents.length > 12) recents.shift();
     var cw = W / cols, ch = H / rangs, ratio = (photo.naturalWidth || 4) / (photo.naturalHeight || 5);
     var larg = Math.round(Math.max(cw * 1.32, ch * 1.32 * ratio) * alea(.96, 1.1)), p = zone(), r = alea(-7, 7);
     var f = document.createElement('div'); f.className = 'af';
@@ -84,7 +88,7 @@
     if ((home.classList.contains('is-on') || home.classList.contains('is-moving')) && !document.hidden) coller(true);
   }
   function demarrer() {
-    clearTimeout(t); bg.textContent = ''; k = 0; num = 0; mesurer();
+    clearTimeout(t); bg.textContent = ''; k = 0; num = 0; recents = []; mesurer();
     /* le mur est couvert d'emblée : le fond n'est jamais vide */
     for (var i = 0; i < cols * rangs * 2; i++) coller(false);
     if (!reduce) suite();
