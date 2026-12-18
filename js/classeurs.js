@@ -27,6 +27,8 @@
     ['noir','print','Noir Expo','#4A4743','#F6F2EE','50% 50%','grain-3.jpg','noir.jpg','',1],
     ['drop-3d','id','Drop','#3B3B3E','#F6F2EE','50% 50%','grain-0.jpg','drop-main-2.jpg','',1]
   ];
+  /* projets retirés pour le moment (ils restent dans projets.js) */
+  var MASQUES = ['lueur-mockup']; L = L.filter(function (r) { return MASQUES.indexOf(r[0]) < 0; });
   var idx = {}; P.forEach(function (p, i) { idx[p.id] = i; });
   L = L.filter(function (r) { return idx[r[0]] !== undefined; });
   var tel = matchMedia('(max-width:800px)'), M = tel.matches;
