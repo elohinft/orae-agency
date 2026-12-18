@@ -347,14 +347,19 @@ body.cl-on .fiche.cl-vue .cl-pages__ligne img{flex:none;width:calc((100% - 5px*(
  body.cl-on .fiche.cl-vue .dos .planche:has(.livre){padding-top:26px}
 }
 
-/* mobile : écran ordinateur (rétréci) et téléphone côte à côte, parfaitement parallèles, même hauteur */
+/* mobile : écran ordinateur seul, un petit lien « Version mobile » bascule vers le téléphone */
 @media (max-width:800px){
- body.cl-on .fiche.cl-vue .duo{display:flex!important;flex-direction:row;align-items:stretch;justify-content:center;gap:10px;position:relative;height:calc((100vw - 64px)*.4125)!important;margin:0 0 6px}
- body.cl-on .fiche.cl-vue .duo__win{display:flex!important;flex:0 0 66%!important;width:66%!important;height:100%!important;min-height:0;overflow:hidden}
- body.cl-on .fiche.cl-vue .duo__win .duo__scr{flex:1 1 0!important;height:100%!important;aspect-ratio:auto!important;min-height:0;overflow-y:auto!important}
- body.cl-on .fiche.cl-vue .duo__phone{display:block!important;position:relative!important;flex:0 0 auto!important;height:100%!important;width:auto!important;aspect-ratio:9/18.5;margin:0!important;right:auto!important;bottom:auto!important;top:0!important;left:auto!important;transform:none!important;align-self:flex-start!important;overflow:hidden}
- body.cl-on .fiche.cl-vue .duo__phone .duo__scr{height:100%!important;width:100%;overflow-y:auto!important}
+ body.cl-on .fiche.cl-vue .duo{display:block!important;position:relative;height:auto!important;margin:0}
+ body.cl-on .fiche.cl-vue .duo__win{display:flex!important;width:100%!important;flex:none!important;height:auto!important}
+ body.cl-on .fiche.cl-vue .duo__win .duo__scr{flex:none!important;height:auto!important;aspect-ratio:16/10!important;overflow-y:auto!important}
+ body.cl-on .fiche.cl-vue .duo__phone{display:none!important}
+ body.cl-on .fiche.cl-vue .duo--tel .duo__win{display:none!important}
+ body.cl-on .fiche.cl-vue .duo--tel .duo__phone{display:block!important;position:relative!important;width:min(52%,200px)!important;height:auto!important;aspect-ratio:9/18.5;margin:0 auto!important;top:0!important;left:auto!important;right:auto!important;bottom:auto!important;transform:none!important}
+ body.cl-on .fiche.cl-vue .duo--tel .duo__phone .duo__scr{height:100%!important;width:100%;overflow-y:auto!important}
+ body.cl-on .fiche.cl-vue .cl-bascule{display:flex;align-items:center;gap:8px;margin:12px 0 18px auto;padding:6px 0;border:0;background:none;color:#F4F4F1;font:500 12px/1 "Geist Mono",ui-monospace,monospace;letter-spacing:.04em;cursor:pointer}
+ body.cl-on .fiche.cl-vue .cl-bascule svg{width:18px;height:11px}
 }
+@media (min-width:801px){.cl-bascule{display:none}}
 
 /* ordinateur : la carte sombre reste fixe, son bout en haut toujours visible ; seul son contenu défile à l'intérieur */
 @media (min-width:801px){

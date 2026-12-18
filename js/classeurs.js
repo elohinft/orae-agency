@@ -184,6 +184,15 @@
       ['pointerdown', 'touchstart', 'keydown'].forEach(function (ev) { planche.querySelector('.livre').addEventListener(ev, arret, { passive: true, once: true }); });
       new MutationObserver(function () { if (fiche.hidden) arret(); }).observe(fiche, { attributes: true, attributeFilter: ['hidden'] });
     }
+    /* mobile : la maquette ordinateur seule ; un petit lien sans contour bascule vers la version mobile */
+    var duoE = M && planche.querySelector('.duo'), winE = duoE && duoE.querySelector('.duo__win'), telE = duoE && duoE.querySelector('.duo__phone');
+    if (winE && telE) {
+      var bq = document.createElement('button'); bq.type = 'button'; bq.className = 'cl-bascule';
+      var fl = '<svg viewBox="0 0 32 20" aria-hidden="true"><path d="M4 10h22M19 4l7 6-7 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      var maj = function () { var tel = duoE.classList.contains('duo--tel'); bq.innerHTML = tel ? fl.replace('M4 10h22M19 4l7 6-7 6', 'M28 10H6M13 4l-7 6 7 6') + '<span>Version ordinateur</span>' : '<span>Version mobile</span>' + fl; };
+      maj(); duoE.insertAdjacentElement('afterend', bq);
+      bq.addEventListener('click', function () { duoE.classList.toggle('duo--tel'); maj(); setTimeout(tailler, 30); });
+    }
     /* mobile : la fenêtre ordinateur défile toute seule dans son cadre, comme le téléphone */
     var sw = M && planche.querySelector('.duo__win .duo__scr');
     if (sw && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
