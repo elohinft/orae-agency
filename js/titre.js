@@ -23,7 +23,7 @@ window.Ondulation = (function () {
     var r = home.getBoundingClientRect(); T = 200 * mx.a;
     x.setTransform(mx.a * d, 0, 0, mx.d * d, (mx.e - r.left) * d, (mx.f - r.top) * d);
     x.font = '900 200px Poppins'; if ('letterSpacing' in x) x.letterSpacing = '-4px';
-    x.textAlign = 'center'; x.fillStyle = x.strokeStyle = '#FAFAFA'; x.lineWidth = 7; x.lineJoin = 'round';
+    x.textAlign = 'center'; x.fillStyle = x.strokeStyle = '#E8E4DA'; x.lineWidth = 7; x.lineJoin = 'round';
     [].forEach.call(titre.querySelectorAll(':scope > text'), function (l) {
       var y = +l.getAttribute('y'), large = l.getComputedTextLength(), mesure = x.measureText(l.textContent).width;
       x.save(); if (mesure) x.scale(large / mesure, 1); x.strokeText(l.textContent, 0, y); x.fillText(l.textContent, 0, y); x.restore();
