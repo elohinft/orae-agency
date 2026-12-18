@@ -16,7 +16,7 @@
     ['mira','print','Mira Magazine','#B23218','#F6F2EE','55% 50%','grain-0.jpg','mira.jpg','',1],
     ['site-lumina','ux','Lumina','#8C2814','#F6F2EE','55% 50%','grain-3.jpg','site-lumina.jpg','',1],
     ['ostal-book','print','Book design mobilier · Atelier Ostal','#9C7A5C','#F6F2EE','62% 50%','grain-4.jpg','ostal-book.jpg','',1],
-    ['reborn-mockup','id','Reborn','#A8917C','#1F1B1D','45% 50%','grain-0.jpg','reborn-mockup.jpg','',0],
+    ['reborn-mockup','id','Reborn','#A8917C','#1F1B1D','50% 45%','grain-0.jpg','reborn-main-2.jpg','',0],
     ['site-deco','ux','Alma · Décoration d’intérieur','#B5AB9A','#1F1B1D','55% 50%','grain-1.jpg','site-deco.jpg','',0],
     ['breath-2','print','Breath','#BDBFAA','#1F1B1D','52% 50%','grain-3.jpg','breath-2.jpg','',0],
     ['louis-book','print','Book gastronomique · Louis','#8D8F6C','#1F1B1D','30% 50%','grain-0.jpg','louis-book.jpg','',0],
@@ -69,7 +69,7 @@
     fil.appendChild(x); fil.appendChild(document.createTextNode(' '));
   });
   /* rubrique « Identité visuelle » : les cartes montrent le logo plutôt que la photo */
-  var LOGO = { 'megaera': 'logo-megaera.jpg', 'lueur-mockup': 'logo-lueur.jpg', 'reborn-mockup': 'logo-reborn.jpg', 'drop-3d': 'logo-drop-2.jpg' };
+  var LOGO = { 'megaera': 'logo-megaera.jpg', 'lueur-mockup': 'logo-lueur.jpg', 'reborn-mockup': 'logo-reborn-2.jpg', 'drop-3d': 'logo-drop-2.jpg' };
   function visuels(g) {
     L.forEach(function (r, i) { var im = F[i].querySelector('.fenetre img'), lg = g === 'id' && LOGO[r[0]]; im.src = DIR + (lg || r[7]); im.style.objectPosition = lg ? '50% 50%' : r[5]; });
   }

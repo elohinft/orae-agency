@@ -132,11 +132,11 @@ window.PROJETS = [
   {
     "id": "reborn-mockup",
     "g": "id",
-    "src": "media/portfolio/reborn-ecran-logo-card.webp",
+    "src": "media/portfolio/reborn-new-card.webp",
     "d": {
       "title": "Reborn",
       "type": "Identité visuelle · Branding · Logo",
-      "desc": "Une identité pour un studio qui crée de nouvelles formes de flacons et de tubes de parfum : un logotype aux courbes organiques, une palette sobre de noirs, de gris et de blancs réchauffés de brun et d’ambre, et des photographies qui mettent la forme en scène.",
+      "desc": "Une identité pour Reborn, un studio de flacons de parfum sur mesure : un logotype aux courbes organiques et son monogramme, déclinés en gaufrage, tampon, cire, sachet translucide et visuels de bulles, avec le tracé de construction du logo.",
       "items": [
         "Identité visuelle",
         "Branding",
@@ -144,25 +144,17 @@ window.PROJETS = [
       ],
       "tools": "Figma · Illustrator",
       "format": "Branding · Logo",
+      "grille": true,
       "imgs": [
-        "media/portfolio/reborn-cg-1.webp",
-        "media/portfolio/reborn-cg-2.webp",
-        "media/portfolio/reborn-cg-3.webp",
-        "media/portfolio/reborn-cg-4.webp",
-        "media/portfolio/reborn-cg-5.webp",
-        "media/portfolio/reborn-cg-6.webp",
-        "media/portfolio/reborn-cg-7.webp",
-        "media/portfolio/reborn-cg-8.webp"
-      ],
-      "vignettes": "paysage",
-      "video": "media/video/reborn-collage.mp4",
-      "poster": "media/video/reborn-collage.jpg",
-      "intro": "media/video/reborn-mockup-ecran.mp4",
-      "uneLigne": true,
-      "introPoster": "media/video/reborn-mockup-ecran.jpg",
-      "introSeul": true
+        "media/portfolio/reborn-new-1.webp",
+        "media/portfolio/reborn-new-2.webp",
+        "media/portfolio/reborn-new-3.webp",
+        "media/portfolio/reborn-new-4.webp",
+        "media/portfolio/reborn-new-5.webp",
+        "media/portfolio/reborn-new-6.webp"
+      ]
     },
-    "hd": "media/portfolio/reborn-mockup-pop.webp"
+    "hd": "media/portfolio/reborn-new-1.webp"
   },
   {
     "id": "obscura",
