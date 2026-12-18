@@ -803,12 +803,12 @@ body.gal-mode .fiche:not(.is-legal) .fiche__intro ~ .ed { padding-top: 0; }
 .intro { --u: min(100vw / 1220, (100vh - var(--foot)) / 692); position: absolute; z-index: 5; inset: 0; background: #EDEAE3; color: var(--ink); transition: transform 1.15s var(--move); will-change: transform; cursor: pointer; }
 .intro::before { content: ""; position: absolute; inset: 0; background: url("../media/site/grain.png") repeat; background-size: 200px; mix-blend-mode: multiply; opacity: .1; pointer-events: none; }
 .intro::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 120% 100% at 50% 50%, rgba(0,0,0,0) 55%, rgba(60,50,30,.12)); pointer-events: none; }
-.intro__t { position: absolute; z-index: 1; left: 1.15%; top: var(--nav); width: calc(var(--u) * 1000); font-weight: 700; font-size: calc(var(--u) * 60); line-height: .99; letter-spacing: -.022em; }
+.intro__t { position: absolute; z-index: 1; left: 1.15%; bottom: calc(var(--foot) + 26px); width: calc(var(--u) * 1000); font-weight: 700; font-size: calc(var(--u) * 60); line-height: .99; letter-spacing: -.022em; }
 .iw { color: rgba(20,22,22,.14); transition: color .6s ease; }
 .iw.on { color: var(--ink); }
 .intro.is-up { transform: translateY(-100%); }
 .intro.is-fini { display: none; }
 body.intro-on .nav { color: var(--ink); }
 body.intro-on .ft { color: var(--ink); }
-@media (max-width: 760px) { .intro__t { left: var(--edge); width: auto; right: var(--edge); font-size: clamp(30px, 8.2vw, 54px); } }
+@media (max-width: 760px) { .intro__t { left: var(--edge); bottom: 112px; width: auto; right: var(--edge); font-size: clamp(30px, 8.2vw, 54px); } }
 @media (prefers-reduced-motion: reduce) { .intro { transition: none; } .iw { transition: none; color: var(--ink); } }
