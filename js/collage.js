@@ -62,10 +62,13 @@
     while (bg.children.length > cols * rangs * 3) bg.removeChild(bg.firstElementChild);
     if (!anime) return;
     /* la feuille entre par le côté le plus proche, en stop-motion : quelques « photos » successives, chaque image un peu plus loin sur sa trajectoire, avec un léger tremblé, puis elle se pose et le ruban est collé */
-    var gauche = p[0] < .5, dist = (gauche ? p[0] * W + larg / 2 + 40 : (1 - p[0]) * W + larg / 2 + 40) * (gauche ? -1 : 1);
-    var pas = [1, .66, .4, .21, .08, 0], kf = pas.map(function (q, n) {
-      var wob = q ? alea(-3.2, 3.2) : 0, dy = q ? alea(-9, 9) : 0;
-      return { transform: 'translate(-50%, -50%) translate(' + (dist * q).toFixed(1) + 'px, ' + dy.toFixed(1) + 'px) rotate(' + (r + wob).toFixed(2) + 'deg)', offset: n / pas.length, easing: 'steps(1, end)' };
+    /* elle arrive d'un côté tiré au sort (gauche, droite, haut ou bas) */
+    var cote = Math.floor(Math.random() * 4), ph = larg / ratio, tx = 0, ty = 0, ex = 0, ey = 0;
+    if (cote === 0) ex = -(p[0] * W + larg / 2 + 40); else if (cote === 1) ex = (1 - p[0]) * W + larg / 2 + 40;
+    else if (cote === 2) ey = -(p[1] * H + ph / 2 + 40); else ey = (1 - p[1]) * H + ph / 2 + 40;
+    var pas = [1, .7, .44, .22, .08, 0], kf = pas.map(function (q, n) {
+      var wob = q ? alea(-3.5, 3.5) : 0, jx = q ? alea(-8, 8) : 0, jy = q ? alea(-8, 8) : 0;
+      return { transform: 'translate(-50%, -50%) translate(' + (ex * q + jx).toFixed(1) + 'px, ' + (ey * q + jy).toFixed(1) + 'px) rotate(' + (r + wob).toFixed(2) + 'deg)', offset: n / pas.length, easing: 'steps(1, end)' };
     });
     kf.push({ transform: 'translate(-50%, -50%) rotate(' + r + 'deg)', offset: 1 });
     f.animate(kf, { duration: 760, fill: 'backwards' });
