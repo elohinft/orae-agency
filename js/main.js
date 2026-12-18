@@ -14,7 +14,7 @@
       ls.forEach(function (t) { t.style.fontSize = '200px'; t.style.strokeWidth = '7px'; t.removeAttribute('transform'); t.setAttribute('x', 0); });
       ls.forEach(function (t, i) {
         var w = t.getComputedTextLength() || 1, k = (W - 8) / w, fs = 200 * k, cap = fs * .72;
-        t.style.fontSize = fs + 'px'; t.style.strokeWidth = (7 * k) + 'px'; t.setAttribute('x', W / 2); if (i) y += fs * .24; y += cap; t.setAttribute('y', y);
+        t.style.fontSize = fs + 'px'; t.style.strokeWidth = (7 * k) + 'px'; t.setAttribute('x', W / 2); if (i) y += 36 + (/[ÀÂÉÈÊÎÔÙÛ]/.test(t.textContent) ? fs * .17 : 0); y += cap; t.setAttribute('y', y);
       });
       mo.setAttribute('viewBox', [0, -2, W, y + 4].join(' '));
     }
