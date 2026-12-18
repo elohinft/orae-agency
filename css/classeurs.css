@@ -411,3 +411,11 @@ body.cl-on .fiche.cl-vue .dos .cl-pages__grille img{outline-color:rgba(20,22,22,
 
 /* texte d'aide des maquettes web : lisible sur le fond blanc */
 body.cl-on .fiche.cl-vue:not(.is-legal) .duo__aide{color:#141616;font-size:12px;font-weight:500}
+
+/* ordinateur : l'image du classeur va jusqu'en bas de l'écran (elle se recadre / zoome au besoin) ; un voile clair garde le pied de page lisible */
+@media (min-width:801px){
+ body.cl-on .cl .pile .fenetre{bottom:0!important}
+ body.cl-on .cl .pile .fenetre img{object-fit:cover}
+ body.cl-on .cl .pile .fenetre::before{content:"";position:absolute;z-index:2;left:0;right:0;bottom:0;height:64px;pointer-events:none;background:linear-gradient(to top,rgba(244,241,234,.82),rgba(244,241,234,0))}
+ body.cl-on .cl .pile .couverture .fenetre::before{display:none}
+}
