@@ -61,19 +61,47 @@
     /* les plus anciennes, entièrement recouvertes, sont retirées */
     while (bg.children.length > cols * rangs * 3) bg.removeChild(bg.firstElementChild);
     if (!anime) return;
-    /* la feuille entre par le côté le plus proche, en stop-motion : quelques « photos » successives, chaque image un peu plus loin sur sa trajectoire, avec un léger tremblé, puis elle se pose et le ruban est collé */
-    /* elle arrive d'un côté tiré au sort (gauche, droite, haut ou bas) */
-    var cote = Math.floor(Math.random() * 4), ph = larg / ratio, tx = 0, ty = 0, ex = 0, ey = 0;
-    if (cote === 0) ex = -(p[0] * W + larg / 2 + 40); else if (cote === 1) ex = (1 - p[0]) * W + larg / 2 + 40;
-    else if (cote === 2) ey = -(p[1] * H + ph / 2 + 40); else ey = (1 - p[1]) * H + ph / 2 + 40;
-    var pas = [1, .7, .44, .22, .08, 0], kf = pas.map(function (q, n) {
-      var wob = q ? alea(-3.5, 3.5) : 0, jx = q ? alea(-8, 8) : 0, jy = q ? alea(-8, 8) : 0;
-      return { transform: 'translate(-50%, -50%) translate(' + (ex * q + jx).toFixed(1) + 'px, ' + (ey * q + jy).toFixed(1) + 'px) rotate(' + (r + wob).toFixed(2) + 'deg)', offset: n / pas.length, easing: 'steps(1, end)' };
-    });
-    kf.push({ transform: 'translate(-50%, -50%) rotate(' + r + 'deg)', offset: 1 });
-    f.animate(kf, { duration: 760, fill: 'backwards' });
-    feuille.animate([{ boxShadow: '0 4px 8px rgba(0,0,0,.2), 0 40px 60px rgba(0,0,0,.45)' }, { boxShadow: '0 1px 2px rgba(0,0,0,.35), 0 10px 26px rgba(0,0,0,.38)' }], { duration: 760, easing: 'ease-in' });
-    rubans.forEach(function (s, i) { s.animate([{ opacity: 0, scale: '1.45' }, { opacity: 1, scale: '1' }], { duration: 110, delay: 700 + i * 120, fill: 'backwards', easing: 'ease-out' }); });
+    var ph = larg / ratio, v = Math.random(), dur = 760, T = 'translate(-50%, -50%) ';
+    var ombre = [{ boxShadow: '0 4px 8px rgba(0,0,0,.2), 0 40px 60px rgba(0,0,0,.45)' }, { boxShadow: '0 1px 2px rgba(0,0,0,.35), 0 10px 26px rgba(0,0,0,.38)' }];
+    if (v < .6) {
+      /* la plupart : la feuille entre d'un côté tiré au sort (gauche, droite, haut ou bas), en stop-motion saccadé */
+      var cote = Math.floor(Math.random() * 4), ex = 0, ey = 0;
+      if (cote === 0) ex = -(p[0] * W + larg / 2 + 40); else if (cote === 1) ex = (1 - p[0]) * W + larg / 2 + 40;
+      else if (cote === 2) ey = -(p[1] * H + ph / 2 + 40); else ey = (1 - p[1]) * H + ph / 2 + 40;
+      var pas = [1, .7, .44, .22, .08, 0], kf = pas.map(function (q, n) {
+        var wob = q ? alea(-3.5, 3.5) : 0, jx = q ? alea(-8, 8) : 0, jy = q ? alea(-8, 8) : 0;
+        return { transform: T + 'translate(' + (ex * q + jx).toFixed(1) + 'px, ' + (ey * q + jy).toFixed(1) + 'px) rotate(' + (r + wob).toFixed(2) + 'deg)', offset: n / pas.length, easing: 'steps(1, end)' };
+      });
+      kf.push({ transform: T + 'rotate(' + r + 'deg)', offset: 1 });
+      f.animate(kf, { duration: dur, fill: 'backwards' });
+      feuille.animate(ombre, { duration: dur, easing: 'ease-in' });
+    } else if (v < .8) {
+      /* certaines sortent d'une enveloppe : elle se pose, le rabat s'ouvre, la feuille glisse vers le haut puis l'enveloppe s'efface */
+      dur = 1250;
+      var ew = Math.round(larg * .86), eh = Math.round(ew * .62), env = document.createElement('div');
+      env.className = 'env'; env.style.left = f.style.left; env.style.top = f.style.top; env.style.width = ew + 'px'; env.style.height = eh + 'px'; env.style.setProperty('--er', (r * .5) + 'deg');
+      env.innerHTML = '<i class="env__rabat"></i><i class="env__poche"></i>';
+      bg.appendChild(env);
+      var haut = -(ph / 2) + eh * .1, bas = eh * .32;
+      env.animate([{ opacity: 0, transform: T + 'translateY(30px) rotate(' + (r * .5) + 'deg) scale(.9)' }, { opacity: 1, transform: T + 'rotate(' + (r * .5) + 'deg) scale(1)' }], { duration: 260, easing: 'cubic-bezier(.3,.7,.3,1)', fill: 'backwards' });
+      env.querySelector('.env__rabat').animate([{ transform: 'rotateX(0deg)' }, { transform: 'rotateX(180deg)' }], { duration: 300, delay: 300, easing: 'steps(4, end)', fill: 'forwards' });
+      f.animate([{ transform: T + 'translateY(' + bas.toFixed(0) + 'px) rotate(' + r + 'deg) scale(.5)', offset: 0 }, { transform: T + 'translateY(' + bas.toFixed(0) + 'px) rotate(' + r + 'deg) scale(.5)', offset: .3 },
+        { transform: T + 'translateY(' + (haut * .55).toFixed(0) + 'px) rotate(' + (r - 3) + 'deg) scale(.78)', offset: .5, easing: 'steps(1, end)' }, { transform: T + 'translateY(' + (haut * .25).toFixed(0) + 'px) rotate(' + (r + 2) + 'deg) scale(.9)', offset: .68, easing: 'steps(1, end)' },
+        { transform: T + 'translateY(' + (haut * .08).toFixed(0) + 'px) rotate(' + r + 'deg) scale(.97)', offset: .84, easing: 'steps(1, end)' }, { transform: T + 'rotate(' + r + 'deg) scale(1)', offset: 1 }], { duration: dur, fill: 'backwards' });
+      feuille.animate(ombre, { duration: dur, easing: 'ease-in' });
+      env.animate([{ opacity: 1 }, { opacity: 1, offset: .75 }, { opacity: 0 }], { duration: dur + 350, fill: 'forwards' }).onfinish = function () { env.remove(); };
+    } else {
+      /* d'autres arrivent en boule de papier froissé qui se déplie, image après image */
+      dur = 1000;
+      var fr = document.createElement('i'); fr.className = 'fr'; feuille.appendChild(fr);
+      var blob = 'polygon(22% 10%, 52% 2%, 82% 14%, 98% 46%, 86% 84%, 52% 98%, 16% 86%, 2% 46%)', plein = 'polygon(0% 0%, 50% 0%, 100% 0%, 100% 50%, 100% 100%, 50% 100%, 0% 100%, 0% 50%)';
+      var cp = [.26, .4, .58, .78, .92], sc = cp.map(function (q, n) { return { transform: T + 'rotate(' + (r + alea(-14, 14)).toFixed(1) + 'deg) scale(' + q + ')', offset: n / (cp.length + 1), easing: 'steps(1, end)' }; });
+      sc.push({ transform: T + 'rotate(' + r + 'deg) scale(1)', offset: 1 });
+      f.animate(sc, { duration: dur, fill: 'backwards' });
+      feuille.animate([{ clipPath: blob, offset: 0, easing: 'steps(1, end)' }, { clipPath: 'polygon(14% 6%, 52% 0%, 88% 8%, 100% 46%, 92% 90%, 52% 100%, 8% 92%, 0% 46%)', offset: .25, easing: 'steps(1, end)' }, { clipPath: 'polygon(8% 2%, 50% 0%, 94% 3%, 100% 48%, 96% 95%, 50% 100%, 3% 96%, 0% 48%)', offset: .5, easing: 'steps(1, end)' }, { clipPath: 'polygon(3% 1%, 50% 0%, 98% 1%, 100% 49%, 98% 98%, 50% 100%, 1% 98%, 0% 49%)', offset: .75, easing: 'steps(1, end)' }, { clipPath: plein, offset: 1 }], { duration: dur, fill: 'backwards' });
+      fr.animate([{ opacity: 1, offset: 0, easing: 'steps(1, end)' }, { opacity: .85, offset: .3, easing: 'steps(1, end)' }, { opacity: .55, offset: .5, easing: 'steps(1, end)' }, { opacity: .28, offset: .72, easing: 'steps(1, end)' }, { opacity: .1, offset: .88, easing: 'steps(1, end)' }, { opacity: 0 }], { duration: dur, fill: 'forwards' });
+    }
+    rubans.forEach(function (s, i) { s.animate([{ opacity: 0, scale: '1.45' }, { opacity: 1, scale: '1' }], { duration: 110, delay: dur - 60 + i * 120, fill: 'backwards', easing: 'ease-out' }); });
   }
   /* on colle en permanence, sans fin, dès que l'accueil est à l'écran (même pendant qu'il glisse) */
   function suite() {
