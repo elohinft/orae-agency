@@ -802,3 +802,4 @@ body.gal-mode .fiche:not(.is-legal) .fiche__intro ~ .ed { padding-top: 0; }
 .hero { align-items: flex-end; justify-content: stretch; inset: var(--nav) var(--edge) calc(var(--foot) + 14px); }
 .hero svg { width: 100%; height: auto; max-height: 100%; }
 @media (max-width: 760px) { .hero { inset: var(--nav) var(--edge) 118px; } }
+.hero text { word-spacing: 34px; fill: #E8E4DA; stroke: #E8E4DA; }
