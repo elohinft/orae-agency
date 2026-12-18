@@ -7,7 +7,7 @@
   var svg = document.querySelector('.hero .hero__d');
   function fit() {
     var d = document.querySelector('.hero__d'), mo = document.querySelector('.hero__m'), b;
-    if (d && (b = d.getBBox()) && b.width) d.setAttribute('viewBox', [b.x - 3, -150, b.width + 6, 158].join(' '));
+    if (d && (b = d.getBBox()) && b.width) d.setAttribute('viewBox', [b.x + 3, -150, b.width - 8, 158].join(' '));
     if (mo && (b = mo.getBBox()) && b.width) mo.setAttribute('viewBox', [b.x - 5, b.y + 20, b.width + 10, b.height - 40].join(' '));
     if (onde) onde();
   }
