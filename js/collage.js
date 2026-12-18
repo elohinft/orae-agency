@@ -1,10 +1,13 @@
 /* accueil : collage en boucle, chaque visuel est posé sur le mur puis scotché par-dessus les précédents */
 (function () {
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var IMGS = ['ostal-book','lueur-mockup','megaera-sceau','drop-3d','orae-mockup','breath-2','megaera-broderie','site-lumina','louis-book','drop-jean','poster05','megaera-gaufrage','orae-2','obscura','noir','drop-liquid','site-deco','orae-sticker'];
-  var home = document.querySelector('.home'), bg = document.querySelector('.bg'), k = 0, cases = [], W = 0, H = 0, cols = 0, rangs = 0, t = 0;
+  var IMGS = ['@megaera-1','@drop-1','@reborn-1','ostal-book','@megaera-3','@reborn-3','@drop-3','site-lumina','@megaera-6','@drop-5','breath-2','@reborn-4','@megaera-4','poster05','@drop-2','@reborn-5','obscura','noir','site-deco','orae-mockup'];
+  var NOMS = { megaera: 'Compagnie Megaera', drop: 'Drop', reborn: 'Reborn', 'ostal-book': 'Atelier Ostal', 'site-lumina': 'Lumina', 'breath-2': 'Breath', poster05: 'Festival', 'louis-book': 'Book gastronomique', obscura: 'Obscura', noir: 'Noir Expo', 'site-deco': 'Alma', 'orae-mockup': 'ORAE' };
+  function chemin(n) { return n.charAt(0) === '@' ? 'media/collage-new/' + n.slice(1) + '.webp' : 'media/collage/' + n + '.webp'; }
+  function nomDe(n) { n = n.replace('@', '').replace(/-\d+$/, ''); return NOMS[n] || NOMS[n + '-2'] || n; }
+  var home = document.querySelector('.home'), bg = document.querySelector('.bg'), k = 0, cases = [], num = 0, W = 0, H = 0, cols = 0, rangs = 0, t = 0;
   /* les 4 premières seulement au départ : elles se partagent toute la bande passante ; les autres suivent dès que le mur peut démarrer */
-  var photos = IMGS.map(function (nom, n) { var i = new Image(); i.alt = ''; i.dataset.src = 'media/collage/' + nom + '.webp'; if (n < 4) i.src = i.dataset.src; return i; });
+  var photos = IMGS.map(function (nom, n) { var i = new Image(); i.alt = ''; i.dataset.src = chemin(nom); i.dataset.nom = nomDe(nom); if (n < 4) i.src = i.dataset.src; return i; });
   function suivantes() { photos.forEach(function (i) { if (!i.src) i.src = i.dataset.src; }); Promise.all(photos.map(function (i) { return i.decode().catch(function () {}); })).then(function () { window.collagePret = true; window.dispatchEvent(new Event('collage-pret')); }); }
   function alea(a, b) { return a + Math.random() * (b - a); }
   function melange(l) { for (var i = l.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = l[i]; l[i] = l[j]; l[j] = x; } return l; }
@@ -28,15 +31,32 @@
     f.style.left = (p[0] * 100) + '%'; f.style.top = (p[1] * 100) + '%'; f.style.width = larg + 'px';
     f.style.setProperty('--r', r + 'deg'); f.style.setProperty('--a', Math.round(alea(0, 360)) + 'deg'); f.style.setProperty('--ratio', ratio);
     /* une feuille sur deux avec marge blanche, l'autre imprimée à bords perdus */
-    f.style.setProperty('--m', (Math.random() < .5 ? 0 : Math.round(larg * .035)) + 'px');
+    f.style.setProperty('--m', (Math.random() < .14 ? Math.round(larg * .016) : 0) + 'px');
     var feuille = document.createElement('div'); feuille.className = 'af__f'; feuille.appendChild(photo.cloneNode()); f.appendChild(feuille);
     /* plusieurs façons de scotcher, en kraft ou en blanc (une feuille sur deux environ) */
     if (Math.random() < .5) f.dataset.blanc = '1';
-    var m = Math.floor(Math.random() * 4), rubans = [];
-    if (m === 0) rubans = [scotch(f, 50, 0, 0, larg)];
-    if (m === 1) rubans = [scotch(f, 4, 3, -45, larg), scotch(f, 96, 3, 45, larg)];
-    if (m === 2) rubans = [scotch(f, 5, 3, -45, larg), scotch(f, 95, 97, -45, larg)];
-    if (m === 3) rubans = [scotch(f, 22, 0, -6, larg), scotch(f, 78, 0, 8, larg)];
+    var t = Math.random(), m = Math.floor(Math.random() * 4), rubans = [], nom = photo.dataset.nom || ''; num++;
+    if (t < .1) {
+      /* pochette plastique transparente : la feuille est glissée dedans, scotchée seulement en haut */
+      var po = document.createElement('i'); po.className = 'poch'; f.appendChild(po);
+      rubans = [];
+    } else if (Math.random() < .35) {
+      if (m === 0) rubans = [scotch(f, 50, 0, 0, larg)];
+      if (m === 1) rubans = [scotch(f, 4, 3, -45, larg), scotch(f, 96, 3, 45, larg)];
+      if (m === 2) rubans = [scotch(f, 5, 3, -45, larg), scotch(f, 95, 97, -45, larg)];
+      if (m === 3) rubans = [scotch(f, 22, 0, -6, larg), scotch(f, 78, 0, 8, larg)];
+    }
+    if (t >= .1 && t < .34) {
+      /* calque : feuille translucide jaunie posée sur un coin, avec repères de coupe et annotation */
+      var cq = document.createElement('div'); cq.className = 'cq'; var cote = Math.random() < .5 ? -1 : 1;
+      cq.style.setProperty('--cw', Math.round(larg * alea(.46, .6)) + 'px'); cq.style.setProperty('--ch', Math.round(larg / ratio * alea(.26, .36)) + 'px');
+      cq.style.setProperty('--cx', cote < 0 ? '-8%' : '50%'); cq.style.setProperty('--cy', Math.round(alea(50, 64)) + '%'); cq.style.setProperty('--cr', alea(-6, 6) + 'deg');
+      cq.innerHTML = 'Projet_' + (num % 16 + 1 < 10 ? '0' : '') + (num % 16 + 1) + ' // ' + nom + '<small>épreuve calque · ORAE_2026</small>';
+      f.appendChild(cq);
+    } else if (t >= .34 && t < .5) {
+      var et = document.createElement('div'); et.className = 'et'; et.textContent = 'Projet_' + (num % 16 + 1 < 10 ? '0' : '') + (num % 16 + 1) + ' // ' + nom;
+      et.style.setProperty('--ex', Math.round(alea(2, 40)) + '%'); et.style.setProperty('--ey', Math.round(alea(-3, 4)) + '%'); et.style.setProperty('--er', alea(-4, 3) + 'deg'); f.appendChild(et);
+    }
     bg.appendChild(f);
     /* les plus anciennes, entièrement recouvertes, sont retirées */
     while (bg.children.length > cols * rangs * 3) bg.removeChild(bg.firstElementChild);
@@ -53,7 +73,7 @@
     if ((home.classList.contains('is-on') || home.classList.contains('is-moving')) && !document.hidden) coller(true);
   }
   function demarrer() {
-    clearTimeout(t); bg.textContent = ''; mesurer();
+    clearTimeout(t); bg.textContent = ''; k = 0; num = 0; mesurer();
     /* le mur est couvert d'emblée : le fond n'est jamais vide */
     for (var i = 0; i < cols * rangs * 2; i++) coller(false);
     if (!reduce) suite();

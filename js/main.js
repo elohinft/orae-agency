@@ -24,6 +24,15 @@
   document.fonts.load('900 200px Poppins', 'É@').then(policeLa, policeLa);
   document.fonts.addEventListener('loadingdone', lettrages);
 
+  /* accueil : le grand titre se révèle mot à mot (pâle puis plein) à chaque arrivée sur la page */
+  (function () {
+    var home = document.querySelector('.home'), hw = [].slice.call(document.querySelectorAll('.hw')), tt = [], vu = false;
+    function stop() { tt.forEach(clearTimeout); tt = []; }
+    function jouer() { stop(); hw.forEach(function (w) { w.classList.remove('on'); }); hw.forEach(function (w, i) { tt.push(setTimeout(function () { w.classList.add('on'); }, 450 + i * 520)); }); }
+    new MutationObserver(function () { var on = home.classList.contains('is-on'); if (on && !vu) { vu = true; jouer(); } else if (!on && !home.classList.contains('is-moving')) { if (vu) { vu = false; stop(); hw.forEach(function (w) { w.classList.remove('on'); }); } } }).observe(home, { attributes: true, attributeFilter: ['class'] });
+    if (home.classList.contains('is-on')) { vu = true; jouer(); }
+  })();
+
   /* texte de présentation : gris clair puis noir, mot par mot */
   var words = [], timers = [];
   [].forEach.call(document.querySelectorAll('[data-words]'), function (p) {
