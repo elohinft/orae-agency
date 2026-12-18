@@ -1,7 +1,7 @@
 /* accueil : collage en boucle, chaque visuel est posé sur le mur puis scotché par-dessus les précédents */
 (function () {
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var IMGS = ['@megaera-1','@drop-1','@reborn-1','ostal-book','@megaera-3','@reborn-3','@drop-3','site-lumina','@megaera-6','@drop-5','orae-mockup','breath-2','@reborn-4','@megaera-4','poster05','@drop-2','@reborn-5','obscura','noir','site-deco'];
+  var IMGS = ['@megaera-1','@drop-1','@reborn-1','ostal-book','@reborn-3','@drop-3','site-lumina','@megaera-6','@drop-5','orae-mockup','breath-2','@reborn-4','@megaera-4','poster05','@drop-2','@reborn-5','obscura','noir','site-deco'];
   var NOMS = { megaera: 'Compagnie Megaera', drop: 'Drop', reborn: 'Reborn', 'ostal-book': 'Atelier Ostal', 'site-lumina': 'Lumina', 'breath-2': 'Breath', poster05: 'Festival', 'louis-book': 'Book gastronomique', obscura: 'Obscura', noir: 'Noir Expo', 'site-deco': 'Alma', 'orae-mockup': 'ORAE' };
   function chemin(n) { return n.charAt(0) === '@' ? 'media/collage-new/' + n.slice(1) + '.webp' : 'media/collage/' + n + '.webp'; }
   function nomDe(n) { n = n.replace('@', '').replace(/-\d+$/, ''); return NOMS[n] || NOMS[n + '-2'] || n; }
