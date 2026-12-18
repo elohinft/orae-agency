@@ -808,9 +808,3 @@ body.gal-mode .fiche:not(.is-legal) .fiche__intro ~ .ed { padding-top: 0; }
 .hero__d { width: 86%; }
 @media (max-width: 760px) { .hero svg.hero__m { width: 100%; } .hero { align-items: flex-end; inset: var(--nav) var(--edge) 84px; } .hero__m text { text-anchor: middle; } }
 @media (max-width: 760px) { .ft { padding-bottom: 12px; font-size: 10.5px; gap: 12px; } .ft div { gap: 5px; } .ft div:last-child { align-items: flex-end; } .hero { bottom: 78px; } }
-
-/* accueil : papier froissé qui se déplie */
-.fr { position: absolute; inset: 0; z-index: 2; pointer-events: none; mix-blend-mode: multiply; background:
-  linear-gradient(35deg, rgba(0,0,0,.28) 0 2%, transparent 2% 14%, rgba(255,255,255,.35) 14% 16%, transparent 16% 31%, rgba(0,0,0,.24) 31% 33%, transparent 33% 52%, rgba(255,255,255,.3) 52% 54%, transparent 54% 71%, rgba(0,0,0,.26) 71% 72.5%, transparent 72.5%),
-  linear-gradient(-58deg, transparent 0 18%, rgba(0,0,0,.24) 18% 19.5%, transparent 19.5% 38%, rgba(255,255,255,.32) 38% 40%, transparent 40% 63%, rgba(0,0,0,.28) 63% 65%, transparent 65% 84%, rgba(255,255,255,.3) 84% 85.5%, transparent 85.5%),
-  linear-gradient(110deg, rgba(0,0,0,.16), rgba(255,255,255,.18) 30%, rgba(0,0,0,.2) 55%, rgba(255,255,255,.12) 80%, rgba(0,0,0,.18)); }

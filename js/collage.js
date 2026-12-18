@@ -63,7 +63,7 @@
     if (!anime) return;
     var ph = larg / ratio, v = Math.random(), dur = 760, T = 'translate(-50%, -50%) ';
     var ombre = [{ boxShadow: '0 4px 8px rgba(0,0,0,.2), 0 40px 60px rgba(0,0,0,.45)' }, { boxShadow: '0 1px 2px rgba(0,0,0,.35), 0 10px 26px rgba(0,0,0,.38)' }];
-    if (v < .72) {
+    {
       /* la plupart : la feuille entre d'un côté tiré au sort (gauche, droite, haut ou bas), en stop-motion saccadé */
       var cote = Math.floor(Math.random() * 4), ex = 0, ey = 0;
       if (cote === 0) ex = -(p[0] * W + larg / 2 + 40); else if (cote === 1) ex = (1 - p[0]) * W + larg / 2 + 40;
@@ -75,16 +75,6 @@
       kf.push({ transform: T + 'rotate(' + r + 'deg)', offset: 1 });
       f.animate(kf, { duration: dur, fill: 'backwards' });
       feuille.animate(ombre, { duration: dur, easing: 'ease-in' });
-    } else {
-      /* d'autres arrivent en boule de papier froissé qui se déplie, image après image */
-      dur = 1000;
-      var fr = document.createElement('i'); fr.className = 'fr'; feuille.appendChild(fr);
-      var blob = 'polygon(22% 10%, 52% 2%, 82% 14%, 98% 46%, 86% 84%, 52% 98%, 16% 86%, 2% 46%)', plein = 'polygon(0% 0%, 50% 0%, 100% 0%, 100% 50%, 100% 100%, 50% 100%, 0% 100%, 0% 50%)';
-      var cp = [.26, .4, .58, .78, .92], sc = cp.map(function (q, n) { return { transform: T + 'rotate(' + (r + alea(-14, 14)).toFixed(1) + 'deg) scale(' + q + ')', offset: n / (cp.length + 1), easing: 'steps(1, end)' }; });
-      sc.push({ transform: T + 'rotate(' + r + 'deg) scale(1)', offset: 1 });
-      f.animate(sc, { duration: dur, fill: 'backwards' });
-      feuille.animate([{ clipPath: blob, offset: 0, easing: 'steps(1, end)' }, { clipPath: 'polygon(14% 6%, 52% 0%, 88% 8%, 100% 46%, 92% 90%, 52% 100%, 8% 92%, 0% 46%)', offset: .25, easing: 'steps(1, end)' }, { clipPath: 'polygon(8% 2%, 50% 0%, 94% 3%, 100% 48%, 96% 95%, 50% 100%, 3% 96%, 0% 48%)', offset: .5, easing: 'steps(1, end)' }, { clipPath: 'polygon(3% 1%, 50% 0%, 98% 1%, 100% 49%, 98% 98%, 50% 100%, 1% 98%, 0% 49%)', offset: .75, easing: 'steps(1, end)' }, { clipPath: plein, offset: 1 }], { duration: dur, fill: 'backwards' });
-      fr.animate([{ opacity: 1, offset: 0, easing: 'steps(1, end)' }, { opacity: .85, offset: .3, easing: 'steps(1, end)' }, { opacity: .55, offset: .5, easing: 'steps(1, end)' }, { opacity: .28, offset: .72, easing: 'steps(1, end)' }, { opacity: .1, offset: .88, easing: 'steps(1, end)' }, { opacity: 0 }], { duration: dur, fill: 'forwards' });
     }
     rubans.forEach(function (s, i) { s.animate([{ opacity: 0, scale: '1.45' }, { opacity: 1, scale: '1' }], { duration: 110, delay: dur - 60 + i * 120, fill: 'backwards', easing: 'ease-out' }); });
   }
