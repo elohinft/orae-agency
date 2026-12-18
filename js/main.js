@@ -8,7 +8,16 @@
   function fit() {
     var d = document.querySelector('.hero__d'), mo = document.querySelector('.hero__m'), b;
     if (d && (b = d.getBBox()) && b.width) d.setAttribute('viewBox', [b.x + 3, -150, b.width - 8, 158].join(' '));
-    if (mo && (b = mo.getBBox()) && b.width) mo.setAttribute('viewBox', [b.x - 5, b.y + 20, b.width + 10, b.height - 40].join(' '));
+    if (mo && mo.getBBox().width) {
+      /* mobile : chaque ligne est mise à l'échelle pour remplir toute la largeur, les lignes s'empilent en bas */
+      var W = 1000, y = 0, ls = [].slice.call(mo.querySelectorAll('text'));
+      ls.forEach(function (t) { t.style.fontSize = '200px'; t.style.strokeWidth = '7px'; t.removeAttribute('transform'); t.setAttribute('x', 0); });
+      ls.forEach(function (t, i) {
+        var w = t.getComputedTextLength() || 1, k = (W - 8) / w, fs = 200 * k, cap = fs * .72;
+        t.style.fontSize = fs + 'px'; t.style.strokeWidth = (7 * k) + 'px'; t.setAttribute('x', W / 2); if (i) y += fs * .24; y += cap; t.setAttribute('y', y);
+      });
+      mo.setAttribute('viewBox', [0, -2, W, y + 4].join(' '));
+    }
     if (onde) onde();
   }
 
