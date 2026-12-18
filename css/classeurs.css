@@ -419,3 +419,7 @@ body.cl-on .fiche.cl-vue:not(.is-legal) .duo__aide{color:#141616;font-size:12px;
  body.cl-on .cl .pile .fenetre::before{content:"";position:absolute;z-index:2;left:0;right:0;bottom:0;height:64px;pointer-events:none;background:linear-gradient(to top,rgba(244,241,234,.82),rgba(244,241,234,0))}
  body.cl-on .cl .pile .couverture .fenetre::before{display:none}
 }
+
+/* le menu doit passer au-dessus d'un projet ouvert (sinon il s'ouvrait derrière la fiche) */
+body.cl-open .menu.is-open { z-index: 30; }
+body.cl-open .nav.is-open { color: var(--rouge) !important; }
