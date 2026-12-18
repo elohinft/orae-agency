@@ -156,7 +156,7 @@
     if (intro) planche.appendChild(intro); if (ev) planche.appendChild(ev);
     /* books : toutes les pages d'un coup, en petit, sous le livre qui tourne seul ; clic ou survol = agrandi */
     var dP = P[idx[r[0]]].d, pages = (dP.flip && dP.flip.pages) || dP.book || [], land = !!dP.book;
-    if (pages.length > 1 && planche.querySelector('.livre')) {
+    if (pages.length > 1 && r[0] !== 'ostal-book' && planche.querySelector('.livre')) {   /* Ostal : l'animation du livre suffit, pas de vignettes dessous */
       var cp = document.createElement('div'); cp.className = 'cl-pages ' + (land ? 'cl-pages--land' : 'cl-pages--port'); cp.setAttribute('aria-label', 'Pages du book');
       var pi = document.createElement('div'); pi.className = 'cl-pages__grille';
       /* lignes équilibrées : jamais une ou deux pages seules à la fin */
