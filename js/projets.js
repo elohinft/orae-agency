@@ -295,7 +295,6 @@ window.PROJETS = [
         "media/portfolio/megaera-new-1.webp",
         "media/portfolio/megaera-new-2.webp",
         "media/portfolio/megaera-new-3.webp",
-        "media/portfolio/megaera-new-4.webp",
         "media/portfolio/megaera-new-5.webp",
         "media/portfolio/megaera-new-6.webp"
       ]

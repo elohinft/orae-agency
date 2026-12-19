@@ -808,3 +808,8 @@ body.gal-mode .fiche:not(.is-legal) .fiche__intro ~ .ed { padding-top: 0; }
 .hero__d { width: 86%; }
 @media (max-width: 760px) { .hero svg.hero__m { width: 100%; } .hero { align-items: flex-end; inset: var(--nav) var(--edge) 84px; } .hero__m text { text-anchor: middle; } }
 @media (max-width: 760px) { .ft { padding-bottom: 12px; font-size: 10.5px; gap: 12px; } .ft div { gap: 5px; } .ft div:last-child { align-items: flex-end; } .hero { bottom: 78px; } }
+
+/* Qui suis-je : portrait sous un filtre rouge */
+.about .photo { position: relative; }
+.about .photo img { filter: grayscale(.35) contrast(1.05) brightness(.9); }
+.about .photo::after { content: ""; position: absolute; inset: 0; background: #C23B22; mix-blend-mode: multiply; opacity: .78; pointer-events: none; }
