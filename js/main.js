@@ -422,33 +422,59 @@
     fit(); cadrerContact();
   });
 
-  /* contact : grille qui s'allume sous le pointeur puis s'éteint doucement */
+  /* contact : le logo en poussière de pixels, qui s'écarte sous le pointeur puis se reforme */
   (function () {
-    var page = document.querySelector('[data-id="me-contacter"]'), c = page.querySelector('.grille'), x = c.getContext('2d'), T = 46, cases = {}, raf = 0, W = 0, H = 0;
-    /* la grille est dessinée à la taille réelle du canevas : jamais étirée, même quand la barre du navigateur du téléphone apparaît ou disparaît */
-    function taille() { var d = window.devicePixelRatio || 1; W = c.clientWidth || page.clientWidth; H = c.clientHeight || page.clientHeight; T = W < 700 ? 32 : 46; cases = {}; c.width = Math.round(W * d); c.height = Math.round(H * d); x.setTransform(d, 0, 0, d, 0, 0); dessiner(); }
-    function dessiner() {
-      x.clearRect(0, 0, W, H);
-      var ox = (W % T) / 2, oy = (H % T) / 2, reste = false;
-      x.strokeStyle = 'rgba(250,250,250,.13)'; x.lineWidth = 1; x.beginPath();
-      for (var a = ox; a <= W; a += T) { x.moveTo(Math.round(a) + .5, 0); x.lineTo(Math.round(a) + .5, H); }
-      for (var b = oy; b <= H; b += T) { x.moveTo(0, Math.round(b) + .5); x.lineTo(W, Math.round(b) + .5); }
-      x.stroke();
-      for (var k in cases) {
-        var q = cases[k]; x.fillStyle = 'rgba(200,43,10,' + q.a + ')'; x.fillRect(ox + q.i * T + 1, oy + q.j * T + 1, T - 1, T - 1);
-        q.a -= .018; if (q.a <= 0) delete cases[k]; else reste = true;
+    var page = document.querySelector('[data-id="me-contacter"]'), c = page.querySelector('.poussiere'), x = c.getContext('2d'), place = page.querySelector('.ct__logo');
+    var img = new Image(), pts = [], W = 0, H = 0, pas = 5, lx = 0, ly = 0, mx = -999, my = -999, raf = 0, cle = '';
+    function visible() { return page.classList.contains('is-on') || page.classList.contains('is-moving'); }
+    function taille() {
+      var d = window.devicePixelRatio || 1, r = c.getBoundingClientRect(), p = place.getBoundingClientRect();
+      var w = c.clientWidth, h = c.clientHeight, lw = Math.round(p.width), lh = Math.round(p.height);
+      if (!w || !lw || !img.naturalWidth && !img.complete) return;
+      lx = p.left - r.left; ly = p.top - r.top;
+      var k = [w, h, lw, d].join();
+      if (k !== cle) {
+        cle = k; W = w; H = h; c.width = Math.round(W * d); c.height = Math.round(H * d); x.setTransform(d, 0, 0, d, 0, 0);
+        pas = lw < 260 ? 3 : lw < 420 ? 4 : 5;   /* petit logo : pixels plus fins pour qu’il reste lisible */
+        var o = document.createElement('canvas'), q = o.getContext('2d'); o.width = lw; o.height = lh; q.drawImage(img, 0, 0, lw, lh);
+        var px = q.getImageData(0, 0, lw, lh).data, vieux = pts; pts = [];
+        for (var j = pas >> 1; j < lh; j += pas) for (var i = pas >> 1; i < lw; i += pas) if (px[(j * lw + i) * 4 + 3] > 110) {
+          var v = vieux[pts.length];
+          pts.push({ x: i, y: j, px: v ? v.px : Math.random() * W - lx, py: v ? v.py : Math.random() * H - ly, vx: 0, vy: 0 });
+        }
       }
-      raf = reste ? requestAnimationFrame(dessiner) : 0;
+      relancer();
     }
-    function allumer(i, j, a) { var k = i + ':' + j; if (!cases[k] || cases[k].a < a) cases[k] = { i: i, j: j, a: a }; if (!raf) raf = requestAnimationFrame(dessiner); }
-    page.addEventListener('pointermove', function (e) {
-      var r = page.getBoundingClientRect(), i = Math.floor((e.clientX - r.left - (W % T) / 2) / T), j = Math.floor((e.clientY - r.top - (H % T) / 2) / T);
-      allumer(i, j, .95);
-      if (Math.random() < .35) allumer(i + (Math.random() < .5 ? -1 : 1), j + (Math.random() < .5 ? -1 : 1), .45);
-    });
-    window.addEventListener('resize', taille); if (window.ResizeObserver) new ResizeObserver(taille).observe(c); taille();
-    if (!reduce) setInterval(function () { if (ids[cur] === 'me-contacter' && !document.hidden) allumer(Math.floor(Math.random() * W / T), Math.floor(Math.random() * H / T), .4); }, 450);
+    function image(now) {
+      raf = 0; if (!pts.length) return;
+      var t = now / 1000, cote = pas - 1;
+      x.clearRect(0, 0, W, H);
+      for (var n = 0; n < pts.length; n++) {
+        var p = pts[n];
+        if (reduce) { p.px = p.x; p.py = p.y; }
+        else {
+          var dx = p.px + lx - mx, dy = p.py + ly - my, d = Math.sqrt(dx * dx + dy * dy) || 1;
+          if (d < 90) { p.vx += dx / d * (90 - d) * .06; p.vy += dy / d * (90 - d) * .06; }
+          p.vx += (p.x - p.px) * .025; p.vy += (p.y + Math.sin(t * 1.4 - p.x * .02) * 2 - p.py) * .025;
+          p.vx *= .84; p.vy *= .84; p.px += p.vx; p.py += p.vy;
+        }
+        x.fillStyle = Math.abs(p.px - p.x) + Math.abs(p.py - p.y) > 9 ? '#C82B0A' : '#6A7073';
+        x.fillRect(Math.round(lx + p.px), Math.round(ly + p.py), cote, cote);
+      }
+      if (!reduce && visible() && !document.hidden) raf = requestAnimationFrame(image);
+    }
+    function relancer() { if (!raf) raf = requestAnimationFrame(image); }
+    function viser(e) { var r = c.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; }
+    function lacher() { mx = my = -999; }
+    page.addEventListener('pointermove', viser); page.addEventListener('pointerdown', viser);
+    page.addEventListener('pointerleave', lacher); page.addEventListener('pointercancel', lacher);
+    page.addEventListener('pointerup', function (e) { if (e.pointerType !== 'mouse') lacher(); });
+    page.querySelector('.scroll').addEventListener('scroll', taille, { passive: true });
+    window.addEventListener('resize', taille); if (window.ResizeObserver) { var ro = new ResizeObserver(taille); ro.observe(c); ro.observe(place); ro.observe(page.querySelector('.ct__c')); }
+    new MutationObserver(function () { if (visible()) taille(); }).observe(page, { attributes: true, attributeFilter: ['class'] });
+    document.addEventListener('visibilitychange', function () { if (visible()) relancer(); });
     document.addEventListener('langue', taille);
+    img.onload = taille; img.src = 'media/site/logo-orae.svg';
   })();
 
   /* les « pages » */

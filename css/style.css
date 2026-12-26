@@ -334,9 +334,10 @@ html:not(.police) .ct__c { visibility: hidden; }
 
 /* ---------- contact : version sombre, infos centrées ---------- */
 [data-id="me-contacter"] { background: var(--ink); }
-/* grille de fond, estompée vers les bords (en rond sur téléphone, pour ne pas être étirée) */
-.grille { position: absolute; inset: 0; width: 100%; height: 100%; -webkit-mask-image: radial-gradient(ellipse 75% 75% at center, #000 30%, transparent 100%); mask-image: radial-gradient(ellipse 75% 75% at center, #000 30%, transparent 100%); }
-.ct { position: relative; height: 100%; min-height: 430px; color: var(--paper); display: flex; align-items: center; justify-content: center; padding: var(--nav) var(--edge); }
+/* fond : le logo en pixels, dessiné à l’emplacement réservé au-dessus des coordonnées */
+.poussiere { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ct__logo { flex: none; width: min(94vw, 140vh, 1600px); aspect-ratio: 1315.65 / 502.42; }
+.ct { position: relative; height: 100%; min-height: 430px; color: var(--paper); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(2px, 1vh, 14px); padding: var(--nav) var(--edge); }
 .ct__c { display: block; width: min(60vw, 125vh); height: auto; overflow: visible; }
 .ct__c text { font-family: var(--titre); font-weight: 900; font-size: 200px; letter-spacing: 1px; text-anchor: middle; fill: currentColor; stroke: currentColor; stroke-width: 2.5px; stroke-linejoin: round; }
 .ct__c .ct__ig, .ct__c .ct__sep, .ct__c .ct__wa { text-anchor: start; }
@@ -345,7 +346,7 @@ html:not(.police) .ct__c { visibility: hidden; }
 .ct a:focus-visible { opacity: .45; }
 @media (max-width: 700px) {
   .ct__c { width: 100%; }
-  .grille { -webkit-mask-image: radial-gradient(circle 115vw at center, #000 35%, transparent 100%); mask-image: radial-gradient(circle 115vw at center, #000 35%, transparent 100%); }
+  .ct__logo { width: calc(100vw - 12px); }
 }
 
 /* ---------- mini pied de page ---------- */
@@ -816,4 +817,10 @@ body.gal-mode .fiche:not(.is-legal) .fiche__intro ~ .ed { padding-top: 0; }
   .hero__k { display: none; }
   .hero svg.hero__km { display: block; margin-bottom: 8px; }
   .hero .hero__km text { font: 600 48px var(--text); letter-spacing: 0; word-spacing: 0; stroke: none; text-anchor: start; }
+}
+/* contact, téléphone à l'horizontale : logo et coordonnées tiennent sans passer sous le pied de page */
+@media (max-height: 540px) and (orientation: landscape) {
+  .ct { min-height: 0; gap: 0; padding-top: var(--nav); padding-bottom: var(--foot); }
+  .ct__logo { width: min(52vw, 80vh); }
+  .ct__c { width: min(52vw, 80vh); }
 }
