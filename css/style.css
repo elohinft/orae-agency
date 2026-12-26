@@ -84,25 +84,34 @@ html:not(.police) .ct__c { visibility: hidden; }
 [data-id="qui-suis-je"] .scroll { top: 0; }
 .about { box-sizing: border-box; min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: safe center; padding: calc(var(--nav) + 4vh) 24px calc(var(--foot) + 1vh); color: var(--ink); text-align: center; }
 .about__txt { max-width: 32.5em; font-size: clamp(12px, min(1vw, 1.72vh), 17px); line-height: 1.4; }
+.about__txt { order: 1; text-align: justify; text-align-last: center; -webkit-hyphens: auto; hyphens: auto; }
+.about__txt br { display: none; }
+.about__txt p { display: inline; }
+@media (min-width: 701px) {
+  .about .photo { margin: 4.5vh 0 3.5vh; }
+}
+.about__txt p { text-wrap: pretty; }
 .about__txt p + p { margin-top: 1.4em; }
 .photo { position: relative; flex: none; margin: clamp(14px, 2.4vh, 80px) 0 clamp(14px, 2.4vh, 90px); width: clamp(96px, min(10vw, 15vh), 200px); aspect-ratio: 4 / 5; overflow: hidden; background: #c0c0c0; }
 .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; display: block; filter: grayscale(1); }
 /* la photo dans sa pochette en papier cristal, un peu de travers */
-.about .photo { overflow: visible; background: none; aspect-ratio: 533 / 763; rotate: -3deg; width: clamp(110px, min(12vw, 18vh), 240px); }
+.about .photo { overflow: visible; background: none; aspect-ratio: 533 / 763; rotate: -3deg; width: clamp(90px, min(9vw, 13.5vh), 180px); }
 .about .photo img { object-fit: contain; filter: drop-shadow(0 6px 12px rgba(20,22,22,.18)); }
-.about__big { position: relative; font-size: clamp(16px, min(1.8vw, 3vh), 34px); line-height: 1.14; font-weight: 700; letter-spacing: -.018em; text-transform: uppercase; text-wrap: balance; }
+.about__big { order: -1; position: relative; font-size: clamp(16px, min(1.8vw, 3vh), 34px); line-height: 1.14; font-weight: 700; letter-spacing: -.018em; text-transform: uppercase; text-wrap: balance; }
 .about__big p { text-wrap: balance; }
-.about__big p[data-words] { position: relative; max-width: 17.8em; }
-.about__ombre { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(17.8em, 94vw); font-size: 1.5em; color: rgba(20,22,22,.04); pointer-events: none; user-select: none; }
+.about__big p[data-words] { position: relative; max-width: min(29em, 94vw); }
+.about__ombre { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(29em, 94vw); font-size: 1.5em; color: rgba(20,22,22,.04); pointer-events: none; user-select: none; }
 .w { color: var(--ink); }
 @media (max-width: 700px) {
   [data-id="qui-suis-je"] .scroll { top: var(--nav); }
-  .about { justify-content: flex-start; padding: 60px 16px calc(var(--foot) + 24px); }
-  .about__txt { max-width: 88vw; font-size: clamp(11.5px, 3.1vw, 14px); }
+  .about { justify-content: flex-start; padding: 64px 16px 16px; }
+  .about__txt { max-width: 84vw; font-size: clamp(11.5px, 3.1vw, 14px); }
   .photo { margin: 24px 0 30px; }
-  .about .photo { width: min(38vw, 20vh); }
-  .about__big { font-size: 4.3vw; }
-  .about__big p[data-words] { max-width: 17.2em; }
+  .about .photo { width: min(29vw, 15vh); }
+  .about__big { font-size: 6.4vw; width: 84vw; }
+  .about__ombre { width: 95.8vw; font-size: 1.14em; }
+  .about__ombre { width: 95.8vw; font-size: 1.14em; }
+  .about__big p[data-words] { max-width: none; text-wrap: balance; text-align: center; -webkit-hyphens: none; hyphens: none; }
 }
 
 /* ---------- services : deux listes au centre, chacune doublée de son ombre ---------- */
@@ -115,7 +124,7 @@ html:not(.police) .ct__c { visibility: hidden; }
 .sb__l a { transition: opacity .18s; }
 .sb__l a:hover, .sb__l a:focus-visible { opacity: .4; }
 @media (max-width: 700px) {
-  .sb { font-size: clamp(14px, 4.4vw, 19px); }
+  .sb { font-size: clamp(14px, 4.4vw, 19px); padding: var(--foot) 0 0; }
   .sb__g--a { grid-template-columns: minmax(0, 18fr) minmax(0, 82fr); }
   .sb__g--b { grid-template-columns: minmax(0, 82fr) minmax(0, 18fr); }
 }
