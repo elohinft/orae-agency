@@ -112,7 +112,7 @@
       return;
     }
     couv.style.zIndex = 100;
-    var base = Math.max(66, (W - COUV - O) / n);
+    var base = Math.max(36, (W - COUV - O) / n);   /* tous les classeurs tiennent dans la largeur, même sur petit écran */
     pile.style.width = (COUV + base * n + O) + 'px';
     var h = Math.ceil(Math.max.apply(null, F.map(function (f) { return f.querySelector('.languette span').offsetWidth || 0; }))) + 40;
     vus.forEach(function (f, i) {
