@@ -436,15 +436,17 @@
         cle = k; W = w; H = h; c.width = Math.round(W * d); c.height = Math.round(H * d); x.setTransform(d, 0, 0, d, 0, 0);
         pas = lw < 420 ? 4 : lw < 900 ? 5 : 7;   /* grand écran : pixels un peu plus gros, sinon l’animation rame */
         var o = document.createElement('canvas'), q = o.getContext('2d'); o.width = W; o.height = H;
-        /* le logo répété l’un contre l’autre et étiré jusqu’aux bords ; téléphone debout : à la verticale, pour qu’il soit bien plus grand */
-        var debout = H > W * 1.3, long = debout ? H : W, large = debout ? W : H;
-        if (debout) { pas = 5; q.translate(W, 0); q.rotate(Math.PI / 2); }
+        /* un seul logo, d'un bord à l'autre, au milieu de la page */
+        var debout = H > W * 1.3, long = W, large = H;
         /* on mesure la partie réellement dessinée (le fichier a des marges) */
         var m = document.createElement('canvas'), mq = m.getContext('2d'); m.width = long; m.height = Math.round(long * 502.42 / 1315.65); mq.drawImage(img, 0, 0, m.width, m.height);
         var a = mq.getImageData(0, 0, m.width, m.height).data, g = m.width, dr = 0, h0 = m.height, h1 = 0;
         for (var u = 3; u < a.length; u += 4) if (a[u] > 110) { var col = (u >> 2) % m.width, l = (u >> 2) / m.width | 0; if (col < g) g = col; if (col > dr) dr = col; if (l < h0) h0 = l; if (l > h1) h1 = l; }
-        var li = dr - g + 1, hi = h1 - h0 + 1, rangs = Math.max(1, Math.round(large / (long * hi / li))), saut = large / rangs;
-        for (var y = 0; y < rangs; y++) q.drawImage(m, g, h0, li, hi, 0, y * saut, long, saut - pas);
+        var li = dr - g + 1, hi = h1 - h0 + 1;
+        /* jamais déformé. Téléphone debout : gros plan, les côtés sortent un peu de l'écran (dessiné depuis le SVG pour rester net) */
+        var haut = debout ? Math.round(W * 1.18 * hi / li) : Math.min(H, Math.round(W * hi / li)), zoom = haut / hi, gauche = (W - li * zoom) / 2;
+        q.drawImage(img, gauche - g * zoom, (H - haut) / 2 - h0 * zoom, m.width * zoom, m.height * zoom);
+        if (debout) pas = 4;
         var px = q.getImageData(0, 0, W, H).data; pts = [];
         for (var j = pas >> 1; j < H; j += pas) for (var i = pas >> 1; i < W; i += pas) if (px[(j * W + i) * 4 + 3] > 110)
           pts.push({ x: i, y: j, px: i, py: j, vx: 0, vy: 0 });   /* les logos sont déjà formés à l’arrivée */
