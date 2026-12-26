@@ -1,34 +1,38 @@
-/* Page Projets : tous les projets écrits, sans image. Un clic ouvre la page du projet. */
+/* Page Projets : la liste imprimée comme un ticket de caisse. Un clic ouvre la page du projet. */
 (function () {
   var pj = document.querySelector('[data-id="mes-projets"] .pj'); if (!pj) return;
-  /* id, rubrique, nom */
-  var L = [['megaera','id','Compagnie Megaera'],['obscura','ux','Obscura'],['camille-book','print','Book Camille'],['poster05','print','Festival'],
-    ['site-lumina','ux','Lumina'],['ostal-book','print','Atelier Ostal'],['reborn-mockup','id','Reborn'],['site-deco','ux','Alma'],['breath-2','print','Breath'],
-    ['louis-book','print','Book Louis'],['affiche-2','print','Game Over'],['affiche-3','print','Oxytocine'],['cobra','print','Armanoïde'],
-    ['megaera-site','ux','Megaera · Site web',1],['noir','print','Noir Expo'],['drop-3d','id','Drop']];
+  /* rubrique, clé du filtre de la page Services, projets [id, nom] */
+  var R = [
+    ['Identité visuelle', 'id', [['megaera', 'Compagnie Megaera'], ['lueur-mockup', 'Lueur'], ['reborn-mockup', 'Reborn'], ['drop-3d', 'Drop']]],
+    ['Web design', 'ux', [['megaera-site', 'Compagnie Megaera'], ['obscura', 'Obscura'], ['site-lumina', 'Lumina'], ['site-deco', 'Alma']]],
+    ['Édition', 'print', [['ostal-book', 'Book Atelier Ostal'], ['louis-book', 'Book Chef Louis'], ['camille-book', 'Book Photo Camille'], ['mira', 'Mira Magazine']]],
+    ['Affiches', 'affiches', [['breath-2', 'Breath'], ['poster05', 'Festival'], ['affiche-2', 'Game Over'], ['affiche-3', 'Oxytocine'], ['noir', 'Noir Expo'], ['cobra', 'Armanoïde']]]
+  ];
+  var L = 44, n = 0;   /* largeur du ticket, en caractères */
+  var rep = function (c, k) { return new Array(k + 1).join(c); };
+  var deux = function (i) { return (i < 10 ? '0' : '') + i; };
+  /* filets en deux longueurs : 44 caractères (téléphone) et 96 (ordinateur, deux colonnes) */
+  var deuxTailles = function (f) { return '<span class="tk-e">' + f(L) + '</span><span class="tk-g">' + f(96) + '</span>'; };
+  var titre = function (w) { var reste = w - 9; return rep('*', Math.floor(reste / 2)) + ' PROJETS ' + rep('*', Math.ceil(reste / 2)); };
+  var plein = function (c) { return deuxTailles(function (w) { return rep(c, w); }); };
+  var html = '<p class="tk-f" aria-hidden="true">' + deuxTailles(titre) + '</p><h2 class="tk-h">Projets</h2><p class="tk-f" aria-hidden="true">' + plein('*') + '</p><div class="tk-cols">';
+  R.forEach(function (r, k) {
+    if (k % 2 === 0) html += '<div>';
+    html += '<h3 data-g="' + r[1] + '">' + r[0] + '</h3><ul>' + r[2].map(function (p) {
+      var debut = deux(++n) + ' ' + p[1] + ' ';
+      return '<li><a class="tk-l" href="projet.html?id=' + p[0] + '">' + debut + '<i aria-hidden="true">' + rep('.', L - debut.length - 5) + '</i> VOIR</a></li>';
+    }).join('') + '</ul>';
+    if (k % 2 === 1) html += '</div>';
+  });
+  html += '</div><p class="tk-f tk-trait" aria-hidden="true">' + plein('-') + '</p><p class="tk-total"><span>Total :</span><span>' + n + ' PROJETS</span></p>';
+
+  var tk = document.createElement('div'); tk.className = 'tk'; tk.tabIndex = 0; tk.innerHTML = '<div class="tk-p">' + html + '</div>';
+  pj.classList.add('has-tk'); pj.appendChild(tk);
+
+  /* les liens de la page Services (Édition, Logo…) amènent à la bonne rubrique */
   var vrai = pj.querySelector('.pj__fil');
-  var fil = document.createElement('div'); fil.className = 'li-fil'; fil.setAttribute('role', 'group'); fil.setAttribute('aria-label', 'Filtrer les projets');
-  var ul = document.createElement('ul'); ul.className = 'li';
-  pj.classList.add('has-li'); pj.appendChild(fil); pj.appendChild(ul);
-  var filtre = 'all';
-  function poser() {
-    ul.innerHTML = L.filter(function (r) { return filtre === 'all' || r[1] === filtre; }).map(function (r) {
-      return r[3] ? '<li><span class="li-p is-soon">' + r[2] + ' · en cours</span></li>'
-                  : '<li><a class="li-p" href="projet.html?id=' + r[0] + '">' + r[2] + '</a></li>';
-    }).join('');
-    [].forEach.call(fil.children, function (b) { b.setAttribute('aria-pressed', b.dataset.g === filtre); });
-  }
-  /* les filtres reprennent les boutons d'origine : mêmes libellés (FR/EN) et les liens de la page Services continuent de marcher */
-  function filtres() {
-    fil.innerHTML = '';
-    [].forEach.call(vrai.querySelectorAll('button'), function (v) {
-      var b = document.createElement('button'); b.type = 'button'; b.dataset.g = v.dataset.g; b.innerHTML = v.innerHTML;
-      var n = L.filter(function (r) { return v.dataset.g === 'all' || r[1] === v.dataset.g; }).length, s = b.querySelector('sup'); if (s) s.textContent = (n < 10 ? '0' : '') + n;
-      b.onclick = function () { v.click(); }; fil.appendChild(b);
-    });
-    var on = vrai.querySelector('[aria-pressed="true"]'); if (on) filtre = on.dataset.g;
-    poser();
-  }
-  new MutationObserver(filtres).observe(vrai, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['aria-pressed'] });
-  filtres();
+  new MutationObserver(function () {
+    var on = vrai.querySelector('[aria-pressed="true"]'), h = on && tk.querySelector('h3[data-g="' + on.dataset.g + '"]');
+    tk.scrollTop = h ? h.offsetTop - 24 : 0;
+  }).observe(vrai, { subtree: true, attributes: true, attributeFilter: ['aria-pressed'] });
 })();

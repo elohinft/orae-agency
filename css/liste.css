@@ -1,15 +1,32 @@
-/* Page Projets : la liste écrite */
-.pj.has-li>.pj__fil,.pj.has-li>.pj__corps,.pj.has-li>.gal,.pj.has-li>.galm{display:none!important}
-.li-fil{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 26px;padding:clamp(8px,2vh,24px) var(--edge) 0;font-family:Inter,system-ui,sans-serif}
-.li-fil button{border:0;background:none;color:inherit;padding:0;cursor:pointer;font:700 14px/1.4 Inter,system-ui,sans-serif;text-transform:uppercase;opacity:.3;white-space:nowrap}
-.li-fil button[aria-pressed="true"]{opacity:1}
-.li-fil sup{font-weight:400;margin-left:.25em;font-size:9px}
-.li{font-size:clamp(14px,min(1.25vw,2.2vh),22px);list-style:none;margin:0;padding:12px var(--edge) calc(var(--foot) + 8px);flex:0 1 auto;min-height:0;overflow-y:auto;scrollbar-width:none;display:flex;flex-direction:column;align-items:center;text-align:center}
-.li-p{display:block;color:inherit;text-decoration:none;font:800 1em/1.25 Inter,system-ui,sans-serif;text-transform:uppercase;transition:opacity .18s}
-.li:has(a:hover) .li-p{opacity:.2}
-.li:has(a:hover) a.li-p:hover{opacity:1}
-.li-p.is-soon{opacity:.3}
-@media (max-width:800px){.li{font-size:clamp(14px,4.4vw,19px)}}
-.pj.has-li{justify-content:center;padding-top:var(--nav)}
-.li-fil{padding-top:0;margin-bottom:clamp(12px,3vh,32px)}
-.li{padding-top:0;padding-bottom:0;margin-bottom:var(--foot)}
+/* Page Projets : le ticket */
+.pj.has-tk>.pj__fil,.pj.has-tk>.pj__corps,.pj.has-tk>.gal,.pj.has-tk>.galm{display:none!important}
+[data-id="mes-projets"]{background:#141414!important}
+.pj.has-tk{color:#e9e9e4;padding:var(--nav) 0 var(--foot)}
+.tk{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;overflow-y:auto;scrollbar-width:none;outline:0;padding:0 16px;font:400 min(15px,calc((100vw - 32px)/27))/1.65 "Geist Mono",ui-monospace,"SF Mono",Menlo,"Roboto Mono",monospace;text-transform:uppercase}
+.tk-p{width:44ch;margin:auto;padding:12px 0 24px}
+.tk-f{margin:0;white-space:pre}
+.tk-g{display:none}
+.tk-total{display:flex;justify-content:space-between;margin:0}
+.tk-total span:first-child{text-transform:none}
+/* ordinateur : deux colonnes, tout le ticket tient dans l'écran (taille calée sur la place disponible) */
+@media (min-width:900px){
+  .tk{container-type:size}
+  .tk-p{width:96ch;padding:0;font-size:min(15px,2.6cqh,calc((100cqw - 32px)/60))}
+  .tk-cols{display:grid;grid-template-columns:44ch 44ch;justify-content:space-between;align-items:start}
+  .tk-e{display:none}
+  .tk-g{display:inline}
+}
+.tk ul{list-style:none;margin:0;padding:0}
+.tk-l{display:block;margin:0;white-space:pre;color:inherit;text-decoration:none}
+.tk b,.tk h3{font-weight:400}
+.tk i{font-style:normal}
+.tk-h{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.tk-h+.tk-f{margin-top:1.65em}
+.tk h3{font-size:1em;margin:2.2em 0 1.65em}
+.tk a.tk-l{transition:opacity .15s}
+.tk-p:has(a:hover) a.tk-l{opacity:.35}
+.tk-p:has(a:hover) a.tk-l:hover{opacity:1}
+.tk-trait{margin-top:2.2em!important;margin-bottom:1.65em!important}
+.nav:not(.is-open)~* .ft[data-page="mes-projets"],.ft[data-page="mes-projets"]{color:#e9e9e4}
+body:has(.nav.is-open) .ft[data-page="mes-projets"]{color:inherit}
+@media (min-width:900px){.tk h3{margin:1.6em 0 1em}.tk-h+.tk-f{margin-top:1em}.tk-trait{margin-top:1.6em!important;margin-bottom:1em!important}}
