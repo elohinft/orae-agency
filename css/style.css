@@ -336,7 +336,8 @@ html:not(.police) .ct__c { visibility: hidden; }
 [data-id="me-contacter"] { background: var(--ink); }
 /* fond : le logo en pixels, dessiné à l’emplacement réservé au-dessus des coordonnées */
 .poussiere { position: absolute; inset: 0; width: 100%; height: 100%; }
-.ct__logo { flex: none; width: min(94vw, 140vh, 1600px); aspect-ratio: 1315.65 / 502.42; }
+.ct__logo { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(98vw, 215vh); aspect-ratio: 1315.65 / 502.42; }
+.ct__c { position: relative; }
 .ct { position: relative; height: 100%; min-height: 430px; color: var(--paper); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(2px, 1vh, 14px); padding: var(--nav) var(--edge); }
 .ct__c { display: block; width: min(60vw, 125vh); height: auto; overflow: visible; }
 .ct__c text { font-family: var(--titre); font-weight: 900; font-size: 200px; letter-spacing: 1px; text-anchor: middle; fill: currentColor; stroke: currentColor; stroke-width: 2.5px; stroke-linejoin: round; }
@@ -346,7 +347,7 @@ html:not(.police) .ct__c { visibility: hidden; }
 .ct a:focus-visible { opacity: .45; }
 @media (max-width: 700px) {
   .ct__c { width: 100%; }
-  .ct__logo { width: calc(100vw - 12px); }
+  .ct__logo { width: calc(100vw - 4px); }
 }
 
 /* ---------- mini pied de page ---------- */
@@ -821,6 +822,6 @@ body.gal-mode .fiche:not(.is-legal) .fiche__intro ~ .ed { padding-top: 0; }
 /* contact, téléphone à l'horizontale : logo et coordonnées tiennent sans passer sous le pied de page */
 @media (max-height: 540px) and (orientation: landscape) {
   .ct { min-height: 0; gap: 0; padding-top: var(--nav); padding-bottom: var(--foot); }
-  .ct__logo { width: min(52vw, 80vh); }
+  .ct__logo { width: min(96vw, 190vh); }
   .ct__c { width: min(52vw, 80vh); }
 }
