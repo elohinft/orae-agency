@@ -165,9 +165,9 @@ body.cl-on .fiche.cl-vue:not(.is-legal) .fiche__bar button{opacity:1!important;c
 
 /* bouton « Rejouer » : léger, centré sur la vidéo, une flèche ronde et le mot */
 body.cl-on .fiche.cl-vue .planche .fiche__intro{position:relative!important}
-body.cl-on .fiche.cl-vue .planche .fiche__revoir{position:absolute!important;left:50%!important;top:50%!important;right:auto!important;bottom:auto!important;transform:translate(-50%,-50%)!important;display:flex;flex-direction:column;align-items:center;gap:8px;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;color:#EAEAEA!important;font:600 11px A,Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:0;pointer-events:none;transition:opacity .3s;text-shadow:0 0 12px rgba(0,0,0,.45)}
+body.cl-on .fiche.cl-vue .planche .fiche__revoir{position:absolute!important;left:50%!important;top:50%!important;right:auto!important;bottom:auto!important;transform:translate(-50%,-50%)!important;display:flex;flex-direction:column;align-items:center;gap:8px;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;color:#EAEAEA!important;font:600 11px A,Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:0;pointer-events:none;transition:opacity .3s}
 body.cl-on .fiche.cl-vue .planche .fiche__revoir.is-fin{opacity:1;pointer-events:auto}
-body.cl-on .fiche.cl-vue .planche .fiche__revoir svg{width:34px;height:34px;padding:9px;border:1.5px solid currentColor;border-radius:50%;box-sizing:border-box;filter:drop-shadow(0 0 8px rgba(0,0,0,.35))}
+body.cl-on .fiche.cl-vue .planche .fiche__revoir svg{width:34px;height:34px;padding:9px;border:1.5px solid currentColor;border-radius:50%;box-sizing:border-box}
 body.cl-on .fiche.cl-vue .planche .fiche__revoir svg path{stroke-width:2}
 
 /* de l'air entre le contenu et le bord du classeur */

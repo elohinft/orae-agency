@@ -51,7 +51,7 @@
   function num(i) { return String(i + 1).padStart(2, '0'); }
   var F = L.map(function (r, i) {
     var soon = P[idx[r[0]]].d.soon;
-    var f = feuille(L.length - i, r[3], r[4], r[6], '<div class="fenetre"><img src="' + DIR + r[7] + '" alt="" style="object-position:' + r[5] + '"></div><div class="languette"><span class="encre">' + (soon ? 'PROJET EN COURS' : 'Projet_' + num(i) + ' // ' + r[2]) + '</span></div>');
+    var f = feuille(L.length - i, r[3], r[4], r[6], '<div class="fenetre"><img data-src="' + DIR + r[7] + '" alt="" style="object-position:' + r[5] + '"></div><div class="languette"><span class="encre">' + (soon ? 'PROJET EN COURS' : 'Projet_' + num(i) + ' // ' + r[2]) + '</span></div>');
     f.style.setProperty('--dy', -((i * 197) % 900) + 'px');
     if (r[9]) f.classList.add('clair'); if (soon) f.classList.add('is-soon');
     var c = f.querySelector('.carton'); c.setAttribute('role', 'button'); c.tabIndex = soon ? -1 : 0; c.setAttribute('aria-label', r[2]);
@@ -75,7 +75,16 @@
   function visuels(g) {
     L.forEach(function (r, i) { var im = F[i].querySelector('.fenetre img'), lg = g === 'id' && LOGO[r[0]]; im.src = DIR + (lg || r[7]); im.style.objectPosition = lg ? '50% 50%' : r[5]; });
   }
-  Object.keys(LOGO).forEach(function (k) { new Image().src = DIR + LOGO[k]; });
+  /* images de la page Projets : chargées après l’accueil, ou tout de suite si l’on ouvre les projets */
+  var garni = false;
+  function garnir() {
+    if (garni) return; garni = true;
+    F.forEach(function (f) { var im = f.querySelector('.fenetre img'); if (!im.getAttribute('src')) im.src = im.dataset.src; });
+    Object.keys(LOGO).forEach(function (k) { new Image().src = DIR + LOGO[k]; });
+  }
+  function siProjets() { if (/is-on|is-moving/.test(page.className)) garnir(); }
+  new MutationObserver(siProjets).observe(page, { attributes: true, attributeFilter: ['class'] }); siProjets();
+  window.addEventListener('load', function () { setTimeout(garnir, 2500); });
   function poser(g) { if (g === filtre) return; filtre = g; visuels(g); [].forEach.call(fil.querySelectorAll('button'), function (y) { y.setAttribute('aria-pressed', y.dataset.g === g); }); placer(); }
   new MutationObserver(function () { var b = vrai.querySelector('[aria-pressed="true"]'); if (b) poser(b.dataset.g); }).observe(vrai, { attributes: true, attributeFilter: ['aria-pressed'], subtree: true });
 

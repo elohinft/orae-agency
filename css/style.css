@@ -15,7 +15,7 @@ body { font-family: var(--text); background: var(--ink); -webkit-font-smoothing:
 a { color: inherit; text-decoration: none; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 /* les grands lettrages ne s'affichent qu'avec leur police : aucune autre typo n'apparaît au chargement */
-html:not(.police) .hero svg, html:not(.police) .ct__c { visibility: hidden; }
+html:not(.police) .ct__c { visibility: hidden; }
 
 /* ---------- barre du haut : logo, MENU, langue ---------- */
 .nav { position: fixed; inset: 0 0 auto; z-index: 10; height: var(--nav); display: flex; align-items: center; justify-content: space-between; padding: 0 var(--edge); color: var(--paper); pointer-events: none; transition: color .5s ease .45s; }
@@ -796,7 +796,6 @@ body.gal-mode .fiche:not(.is-legal) .fiche__intro ~ .ed { padding-top: 0; }
 /* vignette chaude sur le mur */
 .home .bg::after { opacity: .3; }
 .home .bg::before { background: radial-gradient(ellipse 75% 60% at 50% 50%, rgba(20,22,22,.46), rgba(20,22,22,.06)), radial-gradient(ellipse 90% 85% at 50% 50%, rgba(0,0,0,0) 55%, rgba(40,28,10,.4)); }
-.hero svg { filter: drop-shadow(0 2px 18px rgba(20,22,22,.35)); }
 
 /* accueil : « STUDIO DE DESIGN » en gros, en gras, blanc, sur toute la largeur, posé en bas par-dessus le mur animé */
 .hero { align-items: flex-end; justify-content: stretch; inset: var(--nav) var(--edge) calc(var(--foot) + 14px); }
@@ -810,7 +809,7 @@ body.gal-mode .fiche:not(.is-legal) .fiche__intro ~ .ed { padding-top: 0; }
 @media (max-width: 760px) { .ft { padding-bottom: 12px; font-size: 10.5px; gap: 12px; } .ft div { gap: 5px; } .ft div:last-child { align-items: flex-end; } .hero { bottom: 78px; } }
 /* petites mentions au-dessus du grand titre */
 .hero { flex-direction: column; align-items: stretch; justify-content: flex-end; }
-.hero__k { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 16px; margin-bottom: clamp(10px, 1.2vw, 18px); font: 600 clamp(10px, .95vw, 14px)/1.3 var(--text); letter-spacing: .14em; text-transform: uppercase; color: #EAEAEA; text-shadow: 0 1px 10px rgba(20,22,22,.8); }
+.hero__k { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 16px; margin-bottom: clamp(10px, 1.2vw, 18px); font: 600 clamp(10px, .95vw, 14px)/1.3 var(--text); letter-spacing: .14em; text-transform: uppercase; color: #EAEAEA; }
 /* mobile : une seule mention, étirée sur la largeur de « STUDIO DE » */
 .hero svg.hero__km { display: none; }
 @media (max-width: 760px) {
