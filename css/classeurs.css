@@ -431,3 +431,10 @@ body.cl-open .nav.is-open { color: var(--rouge) !important; }
  .cl .cl-fil button{font-size:15px}
  .cl .cl-main{margin-top:16px}
 }
+
+/* projet pas encore terminé : classeur assombri */
+.cl .feuille.is-soon{--c:#2B2927!important;--t:#F4F4F1!important}
+.cl .feuille.is-soon .fenetre img{filter:brightness(.4) saturate(.6)}
+/* sans les reflets de la pochette, qui l'éclaircissaient */
+.cl .feuille.is-soon .carton::before{display:none!important}
+.cl .feuille.is-soon .carton::after{opacity:.2}

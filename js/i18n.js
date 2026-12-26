@@ -97,6 +97,7 @@
     "Graphiste indépendante": "Freelance graphic designer",
     "Montpellier et à distance": "Montpellier & remote",
     "GRAPHISTE INDÉPENDANTE": "FREELANCE GRAPHIC DESIGNER",
+    "PROJET EN COURS": "PROJECT IN PROGRESS",
     "STUDIO DE DESIGN": "DESIGN STUDIO",
     "STUDIO DE": "DESIGN",
     "DESIGN": "STUDIO",

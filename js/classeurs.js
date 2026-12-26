@@ -51,7 +51,7 @@
   function num(i) { return String(i + 1).padStart(2, '0'); }
   var F = L.map(function (r, i) {
     var soon = P[idx[r[0]]].d.soon;
-    var f = feuille(L.length - i, r[3], r[4], r[6], '<div class="fenetre"><img src="' + DIR + r[7] + '" alt="" style="object-position:' + r[5] + '"></div><div class="languette"><span class="encre">Projet_' + num(i) + ' // ' + r[2] + '</span></div>');
+    var f = feuille(L.length - i, r[3], r[4], r[6], '<div class="fenetre"><img src="' + DIR + r[7] + '" alt="" style="object-position:' + r[5] + '"></div><div class="languette"><span class="encre">' + (soon ? 'PROJET EN COURS' : 'Projet_' + num(i) + ' // ' + r[2]) + '</span></div>');
     f.style.setProperty('--dy', -((i * 197) % 900) + 'px');
     if (r[9]) f.classList.add('clair'); if (soon) f.classList.add('is-soon');
     var c = f.querySelector('.carton'); c.setAttribute('role', 'button'); c.tabIndex = soon ? -1 : 0; c.setAttribute('aria-label', r[2]);
