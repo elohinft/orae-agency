@@ -1,0 +1,15 @@
+/* Page Projets : la liste écrite */
+.pj.has-li>.pj__fil,.pj.has-li>.pj__corps,.pj.has-li>.gal,.pj.has-li>.galm{display:none!important}
+.li-fil{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 26px;padding:clamp(8px,2vh,24px) var(--edge) 0;font-family:Inter,system-ui,sans-serif}
+.li-fil button{border:0;background:none;color:inherit;padding:0;cursor:pointer;font:700 14px/1.4 Inter,system-ui,sans-serif;text-transform:uppercase;opacity:.3;white-space:nowrap}
+.li-fil button[aria-pressed="true"]{opacity:1}
+.li-fil sup{font-weight:400;margin-left:.25em;font-size:9px}
+.li{font-size:clamp(14px,min(1.25vw,2.2vh),22px);list-style:none;margin:0;padding:12px var(--edge) calc(var(--foot) + 8px);flex:0 1 auto;min-height:0;overflow-y:auto;scrollbar-width:none;display:flex;flex-direction:column;align-items:center;text-align:center}
+.li-p{display:block;color:inherit;text-decoration:none;font:800 1em/1.25 Inter,system-ui,sans-serif;text-transform:uppercase;transition:opacity .18s}
+.li:has(a:hover) .li-p{opacity:.2}
+.li:has(a:hover) a.li-p:hover{opacity:1}
+.li-p.is-soon{opacity:.3}
+@media (max-width:800px){.li{font-size:clamp(14px,4.4vw,19px)}}
+.pj.has-li{justify-content:center;padding-top:var(--nav)}
+.li-fil{padding-top:0;margin-bottom:clamp(12px,3vh,32px)}
+.li{padding-top:0;padding-bottom:0;margin-bottom:var(--foot)}

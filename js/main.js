@@ -500,7 +500,7 @@
   }
   var menu = document.querySelector('.menu'), btn = document.querySelector('.nav__btn');
   function openMenu(o) {
-    menu.classList.toggle('is-open', o); nav.classList.toggle('is-open', o); btn.setAttribute('aria-expanded', o); btn.textContent = o ? 'Fermer' : 'Menu';
+    menu.classList.toggle('is-open', o); nav.classList.toggle('is-open', o); btn.setAttribute('aria-expanded', o); btn.querySelector('span').textContent = o ? 'Fermer' : 'Menu';
   }
   btn.addEventListener('click', function () { openMenu(!menu.classList.contains('is-open')); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') openMenu(false); });
