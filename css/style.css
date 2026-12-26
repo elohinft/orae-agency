@@ -27,18 +27,18 @@ html:not(.police) .ct__c { visibility: hidden; }
 .nav__btn, .lang { font-family: var(--titre); font-weight: 900; font-size: clamp(15px, 1.25vw, 20px); letter-spacing: -.01em; }
 .nav__btn { border: 0; background: none; color: inherit; cursor: pointer; padding: 10px 0; text-transform: uppercase; }
 /* menu burger asymétrique : trois barres arrondies qui s'étirent chacune à son rythme (le mot reste lu par les lecteurs d'écran) */
-.nav__btn { position: relative; width: 20px; height: calc(clamp(62px, 5.5vw, 88px) * 223 / 1315.65); padding: 0; }   /* même hauteur que les lettres du logo (et non que sa boîte) */
+.nav__btn { position: relative; width: 22px; height: 12px; padding: 0; }   /* même hauteur que les lettres du logo (et non que sa boîte) */
 .nav__btn::before { content: ""; position: absolute; inset: -16px -12px; }   /* zone à toucher confortable */
 .nav__btn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.nav__btn i { position: absolute; right: 0; height: 1.5px; border-radius: 2px; background: currentColor; }
+.nav__btn i { position: absolute; right: 0; height: 2px; border-radius: 2px; background: currentColor; }
 .nav__btn i:nth-of-type(1) { top: 0; animation: barre 1.9s ease-in-out infinite alternate; }
-.nav__btn i:nth-of-type(2) { top: calc(50% - .75px); animation: barre 1.3s ease-in-out -.9s infinite alternate-reverse; }
-.nav__btn i:nth-of-type(3) { top: calc(100% - 1.5px); animation: barre 2.4s ease-in-out -1.7s infinite alternate; }
+.nav__btn i:nth-of-type(2) { top: 5px; animation: barre 1.3s ease-in-out -.9s infinite alternate-reverse; }
+.nav__btn i:nth-of-type(3) { top: 10px; animation: barre 2.4s ease-in-out -1.7s infinite alternate; }
 @keyframes barre { from { width: 100%; } to { width: 35%; } }
 .nav__btn[aria-expanded="true"] i { animation: none; width: 100%; }
-.nav__btn[aria-expanded="true"] i:nth-of-type(1) { top: calc(50% - .75px); rotate: 45deg; }
+.nav__btn[aria-expanded="true"] i:nth-of-type(1) { top: 5px; rotate: 45deg; }
 .nav__btn[aria-expanded="true"] i:nth-of-type(2) { opacity: 0; }
-.nav__btn[aria-expanded="true"] i:nth-of-type(3) { top: calc(50% - .75px); rotate: -45deg; }
+.nav__btn[aria-expanded="true"] i:nth-of-type(3) { top: 5px; rotate: -45deg; }
 @media (prefers-reduced-motion: reduce) { .nav__btn i { animation: none; width: 100%; } .nav__btn i:nth-of-type(2) { width: 65%; } }
 /* FR / EN : seulement menu ouvert, dans le coin en bas à droite, au-dessus du pied de page */
 .nav .lang { display: none; position: fixed; right: var(--edge); bottom: calc(var(--foot) + 8px); pointer-events: auto; }
@@ -134,7 +134,7 @@ html:not(.police) .ct__c { visibility: hidden; }
 
 /* ---------- services : deux listes au centre, chacune doublée de son ombre ---------- */
 [data-id="mes-services"] .scroll { top: 0; }
-.sb { box-sizing: border-box; min-height: 100%; display: flex; flex-direction: column; justify-content: safe center; gap: 1.1em; padding: var(--nav) 0 var(--foot); overflow: hidden; color: var(--ink); font-size: clamp(14px, min(1.25vw, 2.2vh), 22px); font-weight: 800; line-height: 1.1; text-transform: uppercase; }
+.sb { box-sizing: border-box; min-height: 100%; display: flex; flex-direction: column; justify-content: safe center; gap: 1.1em; padding: var(--nav) 0 var(--foot); overflow: hidden; color: var(--ink); font-size: clamp(16px, min(1.9vw, 3.1vh), 34px); font-weight: 800; line-height: 1.1; text-transform: uppercase; }
 .sb__g { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 .sb ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; align-items: flex-start; white-space: nowrap; }
 .sb__g--a .sb__o, .sb__g--b .sb__l { align-items: flex-end; }
@@ -142,7 +142,7 @@ html:not(.police) .ct__c { visibility: hidden; }
 .sb__l a { transition: opacity .18s; }
 .sb__l a:hover, .sb__l a:focus-visible { opacity: .4; }
 @media (max-width: 700px) {
-  .sb { font-size: clamp(14px, 4.4vw, 19px); padding: var(--foot) 0 0; }
+  .sb { font-size: clamp(17px, 5.6vw, 26px); padding: var(--foot) 0 0; }
   .sb__g--a { grid-template-columns: minmax(0, 18fr) minmax(0, 82fr); }
   .sb__g--b { grid-template-columns: minmax(0, 82fr) minmax(0, 18fr); }
 }
