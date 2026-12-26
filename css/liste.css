@@ -1,6 +1,6 @@
 /* Page Projets : le ticket */
 .pj.has-tk>.pj__fil,.pj.has-tk>.pj__corps,.pj.has-tk>.gal,.pj.has-tk>.galm{display:none!important}
-[data-id="mes-projets"]{background:#141414!important}
+[data-id="mes-projets"]{background:#1b1b1b url(../media/site/grain-ticket.webp?v=4) 0 0/512px 512px!important}
 .pj.has-tk{color:#e9e9e4;padding:var(--nav) 0 var(--foot)}
 .tk{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;overflow-y:auto;scrollbar-width:none;outline:0;padding:0 16px;font:400 min(15px,calc((100vw - 32px)/27))/1.65 "Geist Mono",ui-monospace,"SF Mono",Menlo,"Roboto Mono",monospace;text-transform:uppercase}
 .tk-p{width:44ch;margin:auto;padding:12px 0 24px}
