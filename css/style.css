@@ -21,8 +21,7 @@ html:not(.police) .ct__c { visibility: hidden; }
 .nav { position: fixed; inset: 0 0 auto; z-index: 10; height: var(--nav); display: flex; align-items: center; justify-content: space-between; padding: 0 var(--edge); color: var(--paper); pointer-events: none; transition: color .5s ease .45s; }
 .nav > * { pointer-events: auto; }
 .nav.is-dark { color: var(--ink); }
-.nav.is-services:not(.is-open) { color: var(--rouge); }
-.nav.is-open { color: var(--rouge); transition: none; }
+.nav.is-open { color: var(--ink); transition: none; }
 .nav__logo { width: clamp(62px, 5.5vw, 88px); aspect-ratio: 1315.65 / 502.42; background: currentColor; -webkit-mask: url("../media/site/logo-orae.svg") center / contain no-repeat; mask: url("../media/site/logo-orae.svg") center / contain no-repeat; }
 .nav__r { display: flex; align-items: center; gap: clamp(10px, .8vw, 14px); }
 .nav__btn, .lang { font-family: var(--titre); font-weight: 900; font-size: clamp(15px, 1.25vw, 20px); letter-spacing: -.01em; }
@@ -32,7 +31,7 @@ html:not(.police) .ct__c { visibility: hidden; }
 .lang button[aria-pressed="true"] { opacity: 1; }
 
 /* ---------- menu ouvert : rubriques géantes calées en bas à gauche ---------- */
-.menu { position: fixed; inset: 0; z-index: 9; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; padding: var(--nav) var(--edge) calc(var(--foot) + 1.5vh); background: var(--fond); color: var(--rouge); font-size: min(5.2vw, 9vh); opacity: 0; visibility: hidden; transition: opacity .35s ease, visibility 0s .35s; }
+.menu { position: fixed; inset: 0; z-index: 9; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; padding: var(--nav) var(--edge) calc(var(--foot) + 1.5vh); background: var(--fond); color: var(--ink); font-size: min(5.2vw, 9vh); opacity: 0; visibility: hidden; transition: opacity .35s ease, visibility 0s .35s; }
 .menu.is-open { opacity: 1; visibility: visible; transition: opacity .35s ease; }
 .menu a { font-weight: 700; text-transform: uppercase; letter-spacing: -.045em; line-height: .98; white-space: nowrap; transition: padding .35s cubic-bezier(.4,0,.2,1), opacity .25s; }
 .menu:hover a { opacity: .4; }
@@ -81,52 +80,40 @@ html:not(.police) .ct__c { visibility: hidden; }
 .pli { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; pointer-events: none; }
 .home.has-pli .hero svg { visibility: hidden; }
 
-/* ---------- qui suis-je : grille 4 colonnes, positions relevées sur la référence ---------- */
-/* 1 u = 1 pixel de la référence (1220 × 692) */
-[data-id="qui-suis-je"] { --u: min(100vw / 1220, (100vh - var(--foot)) / 692); }
-.about { position: relative; height: 100%; font-size: max(11px, calc(var(--u) * 9.4)); line-height: 1.14; color: var(--ink); }
-.about__big { position: absolute; left: 1.15%; top: var(--nav); width: calc(var(--u) * 1000); font-weight: 700; font-size: calc(var(--u) * 60); line-height: .99; letter-spacing: -.022em; }
-.w { color: rgba(20,22,22,.14); transition: color .6s ease; }
-.w.on { color: var(--ink); }
-.b { position: absolute; width: calc(var(--u) * 288); }
-.b p + p { margin-top: 1.14em; }
-.b strong { display: block; font-weight: 700; }
-.b a:hover { text-decoration: underline; }
-.c1 { left: 1.15%; }
-.c4 { left: 75.1%; }
-.r1 { top: 50.5%; }
-.r2 { top: 69.3%; }
-.r3 { top: 80.3%; }
-.r4 { top: 93.2%; }
-.c4.r3 { width: calc(var(--u) * 200); }
-.photo { aspect-ratio: 4 / 5; display: flex; align-items: center; justify-content: center; overflow: hidden; background: var(--fond); }
-.about .photo { width: calc(var(--u) * 112); }
-.photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-/* écran étroit ou très bas : les blocs s'empilent et défilent sous la barre du haut */
-@media (max-width: 900px), (max-height: 540px) {
-  [data-id="qui-suis-je"] .scroll { top: var(--nav); }
-  .about { --m: 16px; height: auto; min-height: 100%; display: grid; grid-template-columns: 1fr 1fr; align-content: start; gap: 30px var(--m); padding: 6px var(--m) 32px; font-size: 13px; }
-  .about__big, .about .b { position: static; width: auto; letter-spacing: -.02em; }
-  .about__big { grid-column: 1 / -1; font-size: clamp(30px, 8.2vw, 54px); margin-bottom: 8px; }
-  .about .photo { width: min(100%, 180px); }
-}
-@media (max-width: 480px) { .about { grid-template-columns: 1fr; } }
-/* sur téléphone, le portrait est tout petit, à droite, posé à la fin du texte */
+/* ---------- qui suis-je : texte, portrait puis accroche avec son ombre, au centre ---------- */
+[data-id="qui-suis-je"] .scroll { top: 0; }
+.about { box-sizing: border-box; min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: safe center; padding: calc(var(--nav) + 1vh) 24px calc(var(--foot) + 5vh); color: var(--ink); text-align: center; }
+.about__txt { max-width: 32.5em; font-size: clamp(12px, min(1vw, 1.72vh), 17px); line-height: 1.4; }
+.about__txt p + p { margin-top: 1.4em; }
+.photo { position: relative; flex: none; margin: clamp(28px, 5.5vh, 100px) 0; width: clamp(96px, min(10vw, 15vh), 200px); aspect-ratio: 4 / 5; overflow: hidden; background: #c0c0c0; }
+.photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; display: block; filter: grayscale(1); }
+.about__big { position: relative; font-size: clamp(17px, min(1.9vw, 3.3vh), 34px); line-height: 1.14; font-weight: 700; letter-spacing: -.018em; }
+.about__big p[data-words] { position: relative; max-width: 17.8em; }
+.about__ombre { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(17.8em, 94vw); font-size: 1.5em; color: rgba(20,22,22,.04); pointer-events: none; user-select: none; }
+.w { color: var(--ink); }
 @media (max-width: 700px) {
-  .about { padding-bottom: 16px; }
-  .about .photo { order: 9; grid-column: 1 / -1; justify-self: end; width: 58px; margin-top: -8px; }
+  [data-id="qui-suis-je"] .scroll { top: var(--nav); }
+  .about { justify-content: flex-start; padding: 56px 16px calc(var(--foot) + 24px); }
+  .about__txt { max-width: 88vw; font-size: clamp(11.5px, 3.1vw, 14px); }
+  .photo { margin: 36px 0 52px; width: 29vw; }
+  .about__big { font-size: 4.75vw; }
+  .about__big p[data-words] { max-width: 17.2em; }
 }
 
-/* ---------- services : un bloc centré, numéroté ---------- */
-.sb { height: 100%; min-height: 460px; display: flex; flex-direction: column; justify-content: space-between; align-items: center; gap: 30px; padding: calc(7vh + 44px) var(--edge) 7vh; color: var(--rouge); text-align: center; }
-.sb__m { font-size: clamp(12px, 1vw, 19px); line-height: 1.15; text-transform: uppercase; }
-.sb__m strong { font-weight: 700; }
-.sb__l { margin-block: auto; max-width: 14.6em; font-weight: 700; font-size: min(5.1vw, 8.2vh); line-height: .99; letter-spacing: -.022em; text-transform: uppercase; }
+/* ---------- services : deux listes au centre, chacune doublée de son ombre ---------- */
+[data-id="mes-services"] .scroll { top: 0; }
+.sb { box-sizing: border-box; min-height: 100%; display: flex; flex-direction: column; justify-content: safe center; gap: 1.1em; padding: var(--nav) 0 var(--foot); overflow: hidden; color: var(--ink); font-size: clamp(14px, min(1.25vw, 2.2vh), 22px); font-weight: 800; line-height: 1.1; text-transform: uppercase; }
+.sb__g { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.sb ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; align-items: flex-start; white-space: nowrap; }
+.sb__g--a .sb__o, .sb__g--b .sb__l { align-items: flex-end; }
+.sb__o { color: rgba(20,22,22,.11); user-select: none; }
 .sb__l a { transition: opacity .18s; }
-.sb__l sup { font-weight: 400; font-size: max(10px, .24em); letter-spacing: 0; line-height: 0; vertical-align: top; position: relative; top: 1.1em; margin-right: .35em; }
-.sb.has-on .sb__l a { opacity: .22; }
-.sb.has-on .sb__l a.is-on { opacity: 1; }
-@media (max-width: 700px) { .sb { padding-bottom: 16px; } .sb .sb__m { display: none; } .sb__l { font-size: 7.2vw; max-width: none; } .sb__l a { display: inline-block; white-space: nowrap; } }
+.sb__l a:hover, .sb__l a:focus-visible { opacity: .4; }
+@media (max-width: 700px) {
+  .sb { font-size: clamp(14px, 4.4vw, 19px); }
+  .sb__g--a { grid-template-columns: minmax(0, 18fr) minmax(0, 82fr); }
+  .sb__g--b { grid-template-columns: minmax(0, 82fr) minmax(0, 18fr); }
+}
 
 /* ---------- projets : filtres, liste et grand aperçu ---------- */
 .pj { height: 100%; display: flex; flex-direction: column; color: var(--ink); }
@@ -356,8 +343,8 @@ html:not(.police) .ct__c { visibility: hidden; }
 .ft button { border: 0; background: none; color: inherit; font: inherit; padding: 0; cursor: pointer; }
 .ft a:hover, .ft button:hover { text-decoration: underline; text-underline-offset: 3px; }
 .ft[data-page="qui-suis-je"], .ft[data-page="mes-projets"] { color: var(--ink); }
-.ft[data-page="mes-services"] { color: var(--rouge); }
-.menu.is-open ~ .ft { color: var(--rouge); transition: none; }
+.ft[data-page="mes-services"] { color: var(--ink); }
+.menu.is-open ~ .ft { color: var(--ink); transition: none; }
 .fiche:not([hidden]) ~ .ft { display: none; }
 @media (max-width: 700px) {
   :root { --foot: 86px; }
@@ -415,13 +402,6 @@ html:not(.police) .ct__c { visibility: hidden; }
   .fiche__bar { display: flex; align-items: center; height: 56px; padding-bottom: 0; margin-bottom: 8px; }
   .fiche__titre { padding-top: 0; }
   .fiche__bar > button { padding: 10px 0 10px 12px; }
-}
-/* mobile, Qui suis-je : « directrice artistique » juste sous « © 2026 ORAE », avant le texte */
-@media (max-width: 900px) {
-  .about .c1.r1 { order: 1; }
-  .about .c4.r3 { order: 2; }
-  .about .c1.r2 { order: 3; }
-  .about .c1.r4 { order: 4; }
 }
 /* sites : petite mention pour dire que les maquettes défilent */
 .duo__aide { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; font-size: clamp(11px, .8vw, 13px); line-height: 1.3; color: rgba(20,22,22,.6); }

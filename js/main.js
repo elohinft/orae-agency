@@ -401,17 +401,8 @@
   });
   document.addEventListener('keydown', function (e) { if (e.key !== 'Escape') return; if (!fiche.hidden) { if (depF.ouvert()) depF.refermer(); else fermer(); } else if (depA.ouvert()) depA.refermer(); });
 
-  /* services : chaque service s'allume à tour de rôle ; le survol prend la main */
-  var sb = document.querySelector('.sb'), sbl = [].slice.call(sb.querySelectorAll('.sb__l a')), sbI = -1, sbHover = false;
-  function allumer(a) { sb.classList.toggle('has-on', !!a); sbl.forEach(function (x) { x.classList.toggle('is-on', x === a); }); }
-  sbl.forEach(function (a) {
-    a.addEventListener('mousemove', function () { sbHover = true; allumer(a); });
-    a.addEventListener('mouseleave', function () { sbHover = false; });
-    a.addEventListener('focus', function () { sbHover = true; allumer(a); });
-    a.addEventListener('blur', function () { sbHover = false; });
-    a.addEventListener('click', function () { if (a.dataset.cat) filtrer(a.dataset.cat); });
-  });
-  setInterval(function () { if (ids[cur] !== 'mes-services' || sbHover || reduce) return; sbI = (sbI + 1) % sbl.length; allumer(sbl[sbI]); }, 700);
+  /* services : un clic ouvre les projets de la rubrique */
+  [].forEach.call(document.querySelectorAll('.sb__l a[data-cat]'), function (a) { a.addEventListener('click', function () { filtrer(a.dataset.cat); }); });
 
   /* changement de langue : le titre animé et les titres en lettres sont reconstruits */
   var bigP = document.querySelector('[data-words]'), bigFr = words.map(function (w) { return w.textContent; }).join(' ');
