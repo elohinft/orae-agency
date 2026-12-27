@@ -112,7 +112,7 @@ a { color: inherit; text-decoration: none; }
   [data-id="qui-suis-je"] .scroll { top: var(--nav); }
   .about { display: flex; flex-direction: column; gap: 26px; padding: 30px var(--edge) calc(var(--foot) + 16px); font-size: 13px; }
   .about__big { align-self: flex-end; width: 100%; font-size: 7.6vw; }
-  .about .photo { align-self: flex-start; flex: none; }
+  .about .photo { align-self: flex-start; flex: none; height: 230px !important; }   /* sur téléphone, photo plus petite */
   .about__roles { align-self: stretch; order: 4; }
 }
 
@@ -842,11 +842,11 @@ body.gal-mode .fiche:not(.is-legal) .fiche__intro ~ .ed { padding-top: 0; }
 @media (prefers-reduced-motion: reduce) { .pr__r s { animation: none; } }
 
 /* accueil : fond toile gaufrée, texte rouge ; une petite mention justifiée au centre, le titre sur toute la largeur en bas */
-.home { --hero: #ee3b3b; background: #d3d3d3; color: var(--ink); }
+.home { --hero: #C82B0A; background: #222; color: var(--ink); }
 .home::after, .home .bg::before, .home .bg::after { display: none; }
-.home .bg { background: url("../media/site/hero-fond-2.jpg") center top / cover no-repeat; filter: none; }
+.home .bg { background: #222; filter: none; }
 /* accueil : logo et menu rouges, pas de pied de page, le titre descend en bas */
-.nav.is-home:not(.is-open) { color: #ee3b3b; }
+.nav.is-home:not(.is-open) { color: #C82B0A; }
 .ft[data-page="accueil"] { display: none; }
 .home .hero { position: absolute; inset: 0; width: auto; margin: 0; display: block; }
 .home .hero__k { position: absolute; left: 50%; top: 50%; translate: -50% -50%; display: block; width: max-content; margin: 0; font: 600 clamp(10.5px, .85vw, 14px)/1.4 Inter, system-ui, sans-serif; text-transform: uppercase; color: var(--hero); }
@@ -858,3 +858,13 @@ body.gal-mode .fiche:not(.is-legal) .fiche__intro ~ .ed { padding-top: 0; }
   .home .hero svg.hero__m { bottom: max(2px, env(safe-area-inset-bottom)); max-height: 40%; }
   .home .hero svg.hero__m text { letter-spacing: -6px; }
 }
+
+/* accueil sombre : le gros titre passe en blanc cassé, le petit texte reste rouge */
+.home .hero svg text { fill: #f0f0f0; }
+
+/* accueil : seul le bloc de texte reste, les textures défilent derrière */
+.home .bg { position: absolute; inset: 0; }
+.home .bg img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+.home .bg img.is-la { opacity: 1; }
+.home .hero svg { display: none; }
+.home .hero__k, .home.page .hero__k { top: 50%; }
