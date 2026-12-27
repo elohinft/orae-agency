@@ -26,7 +26,7 @@ body { overflow-x: hidden; }
 @media (max-width: 700px) { .site { flex-direction: column; gap: 16px; } .site > * { flex: none; } .site .film { aspect-ratio: 5 / 6; } }
 /* motion design : la vidéo entière, à la hauteur de l'écran */
 .motion video { display: block; margin: 0 auto; width: 100%; max-width: 1304px; height: auto; aspect-ratio: 16 / 9; border-radius: 14px; background: #141616; }
-@media (max-width: 700px) { .motion video { aspect-ratio: 9 / 16; } }
+@media (max-width: 700px) { .motion video { aspect-ratio: 9 / 16; } .motion video.paysage { aspect-ratio: 16 / 9; background: #fff; } }
 /* book à feuilleter */
 .livre { width: min(100%, 105vh); margin: 0 auto 8vh; }
 .livre .scene { position: relative; aspect-ratio: 1600 / 1131; perspective: 2600px; cursor: pointer; touch-action: pan-y; }
@@ -57,7 +57,7 @@ body { overflow-x: hidden; }
   <div class="vues"></div>
 </main>
 <script src="js/barre.js?v=20261229y3"></script>
-<script src="js/projets.js?v=20261229m2"></script>
+<script src="js/projets.js?v=20261229w1"></script>
 <script>
 const id = new URLSearchParams(location.search).get('id');
 const projet = PROJETS.find(p => p.id === id) || PROJETS[0], d = projet.d;
@@ -88,7 +88,8 @@ if (d.browser) {
   const v = document.createElement('video');
   // paysage sur ordinateur, vertical sur téléphone
   const etroit = matchMedia('(max-width: 700px)');
-  const source = () => { const p = u => etroit.matches ? u.replace(/(\.\w+)(\?|$)/, '-p$1$2') : u; v.poster = p(d.poster); v.src = p(d.motion); };
+  if (d.paysage) v.className = 'paysage';
+  const source = () => { const p = u => etroit.matches && !d.paysage ? u.replace(/(\.\w+)(\?|$)/, '-p$1$2') : u; v.poster = p(d.poster); v.src = p(d.motion); };
   etroit.addEventListener('change', source); source();
   v.controls = v.loop = v.playsInline = v.muted = true;
   v.autoplay = !matchMedia('(prefers-reduced-motion: reduce)').matches;

@@ -441,5 +441,18 @@ window.PROJETS = [
       "motion": "media/video/motion-fond.mp4?v=2",
       "poster": "media/video/motion-fond.jpg?v=2"
     }
+  },
+  {
+    "id": "motion-guepard",
+    "g": "motion",
+    "src": "media/video/motion-guepard.jpg",
+    "d": {
+      "title": "Course en ASCII",
+      "type": "Motion design · Projet expérimental",
+      "desc": "Projet expérimental. La course d’un guépard redessinée uniquement en pixels et en caractères, en art ASCII.",
+      "motion": "media/video/motion-guepard.mp4",
+      "poster": "media/video/motion-guepard.jpg",
+      "paysage": true
+    }
   }
 ];
