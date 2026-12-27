@@ -869,11 +869,11 @@ body.gal-mode .fiche:not(.is-legal) .fiche__intro ~ .ed { padding-top: 0; }
 .home .hero__k, .home.page .hero__k { top: 50%; }
 /* processus : chaque chiffre est rempli d'une texture de l'accueil, une par étape */
 .pr li:nth-child(1) { --tx: url("../media/site/fonds/2.jpg?v=1"); --ou: 50% 88%; }
-.pr li:nth-child(2) { --tx: url("../media/site/fonds/4.jpg?v=1"); }
-.pr li:nth-child(3) { --tx: url("../media/site/fonds/1.jpg?v=1"); }
-.pr li:nth-child(4) { --tx: url("../media/site/fonds/8.jpg?v=1"); }
-.pr li:nth-child(5) { --tx: url("../media/site/fonds/5.jpg?v=2"); }
-.pr li:nth-child(6) { --tx: url("../media/site/fonds/7.jpg?v=1"); }
+.pr li:nth-child(2) { --tx: url("../media/site/fonds/10.jpg?v=1"); --ou: 30% 40%; }
+.pr li:nth-child(3) { --tx: url("../media/site/fonds/4.jpg?v=1"); --ou: 50% 50%; }
+.pr li:nth-child(4) { --tx: url("../media/site/fonds/12.jpg?v=1"); --ou: 40% 50%; }
+.pr li:nth-child(5) { --tx: url("../media/site/fonds/5.jpg?v=2"); --ou: 50% 50%; }
+.pr li:nth-child(6) { --tx: url("../media/site/fonds/9.jpg?v=1"); --ou: 42% 40%; }
 .pr__r i { background: var(--tx) var(--ou, center) / auto 2.6em; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
 .home .hero svg { display: none; }
 /* menu : la barre a une hauteur en pixels pleins, pour que les trois traits tombent net et aient la même épaisseur */
@@ -883,3 +883,5 @@ body.gal-mode .fiche:not(.is-legal) .fiche__intro ~ .ed { padding-top: 0; }
 [data-id="me-contacter"] .ct { color: #e9e9e4; }
 .ft[data-page="me-contacter"] { color: #e9e9e4; }
 body:has(.nav.is-open) .ft[data-page="me-contacter"] { color: inherit; }
+/* chiffre aux pois : un seul pois agrandi derrière, pour que le 06 reste lisible sur le fond clair */
+.pr li:nth-child(6) .pr__r i { background-position: -2.1em -1.38em; background-size: auto 4.6em; }
