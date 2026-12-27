@@ -26,6 +26,8 @@ body { overflow-x: hidden; }
 @media (max-width: 700px) { .site { flex-direction: column; gap: 16px; } .site > * { flex: none; } .site .film { aspect-ratio: 5 / 6; } }
 /* motion design : la vidéo entière, à la hauteur de l'écran */
 .motion video { display: block; margin: 0 auto; width: 100%; max-width: 1304px; height: auto; aspect-ratio: 16 / 9; border-radius: 14px; background: #141616; }
+/* bouton son : un simple texte souligné */
+.motion .son { display: block; margin: 18px auto 0; border: 0; background: none; padding: 8px; color: inherit; font: inherit; font-size: 13px; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
 /* fond blanc de la vidéo fondu dans la couleur de la page */
 .motion video.paysage { background: transparent; border-radius: 0; border: 0; outline: 0; box-shadow: none; mix-blend-mode: multiply; filter: brightness(1.04); }
 @media (max-width: 700px) { .motion video { aspect-ratio: 9 / 16; } .motion video.paysage { aspect-ratio: 16 / 9; } }
@@ -59,7 +61,7 @@ body { overflow-x: hidden; }
   <div class="vues"></div>
 </main>
 <script src="js/barre.js?v=20261229y3"></script>
-<script src="js/projets.js?v=20261229w1"></script>
+<script src="js/projets.js?v=20261229w2"></script>
 <script>
 const id = new URLSearchParams(location.search).get('id');
 const projet = PROJETS.find(p => p.id === id) || PROJETS[0], d = projet.d;
@@ -95,10 +97,15 @@ if (d.browser) {
   etroit.addEventListener('change', source); source();
   v.controls = v.loop = v.playsInline = v.muted = true;
   v.autoplay = !matchMedia('(prefers-reduced-motion: reduce)').matches;
-  /* le dessin posé sur la page : pas de barre de lecture (son ombre ferait un cadre), un clic met en pause */
-  if (d.paysage && v.autoplay) { v.controls = false; v.disablePictureInPicture = true; v.onclick = () => v.paused ? v.play() : v.pause(); }
+  /* pas de barre de lecture (son voile noir) : un clic met en pause ; elle reste si les animations sont réduites */
+  if (v.autoplay) { v.controls = false; v.disablePictureInPicture = true; v.onclick = () => v.paused ? v.play() : v.pause(); }
   v.setAttribute('aria-label', d.title);
   $('.motion').append(v);
+  if (d.son) {
+    const s = document.createElement('button'); s.type = 'button'; s.className = 'son';
+    const nom = () => { s.textContent = v.muted ? 'Activer le son' : 'Couper le son'; };
+    s.onclick = () => { v.muted = !v.muted; if (!v.muted) v.play(); nom(); }; nom(); v.after(s);
+  }
 } else if (d.flip) {
   book(d.flip.pages);
 } else if (d.book) {

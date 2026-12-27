@@ -427,6 +427,7 @@ window.PROJETS = [
       "type": "Motion design · Projet personnel",
       "desc": "Projet personnel. Le logo ORAE se recompose en pixels, en musique.",
       "motion": "media/video/motion-logo.mp4?v=2",
+      "son": true,
       "poster": "media/video/motion-logo.jpg?v=2"
     }
   },
