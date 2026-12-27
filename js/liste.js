@@ -5,6 +5,7 @@
   var R = [
     ['Identité visuelle', 'id', [['megaera', 'Compagnie Megaera'], ['reborn-mockup', 'Reborn'], ['drop-3d', 'Drop']]],
     ['Web design', 'ux', [['megaera-site', 'Compagnie Megaera'], ['obscura', 'Obscura'], ['site-lumina', 'Lumina'], ['site-deco', 'Alma']]],
+    ['Motion design', 'motion', [['motion-logo', 'Logo en pixels'], ['motion-fond', 'Collage animé']]],
     ['Édition', 'print', [['ostal-book', 'Book Atelier Ostal'], ['louis-book', 'Book Chef Louis'], ['camille-book', 'Book Photo Camille']]],
     ['Affiches', 'affiches', [['breath-2', 'Breath'], ['poster05', 'Festival'], ['affiche-2', 'Game Over'], ['affiche-3', 'Oxytocine'], ['noir', 'Noir Expo'], ['cobra', 'Armanoïde']]]
   ];
@@ -17,12 +18,12 @@
   var plein = function (c) { return deuxTailles(function (w) { return rep(c, w); }); };
   var html = '<p class="tk-f" aria-hidden="true">' + deuxTailles(titre) + '</p><h2 class="tk-h">Projets</h2><p class="tk-f" aria-hidden="true">' + plein('*') + '</p><div class="tk-cols">';
   R.forEach(function (r, k) {
-    if (k % 2 === 0) html += '<div>';
+    if (k === 0 || k === 3) html += '<div>';   /* deux colonnes de neuf lignes */
     html += '<h3 data-g="' + r[1] + '">' + r[0] + '</h3><ul>' + r[2].map(function (p) {
       var debut = deux(++n) + ' ' + p[1] + ' ';
       return '<li><a class="tk-l" href="projet.html?id=' + p[0] + '">' + debut + '<i aria-hidden="true">' + rep('.', L - debut.length - 5) + '</i> VOIR</a></li>';
     }).join('') + '</ul>';
-    if (k % 2 === 1) html += '</div>';
+    if (k === 2 || k === R.length - 1) html += '</div>';
   });
   html += '</div><p class="tk-f tk-trait" aria-hidden="true">' + plein('-') + '</p><p class="tk-total"><span>Total :</span><span>' + n + ' PROJETS</span></p>';
 

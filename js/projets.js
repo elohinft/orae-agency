@@ -417,5 +417,29 @@ window.PROJETS = [
       "soon": true,
       "etat": "en cours"
     }
+  },
+  {
+    "id": "motion-logo",
+    "g": "motion",
+    "src": "media/video/motion-logo.jpg",
+    "d": {
+      "title": "Logo en pixels",
+      "type": "Motion design · Projet personnel",
+      "desc": "Projet personnel. Le logo ORAE se recompose en pixels, en musique.",
+      "motion": "media/video/motion-logo.mp4?v=2",
+      "poster": "media/video/motion-logo.jpg?v=2"
+    }
+  },
+  {
+    "id": "motion-fond",
+    "g": "motion",
+    "src": "media/video/motion-fond.jpg",
+    "d": {
+      "title": "Collage animé",
+      "type": "Motion design · Projet personnel",
+      "desc": "Projet personnel. Mes projets en collage animé, pensé comme fond de page d’accueil.",
+      "motion": "media/video/motion-fond.mp4?v=2",
+      "poster": "media/video/motion-fond.jpg?v=2"
+    }
   }
 ];

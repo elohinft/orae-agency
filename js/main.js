@@ -49,9 +49,9 @@
   /* mes projets */
   var P = window.PROJETS || [], grid = document.querySelector('.pj__row'), fil = document.querySelector('.pj__fil'), fiche = document.querySelector('.fiche'), lastCard = null;
   function esc(t) { return String(t || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  var CATS = [['all', 'Tout'], ['ux', 'Web design'], ['print', 'Print et édition'], ['id', 'Identité visuelle']];
+  var CATS = [['all', 'Tout'], ['ux', 'Web design'], ['motion', 'Motion design'], ['print', 'Print et édition'], ['id', 'Identité visuelle']];
   fil.innerHTML = CATS.map(function (c) { var n = P.filter(function (p) { return c[0] === 'all' || p.g === c[0]; }).length; return '<button type="button" data-g="' + c[0] + '" aria-pressed="' + (c[0] === 'all') + '">' + esc(c[1]) + '<sup>' + (n < 10 ? '0' : '') + n + '</sup></button>'; }).join('');
-  var NOMS = { id: 'Identité visuelle', ux: 'Web design', print: 'Print et édition' };
+  var NOMS = { id: 'Identité visuelle', ux: 'Web design', motion: 'Motion design', print: 'Print et édition' };
   grid.innerHTML = P.map(function (p, i) { var s = p.d.soon; return '<button type="button" class="pj__c' + (s ? ' is-soon' : '') + '" data-g="' + p.g + '" data-i="' + i + '"' + (s ? ' aria-disabled="true"' : '') + '><span class="pj__im"><img src="' + esc(p.src) + '" alt="' + esc(p.d.title + ' - ' + p.d.type) + '" loading="lazy" decoding="async"></span><span class="pj__t"><strong>' + esc(p.d.title) + (s ? ' (' + (p.d.etat || 'à venir') + ')' : '') + '</strong><span>' + esc(NOMS[p.g]) + '</span></span></button>'; }).join('');
   /* à gauche les noms, à droite la grande image du projet survolé */
   var apercu = document.querySelector('.pj__apercu'), vue = document.querySelector('.pj__vue'), actif = null, apT = 0, apRaf = 0, tel = window.matchMedia('(max-width: 800px)');

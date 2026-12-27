@@ -108,6 +108,8 @@
     "Affiches": "Posters",
     "Illustration": "Illustration",
     "Motion design": "Motion design",
+    "Projet personnel. Le logo ORAE se recompose en pixels, en musique.": "Personal project. The ORAE logo rebuilds itself in pixels, set to music.",
+    "Projet personnel. Mes projets en collage animé, pensé comme fond de page d’accueil.": "Personal project. My work as an animated collage, designed as a home page background.",
     "Chaque marque a quelque chose à raconter. Mon travail, c’est de l’écouter, la comprendre et de la rendre unique.": "Every brand has a story to tell. My job is to listen to it, understand it and make it unique.",
     "Le design me passionne sous toutes ses formes : identité, print, affiches, web, interfaces, direction artistique, mais aussi décoration, illustration…": "I’m passionate about design in all its forms: identity, print, posters, web, interfaces, art direction, but also decoration, illustration…",
     "Je passe mon temps à en observer chaque détail : rien n’échappe à mon œil et chaque nouveauté retient mon attention. Autodidacte depuis toujours, j’aime découvrir de nouvelles techniques et tester de nouveaux outils.": "I spend my time observing every detail: nothing escapes my eye and every new thing catches my attention. Self-taught for as long as I can remember, I love discovering new techniques and trying out new tools.",
