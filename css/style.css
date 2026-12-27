@@ -15,13 +15,12 @@ body { font-family: var(--text); background: var(--ink); -webkit-font-smoothing:
 a { color: inherit; text-decoration: none; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 /* les grands lettrages ne s'affichent qu'avec leur police : aucune autre typo n'apparaît au chargement */
-html:not(.police) .ct__c { visibility: hidden; }
 
 /* ---------- barre du haut : logo, MENU, langue ---------- */
 .nav { position: fixed; inset: 0 0 auto; z-index: 10; height: var(--nav); display: flex; align-items: center; justify-content: space-between; padding: 0 var(--edge); color: var(--paper); pointer-events: none; transition: color .5s ease .45s; }
 .nav > * { pointer-events: auto; }
 .nav.is-dark { color: var(--ink); }
-.nav.is-open { color: var(--ink); transition: none; }
+.nav.is-open { color: #ededed; transition: none; }
 .nav__logo { width: clamp(62px, 5.5vw, 88px); aspect-ratio: 1315.65 / 502.42; background: currentColor; -webkit-mask: url("../media/site/logo-orae.svg") center / contain no-repeat; mask: url("../media/site/logo-orae.svg") center / contain no-repeat; }
 .nav__r { display: flex; align-items: center; gap: clamp(10px, .8vw, 14px); }
 .nav__btn, .lang { font-family: var(--titre); font-weight: 900; font-size: clamp(15px, 1.25vw, 20px); letter-spacing: -.01em; }
@@ -55,7 +54,11 @@ html:not(.police) .ct__c { visibility: hidden; }
 .menu:hover a { opacity: .4; }
 .menu a:hover, .menu a:focus-visible { opacity: 1; padding-left: .35em; }
 .menu a[aria-current] { opacity: 1; }
-@media (max-width: 640px) { .menu { font-size: 9.4vw; padding-bottom: calc(var(--foot) + 24px); } }
+/* menu : fond sombre, rubriques en minuscules séparées par des filets de même largeur des deux côtés */
+.menu { background: #141616; color: #ededed; align-items: stretch; padding-bottom: calc(var(--foot) + 52px); }
+.menu a { text-transform: lowercase; border-top: 1px solid rgba(237, 237, 237, .35); padding: .42em 0 .46em; line-height: 1.1; }
+.menu a:last-child { border-bottom: 1px solid rgba(237, 237, 237, .35); }
+@media (max-width: 640px) { .menu { font-size: 9.4vw; padding-bottom: calc(var(--foot) + 80px); } .nav.is-open .lang { bottom: calc(var(--foot) + 4px); } }
 
 /* ---------- les « pages » ---------- */
 .page { position: fixed; inset: 0; overflow: hidden; visibility: hidden; transform: translateY(100%); }
@@ -100,39 +103,27 @@ html:not(.police) .ct__c { visibility: hidden; }
 
 /* ---------- qui suis-je : texte, portrait puis accroche avec son ombre, au centre ---------- */
 [data-id="qui-suis-je"] .scroll { top: 0; }
-.about { box-sizing: border-box; min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: safe center; padding: calc(var(--nav) + 4vh) 24px calc(var(--foot) + 1vh); color: var(--ink); text-align: center; }
-.about__txt { max-width: 32.5em; font-size: clamp(12px, min(1vw, 1.72vh), 17px); line-height: 1.4; }
-.about__txt { order: 1; text-align: justify; text-align-last: center; -webkit-hyphens: auto; hyphens: auto; }
-.about__txt br { display: none; }
-.about__txt p { display: inline; }
-@media (min-width: 701px) {
-  .about .photo { margin: 4.5vh 0 3.5vh; }
-}
-.about__txt p { text-wrap: pretty; }
-.about__txt p + p { margin-top: 1.4em; }
-.photo { position: relative; flex: none; margin: clamp(14px, 2.4vh, 80px) 0 clamp(14px, 2.4vh, 90px); width: clamp(96px, min(10vw, 15vh), 200px); aspect-ratio: 4 / 5; overflow: hidden; background: #c0c0c0; }
-.photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; display: block; filter: grayscale(1); }
-/* la photo dans sa pochette en papier cristal, un peu de travers */
-.about .photo { overflow: visible; background: none; aspect-ratio: 533 / 763; rotate: -3deg; width: clamp(90px, min(9vw, 13.5vh), 180px); }
-.about .photo img { object-fit: contain; filter: drop-shadow(0 6px 12px rgba(20,22,22,.18)); }
-.about__big { order: -1; position: relative; font-size: clamp(16px, min(1.8vw, 3vh), 34px); line-height: 1.14; font-weight: 700; letter-spacing: -.018em; text-transform: uppercase; text-wrap: balance; }
+/* qui suis-je : la phrase en haut à droite ; en bas la photo, les rôles puis la présentation */
+.about { box-sizing: border-box; min-height: 100%; display: grid; grid-template-columns: 1fr auto minmax(0, 25em); grid-template-rows: 1fr auto; column-gap: clamp(20px, 3.7vw, 70px); row-gap: 5vh; padding: calc(var(--nav) + 3vh) var(--edge) calc(var(--foot) + 1vh); color: var(--ink); font-size: clamp(11px, min(1vw, 1.65vh), 17px); line-height: 1.3; }
+.about__big { grid-column: 1 / -1; justify-self: end; align-self: center; width: 19.3em; max-width: 100%; font-size: clamp(20px, min(2.35vw, 4.2vh), 46px); line-height: .95; font-weight: 800; letter-spacing: -.025em; text-transform: uppercase; text-align: right; }
 .about__big p { text-wrap: balance; }
-.about__big p[data-words] { position: relative; max-width: min(29em, 94vw); }
-.about__ombre { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(29em, 94vw); font-size: 1.5em; color: rgba(20,22,22,.04); pointer-events: none; user-select: none; }
-.w { color: var(--ink); }
+.photo { position: relative; margin: 0; overflow: hidden; }
+.about .photo { justify-self: start; align-self: end; height: 300px; aspect-ratio: 533 / 763; max-width: 100%; }   /* la hauteur suit le bloc de texte (main.js) */
+.photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.about__roles { display: flex; flex-direction: column; justify-content: space-between; gap: 24px; text-align: right; font-weight: 700; }
+.about__roles span, .about__roles a { display: block; color: inherit; text-decoration: none; }
+.about__txt { font-family: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace; font-size: .92em; line-height: 1.45; text-align: justify; hyphens: auto; -webkit-hyphens: auto; align-self: end; }
+.about__txt br { display: block; content: ""; }
+.about__txt p + p { margin-top: 1.1em; }
+.about__lab { font-weight: 700; }
 @media (max-width: 700px) {
   [data-id="qui-suis-je"] .scroll { top: var(--nav); }
-  .about { justify-content: flex-start; padding: 64px 16px 16px; }
-  .about__txt { max-width: 84vw; font-size: clamp(11.5px, 3.1vw, 14px); }
-  .photo { margin: 24px 0 30px; }
-  .about .photo { width: min(29vw, 15vh); }
-  .about__big { font-size: 6.4vw; width: 84vw; }
-  .about__ombre { width: 95.8vw; font-size: 1.14em; }
-  .about__ombre { width: 95.8vw; font-size: 1.14em; }
-  .about__big p[data-words] { max-width: none; text-wrap: balance; text-align: center; -webkit-hyphens: none; hyphens: none; }
+  .about { display: flex; flex-direction: column; gap: 26px; padding: 30px var(--edge) calc(var(--foot) + 16px); font-size: 13px; }
+  .about__big { align-self: flex-end; width: 100%; font-size: 7.6vw; }
+  .about .photo { align-self: flex-start; flex: none; }
+  .about__roles { align-self: stretch; order: 4; }
 }
 
-/* ---------- services : deux listes au centre, chacune doublée de son ombre ---------- */
 [data-id="mes-services"] .scroll { top: 0; }
 .sb { box-sizing: border-box; min-height: 100%; display: flex; flex-direction: column; justify-content: safe center; gap: 1.1em; padding: var(--nav) 0 var(--foot); overflow: hidden; color: var(--ink); font-size: clamp(16px, min(1.9vw, 3.1vh), 34px); font-weight: 800; line-height: 1.1; text-transform: uppercase; }
 .sb__g { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
@@ -352,31 +343,24 @@ html:not(.police) .ct__c { visibility: hidden; }
 .legal ul { list-style: none; }
 
 /* ---------- contact : version sombre, infos centrées ---------- */
-[data-id="me-contacter"] { background: var(--ink); }
-/* fond : le logo en pixels, dessiné à l’emplacement réservé au-dessus des coordonnées */
-.poussiere { position: absolute; inset: 0; width: 100%; height: 100%; }
-.ct__logo { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(98vw, 215vh); aspect-ratio: 1315.65 / 502.42; }
-.ct__c { position: relative; }
-.ct { position: relative; height: 100%; min-height: 430px; color: var(--paper); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(2px, 1vh, 14px); padding: var(--nav) var(--edge); }
-.ct__c { display: block; width: min(60vw, 125vh); height: auto; overflow: visible; }
-.ct__c text { font-family: var(--titre); font-weight: 900; font-size: 200px; letter-spacing: 1px; text-anchor: middle; fill: currentColor; stroke: currentColor; stroke-width: 2.5px; stroke-linejoin: round; }
-.ct__c .ct__ig, .ct__c .ct__sep, .ct__c .ct__wa { text-anchor: start; }
-.ct a { cursor: pointer; transition: opacity .2s; }
-@media (hover: hover) { .ct a:hover { opacity: .45; } }
-.ct a:focus-visible { opacity: .45; }
-@media (max-width: 700px) {
-  .ct__c { width: 100%; }
-  .ct__logo { width: calc(100vw - 4px); }
-}
+[data-id="me-contacter"] { background: #ededeb; }
+.ct { box-sizing: border-box; min-height: 100%; display: flex; flex-direction: column; justify-content: flex-end; padding: var(--nav) 8.4vw calc(var(--foot) + 3vh); color: var(--ink); font: 800 clamp(15px, min(3.1vw, 6vh), 56px)/1.28 Inter, system-ui, sans-serif; text-transform: uppercase; }
+.ct__l { display: flex; justify-content: space-between; gap: 1em; color: inherit; text-decoration: none; white-space: nowrap; margin: 0; }
+a.ct__l { transition: opacity .2s; }
+@media (hover: hover) { a.ct__l:hover { opacity: .45; } }
+@media (max-width: 700px) { .ct { padding-left: 6vw; padding-right: 6vw; font-size: 4.5vw; } }
 
 /* ---------- mini pied de page ---------- */
 .ft { position: fixed; z-index: 22; left: 0; right: 0; bottom: 0; height: var(--foot); display: flex; align-items: center; justify-content: space-between; gap: 6px 24px; padding: 0 var(--edge); font-size: 12px; line-height: 1.2; color: var(--paper); transition: color .5s ease .45s; }
 .ft div { display: flex; flex-wrap: wrap; gap: 4px clamp(12px, 2vw, 28px); }
 .ft button { border: 0; background: none; color: inherit; font: inherit; padding: 0; cursor: pointer; }
 .ft a:hover, .ft button:hover { text-decoration: underline; text-underline-offset: 3px; }
-.ft[data-page="qui-suis-je"], .ft[data-page="mes-projets"] { color: var(--ink); }
+.ft[data-page="qui-suis-je"], .ft[data-page="mes-projets"], .ft[data-page="me-contacter"] { color: var(--ink); }
+/* sur ces deux pages les coordonnées sont déjà dans le contenu */
+.ft[data-page="qui-suis-je"] div:last-child, .ft[data-page="me-contacter"] div:last-child { display: none; }
 .ft[data-page="mes-services"] { color: var(--ink); }
-.menu.is-open ~ .ft { color: var(--ink); transition: none; }
+.menu.is-open ~ .ft { color: #ededed; transition: none; }
+.menu.is-open ~ .ft div:last-child { display: flex; }
 .fiche:not([hidden]) ~ .ft { display: none; }
 @media (max-width: 700px) {
   :root { --foot: 86px; }
@@ -830,10 +814,4 @@ body.gal-mode .fiche:not(.is-legal) .fiche__intro ~ .ed { padding-top: 0; }
   .hero__k { display: none; }
   .hero svg.hero__km { display: block; margin-bottom: 8px; }
   .hero .hero__km text { font: 600 48px var(--text); letter-spacing: 0; word-spacing: 0; stroke: none; text-anchor: start; }
-}
-/* contact, téléphone à l'horizontale : logo et coordonnées tiennent sans passer sous le pied de page */
-@media (max-height: 540px) and (orientation: landscape) {
-  .ct { min-height: 0; gap: 0; padding-top: var(--nav); padding-bottom: var(--foot); }
-  .ct__logo { width: min(96vw, 190vh); }
-  .ct__c { width: min(52vw, 80vh); }
 }

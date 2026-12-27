@@ -21,18 +21,8 @@
     if (onde) onde();
   }
 
-  /* contact : même lettrage que le titre d'accueil, cadré sur les lettres */
-  var centre = document.querySelector('.ct__c');
-  /* certains téléphones glissent leur propre lien autour d'un e-mail ou d'un numéro : dans un SVG le texte disparaît, on le remet à plat */
-  new MutationObserver(function () {
-    [].forEach.call(centre.querySelectorAll('text *'), function (e) { if (e.namespaceURI !== 'http://www.w3.org/2000/svg' && e.parentNode) e.parentNode.replaceChild(document.createTextNode(e.textContent), e); });
-  }).observe(centre, { childList: true, subtree: true });
-  function cadrerContact() {
-    var l = ['.ct__ig', '.ct__sep', '.ct__wa'].map(function (q) { return centre.querySelector(q); }), w = l.map(function (e) { return e.getComputedTextLength(); }), espace = 46, p = -(w[0] + w[1] + w[2] + espace) / 2;
-    if (w[0]) { l[0].setAttribute('x', p); l[1].setAttribute('x', p + w[0]); l[2].setAttribute('x', p + w[0] + w[1] + espace); }
-    var b = centre.getBBox(); if (b.width) centre.setAttribute('viewBox', [b.x - 5, b.y + 20, b.width + 10, b.height - 40].join(' ')); }
   /* les lettrages apparaissent une fois la police chargée (au pire après 3 s, avec la police de secours) */
-  function lettrages() { document.documentElement.classList.add('police'); fit(); cadrerContact(); }
+  function lettrages() { document.documentElement.classList.add('police'); fit(); }
   var secours = setTimeout(lettrages, 3000);
   function policeLa() { clearTimeout(secours); lettrages(); }
   document.fonts.load('900 200px Poppins', 'É@').then(policeLa, policeLa);
@@ -51,6 +41,10 @@
   var big = document.querySelector('.about__big');
   big.addEventListener('mouseenter', replay);
   big.addEventListener('click', replay);
+
+  /* qui suis-je : la photo a exactement la hauteur du bloc de texte */
+  var texte = document.querySelector('.about__txt'), photo = document.querySelector('.about .photo');
+  if (window.ResizeObserver) new ResizeObserver(function () { if (texte.offsetHeight) photo.style.height = texte.offsetHeight + 'px'; }).observe(texte);
 
   /* mes projets */
   var P = window.PROJETS || [], grid = document.querySelector('.pj__row'), fil = document.querySelector('.pj__fil'), fiche = document.querySelector('.fiche'), lastCard = null;
@@ -410,71 +404,8 @@
     reset(); bigP.textContent = ''; words.length = 0;
     (e.detail === 'en' ? 'Every brand has a story to tell. My job is to listen to it, understand it and make it unique.' : bigFr).split(' ').forEach(function (w, i, all) { var s = document.createElement('span'); s.className = 'w'; s.textContent = w; bigP.appendChild(s); if (i < all.length - 1) bigP.appendChild(document.createTextNode(' ')); words.push(s); });
     if (document.querySelector('[data-id="qui-suis-je"].is-on')) play(200);
-    fit(); cadrerContact();
+    fit();
   });
-
-  /* contact : le logo en poussière de pixels, qui s'écarte sous le pointeur puis se reforme */
-  (function () {
-    var page = document.querySelector('[data-id="me-contacter"]'), c = page.querySelector('.poussiere'), x = c.getContext('2d'), place = page.querySelector('.ct__logo');
-    var img = new Image(), pts = [], W = 0, H = 0, pas = 5, lx = 0, ly = 0, mx = -999, my = -999, raf = 0, cle = '';
-    function visible() { return page.classList.contains('is-on') || page.classList.contains('is-moving'); }
-    function taille() {
-      var d = window.devicePixelRatio || 1, r = c.getBoundingClientRect(), p = place.getBoundingClientRect();
-      var w = c.clientWidth, h = c.clientHeight, lw = Math.round(p.width), lh = Math.round(p.height);
-      if (!w || !lw || !img.naturalWidth && !img.complete) return;
-      var k = [w, h, lw, d].join();
-      if (k !== cle) {
-        cle = k; W = w; H = h; c.width = Math.round(W * d); c.height = Math.round(H * d); x.setTransform(d, 0, 0, d, 0, 0);
-        pas = lw < 420 ? 4 : lw < 900 ? 5 : 7;   /* grand écran : pixels un peu plus gros, sinon l’animation rame */
-        var o = document.createElement('canvas'), q = o.getContext('2d'); o.width = W; o.height = H;
-        /* un seul logo, d'un bord à l'autre, au milieu de la page */
-        var debout = H > W * 1.3, long = W, large = H;
-        /* on mesure la partie réellement dessinée (le fichier a des marges) */
-        var m = document.createElement('canvas'), mq = m.getContext('2d'); m.width = long; m.height = Math.round(long * 502.42 / 1315.65); mq.drawImage(img, 0, 0, m.width, m.height);
-        var a = mq.getImageData(0, 0, m.width, m.height).data, g = m.width, dr = 0, h0 = m.height, h1 = 0;
-        for (var u = 3; u < a.length; u += 4) if (a[u] > 110) { var col = (u >> 2) % m.width, l = (u >> 2) / m.width | 0; if (col < g) g = col; if (col > dr) dr = col; if (l < h0) h0 = l; if (l > h1) h1 = l; }
-        var li = dr - g + 1, hi = h1 - h0 + 1;
-        /* jamais déformé. Téléphone debout : gros plan, les côtés sortent un peu de l'écran (dessiné depuis le SVG pour rester net) */
-        var haut = debout ? Math.round(W * 1.18 * hi / li) : Math.min(H, Math.round(W * hi / li)), zoom = haut / hi, gauche = (W - li * zoom) / 2;
-        q.drawImage(img, gauche - g * zoom, (H - haut) / 2 - h0 * zoom, m.width * zoom, m.height * zoom);
-        if (debout) pas = 4;
-        var px = q.getImageData(0, 0, W, H).data; pts = [];
-        for (var j = pas >> 1; j < H; j += pas) for (var i = pas >> 1; i < W; i += pas) if (px[(j * W + i) * 4 + 3] > 110)
-          pts.push({ x: i, y: j, px: i, py: j, vx: 0, vy: 0 });   /* les logos sont déjà formés à l’arrivée */
-      }
-      relancer();
-    }
-    function image(now) {
-      raf = 0; if (!pts.length) return;
-      var t = now / 1000, cote = pas - 1;
-      x.clearRect(0, 0, W, H);
-      for (var n = 0; n < pts.length; n++) {
-        var p = pts[n];
-        if (reduce) { p.px = p.x; p.py = p.y; }
-        else {
-          var dx = p.px + lx - mx, dy = p.py + ly - my, d = Math.sqrt(dx * dx + dy * dy) || 1;
-          if (d < 90) { p.vx += dx / d * (90 - d) * .06; p.vy += dy / d * (90 - d) * .06; }
-          p.vx += (p.x - p.px) * .025; p.vy += (p.y + Math.sin(t * 1.4 - p.x * .02) * 2 - p.py) * .025;
-          p.vx *= .84; p.vy *= .84; p.px += p.vx; p.py += p.vy;
-        }
-        x.fillStyle = Math.abs(p.px - p.x) + Math.abs(p.py - p.y) > 9 ? '#C82B0A' : '#474D50';   /* gris sourd : les coordonnées passent devant */
-        x.fillRect(Math.round(lx + p.px), Math.round(ly + p.py), cote, cote);
-      }
-      if (!reduce && visible() && !document.hidden) raf = requestAnimationFrame(image);
-    }
-    function relancer() { if (!raf) raf = requestAnimationFrame(image); }
-    function viser(e) { var r = c.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; }
-    function lacher() { mx = my = -999; }
-    page.addEventListener('pointermove', viser); page.addEventListener('pointerdown', viser);
-    page.addEventListener('pointerleave', lacher); page.addEventListener('pointercancel', lacher);
-    page.addEventListener('pointerup', function (e) { if (e.pointerType !== 'mouse') lacher(); });
-    page.querySelector('.scroll').addEventListener('scroll', taille, { passive: true });
-    window.addEventListener('resize', taille); if (window.ResizeObserver) { var ro = new ResizeObserver(taille); ro.observe(c); ro.observe(place); ro.observe(page.querySelector('.ct__c')); }
-    new MutationObserver(function () { if (visible()) taille(); }).observe(page, { attributes: true, attributeFilter: ['class'] });
-    document.addEventListener('visibilitychange', function () { if (visible()) relancer(); });
-    document.addEventListener('langue', taille);
-    img.onload = taille; img.src = 'media/site/logo-orae.svg';
-  })();
 
   /* les « pages » */
   var pages = [].slice.call(document.querySelectorAll('.page')), ids = pages.map(function (p) { return p.dataset.id; });
@@ -493,7 +424,7 @@
     } else to.classList.add('is-on');
     cur = n; if (ids[n] === 'mes-projets') amorcer();
     to.querySelector('.scroll') && (to.querySelector('.scroll').scrollTop = 0);
-    nav.classList.toggle('is-dark', n !== 0 && ids[n] !== 'me-contacter' && ids[n] !== 'mes-projets');   /* logo et MENU clairs sur les fonds sombres */ document.querySelector('.ft').dataset.page = ids[n]; nav.classList.toggle('is-services', ids[n] === 'mes-services');
+    nav.classList.toggle('is-dark', n !== 0 && ids[n] !== 'mes-projets');   /* logo et MENU clairs sur les fonds sombres */ document.querySelector('.ft').dataset.page = ids[n]; nav.classList.toggle('is-services', ids[n] === 'mes-services');
     [].forEach.call(document.querySelectorAll('.menu a'), function (a) { if (a.hash === '#' + ids[n]) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     if (ids[n] === 'mes-projets') { montrer(actif || grid.querySelector('.pj__c:not([hidden])')); } else apStop();
     if (n === 1) play(from ? 800 : 300); else reset();
