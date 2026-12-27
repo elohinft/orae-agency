@@ -75,7 +75,7 @@ if (d.browser) {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) { film.autoplay = false; film.controls = true; }
   // paysage sur ordinateur, portrait sur téléphone
   const etroit = matchMedia('(max-width: 700px)');
-  const source = () => { const n = nom + (etroit.matches ? '-p' : '-g'); film.poster = n + '.jpg?v=6'; film.src = n + '.mp4?v=6'; };
+  const source = () => { const n = nom + (etroit.matches ? '-p' : '-g'); film.poster = n + '.jpg?v=7'; film.src = n + '.mp4?v=7'; };
   etroit.addEventListener('change', source); source();
   $('.site').append(film);
   // la mise en situation d'origine, entière, à la même largeur que l'animation
