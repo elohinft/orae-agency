@@ -5,7 +5,7 @@
   var R = [
     ['Identité visuelle', 'id', [['megaera', 'Compagnie Megaera'], ['lueur-mockup', 'Lueur'], ['reborn-mockup', 'Reborn'], ['drop-3d', 'Drop']]],
     ['Web design', 'ux', [['megaera-site', 'Compagnie Megaera'], ['obscura', 'Obscura'], ['site-lumina', 'Lumina'], ['site-deco', 'Alma']]],
-    ['Édition', 'print', [['ostal-book', 'Book Atelier Ostal'], ['louis-book', 'Book Chef Louis'], ['camille-book', 'Book Photo Camille'], ['mira', 'Mira Magazine']]],
+    ['Édition', 'print', [['ostal-book', 'Book Atelier Ostal'], ['louis-book', 'Book Chef Louis'], ['camille-book', 'Book Photo Camille']]],
     ['Affiches', 'affiches', [['breath-2', 'Breath'], ['poster05', 'Festival'], ['affiche-2', 'Game Over'], ['affiche-3', 'Oxytocine'], ['noir', 'Noir Expo'], ['cobra', 'Armanoïde']]]
   ];
   var L = 44, n = 0;   /* largeur du ticket, en caractères */

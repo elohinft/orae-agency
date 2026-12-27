@@ -294,33 +294,12 @@ window.PROJETS = [
       "imgs": [
         "media/portfolio/megaera-new-1.webp",
         "media/portfolio/megaera-new-2.webp",
-        "media/portfolio/megaera-new-3.webp",
+        "media/portfolio/megaera-new-6.webp",
         "media/portfolio/megaera-new-5.webp",
-        "media/portfolio/megaera-new-6.webp"
+        "media/portfolio/megaera-new-3.webp"
       ]
     },
     "hd": "media/portfolio/megaera-new-1.webp"
-  },
-  {
-    "id": "mira",
-    "g": "print",
-    "src": "media/portfolio/mira-magazine-card.webp",
-    "d": {
-      "title": "Mira Magazine",
-      "type": "Édition · Magazine numérique",
-      "desc": "La direction artistique d’un magazine numérique de mode et de portraits, pensé pour la lecture à l’écran : un portrait sobre en noir et blanc, une lumière naturelle, de grandes capitales rouges et une mise en page qui laisse respirer l’image, de la couverture aux pages intérieures.",
-      "items": [
-        "Direction artistique",
-        "Mise en page",
-        "Typographie"
-      ],
-      "tools": "InDesign · Photoshop",
-      "format": "Édition · Numérique",
-      "imgs": [
-        "media/portfolio/mira-magazine-pop.webp"
-      ]
-    },
-    "hd": "media/portfolio/mira-magazine-pop.webp"
   },
   {
     "id": "poster05",

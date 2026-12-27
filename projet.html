@@ -4,163 +4,151 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Projet · ORAE</title>
-
 <style>
 @font-face { font-family: "Inter"; font-weight: 100 900; font-style: normal; font-display: swap; src: url("fonts/inter-variable.woff2") format("woff2"); }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-body { min-height: 100svh; background: #eaeaea; color: #141616; font: 400 clamp(12px, 1.05vw, 16px)/1.45 Inter, system-ui, sans-serif; overflow-x: hidden; }
-header { position: fixed; inset: 0 0 auto; display: flex; justify-content: space-between; padding: 28px; font-weight: 800; text-transform: uppercase; }
-header a { color: inherit; text-decoration: none; }
-.logo { width: clamp(62px, 5.5vw, 88px); aspect-ratio: 1315.65 / 502.42; background: currentColor; -webkit-mask: url("media/site/logo-orae.svg") center / contain no-repeat; mask: url("media/site/logo-orae.svg") center / contain no-repeat; }
-header { align-items: center; }
-.retour { line-height: 0; margin: -6px; padding: 6px; }
-.retour:hover { opacity: .4; }
-main { min-height: 100svh; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 9vw; padding: 90px 28px 40px; }
-.g { justify-self: end; max-width: 19em; text-align: right; }
-.d { justify-self: start; max-width: 19em; }
-h1, h2 { font-size: 1em; font-weight: 800; text-transform: uppercase; margin-bottom: .8em; }
-.tas { position: relative; width: min(28vw, 54vh); aspect-ratio: 4 / 5; cursor: pointer; border: 0; background: none; -webkit-tap-highlight-color: transparent; }
-.tas > * { position: absolute; inset: 0; margin: auto; max-width: 100%; max-height: 100%; display: block; transition: transform .65s cubic-bezier(.6,0,.25,1); will-change: transform; }
-.tas > *:nth-child(even) { border: clamp(6px, .8vw, 12px) solid #f7f5ef; }   /* contour sur une photo sur deux */
-.centre { display: flex; flex-direction: column; align-items: center; gap: 30px; }
-.fleches { display: flex; align-items: center; gap: 1.4em; font-variant-numeric: tabular-nums; }
-.fleches button { border: 0; background: none; color: inherit; font: inherit; font-size: 20px; line-height: 1; padding: 10px 12px; cursor: pointer; }
-.fleches button:hover, .fleches button:focus-visible { opacity: .4; }
-.info { margin-top: 1.4em; opacity: .5; }
-@media (max-width: 700px) {
-  body { font-size: 13px; }
-  header { padding: 20px 16px; }
-  main { grid-template-columns: 1fr; justify-items: center; align-content: center; gap: 36px; padding: 76px 16px 28px; }
-  .g, .d { justify-self: center; text-align: center; max-width: 30em; }
-  .tas { width: min(62vw, 38svh); }
-  .info { margin-top: .6em; }
-}
-.tas { width: min(40vw, calc(56vh * var(--r, .8))); aspect-ratio: var(--r, .8); }
-.tas > * { transition: transform .65s cubic-bezier(.6,0,.25,1), opacity .4s; }
-[hidden] { display: none !important; }
-@media (max-width: 700px) { .tas { width: min(80vw, calc(40svh * var(--r, .8))); } }
-/* pages web */
-.web main { grid-template-columns: 1fr auto 1fr; gap: 4vw; }
-.web .centre { gap: 16px; }
-.ecrans { --h: min(20vw, 42vh); display: flex; align-items: flex-end; gap: 16px; }
-.ecran { display: flex; flex-direction: column; overflow: hidden; }   /* la page seule, sans contour d'ordinateur ni de téléphone */
-.ecran--ordi { width: calc(var(--h) * 1.6); height: var(--h); }
-.ecran--tel { width: calc(var(--h) * .52); height: var(--h); }
-.defile { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; }
-.defile img { display: block; width: 100%; height: auto; }
-.aide { font-size: 12px; opacity: .45; }
-@media (max-width: 700px) {
-  .web main { grid-template-columns: minmax(0, 1fr); gap: 28px; align-content: start; }
-  .ecrans { gap: 10px; }
-  .ecran--ordi { width: 64vw; height: 44vw; }
-  .ecran--tel { width: 24vw; height: 44vw; }
-}
+body { background: #eaeaea; color: #141616; font: 400 15px/1.5 Inter, system-ui, sans-serif; }
+main { padding: 100px 28px 10vh; }
+.texte { max-width: 34em; margin: 0 auto 6vh; text-align: center; }
+h1 { font-size: 1em; font-weight: 800; text-transform: uppercase; margin-bottom: .8em; }
+.type { opacity: .5; margin-top: .8em; }
+/* grille symétrique : cases identiques, centrée, la dernière ligne s'agrandit pour remplir la même largeur ; chaque visuel entier */
+.vues { --g: 14px; --n: 3; --r: .75; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--g); width: 100%; max-width: calc(var(--n) * 72vh * var(--r) + (var(--n) - 1) * var(--g)); margin: 0 auto; }
+.vue { flex: 1 0 calc((100% - (var(--n) - 1) * var(--g)) / var(--n) - .1px); aspect-ratio: var(--r); }
+.vue > * { display: block; width: 100%; height: 100%; object-fit: contain; }
+@media (max-width: 700px) { main { padding: 130px 16px 8vh; } .vues { --g: 8px; --n: var(--nm) !important; max-width: none; } }
+/* web design : la vidéo puis le mockup, sur toute la largeur */
+body { overflow-x: hidden; }
+.site { display: flex; flex-direction: column; gap: 5vh; }
+.site .film { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; filter: brightness(.9915); }
+.site .situation { display: block; width: 100%; height: auto; }
+@media (max-width: 700px) { .site { gap: 16px; } .site .film { aspect-ratio: 5 / 6; } }
+/* book à feuilleter */
+.livre { width: min(100%, 105vh); margin: 0 auto 8vh; }
+.livre .scene { position: relative; aspect-ratio: 1600 / 1131; perspective: 2600px; cursor: pointer; touch-action: pan-y; }
+.livre .volume { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .8s ease; }
+.livre .volume.debut { transform: translateX(-25%); } .livre .volume.fin { transform: translateX(25%); }
+.livre .feuille { position: absolute; top: 0; left: 50%; width: 50%; height: 100%; transform-origin: left center; transform-style: preserve-3d; transition: transform .8s cubic-bezier(.4, 0, .2, 1); }
+.livre .feuille img { position: absolute; inset: 0; width: 100%; height: 100%; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.livre .feuille img + img { transform: rotateY(180deg); }
+.livre nav { display: flex; align-items: center; justify-content: center; gap: 24px; margin-top: 16px; font-variant-numeric: tabular-nums; }
+.livre button { border: 0; background: none; color: inherit; font: inherit; font-size: 22px; padding: 6px 14px; cursor: pointer; }
+.livre button:disabled { opacity: .25; cursor: default; }
+/* les doubles pages, collées ; couverture et dernière page seules */
+.doubles { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; max-width: 1304px; margin: 0 auto; }
+.doubles div { display: flex; }
+.doubles img { display: block; width: 100%; height: auto; min-width: 0; }
+.doubles .large { grid-column: 1 / -1; }
+@media (max-width: 700px) { .doubles { gap: 8px; } .doubles .double { grid-column: 1 / -1; } }
 </style>
 </head>
 <body>
-<header><a class="logo" href="index.html" aria-label="ORAE, accueil"></a><a class="retour" href="index.html#mes-projets" aria-label="Retour aux projets"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 4 9l5 5"/><path d="M4 9h10a6 6 0 0 1 0 12h-4"/></svg></a></header>
 <main>
-  <section class="g"><h1></h1><p class="t1"></p><p class="info i1"></p></section>
-  <div class="centre">
-    <div class="tas" role="button" tabindex="0" aria-label="Photo suivante"></div>
-    <div class="fleches">
-      <button type="button" data-sens="-1" aria-label="Photo précédente">←</button>
-      <span class="compte"></span>
-      <button type="button" data-sens="1" aria-label="Photo suivante">→</button>
-    </div>
-  </div>
-  <section class="d"><p class="t2"></p><p class="info i2"></p></section>
+  <section class="texte"><h1></h1><p class="desc"></p><p class="type"></p></section>
+  <div class="vues"></div>
 </main>
-<script src="js/projets.js"></script>
+<script src="js/barre.js?v=20261229d"></script>
+<script src="js/projets.js?v=20261229e"></script>
 <script>
 const id = new URLSearchParams(location.search).get('id');
 const projet = PROJETS.find(p => p.id === id) || PROJETS[0], d = projet.d;
 const $ = s => document.querySelector(s);
-const tas = $('.tas'), compte = $('.compte');
-const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-// les visuels de chaque sorte de projet
-let medias = d.flip ? d.flip.pages : d.book ? d.book : d.browser ? [d.mockup, d.mobile, ...d.imgs] : (d.imgs || []);
-medias = [...medias, d.video, d.intro].filter(Boolean);
-if (!medias.length) medias = [projet.src];
-
-// textes : ceux de la fiche (première phrase à gauche, la suite à droite)
-const phrases = (d.desc || '').match(/[^.!?…]+[.!?…]+(\s|$)/g) || [d.desc || ''];
-let gauche = phrases[0] || '', droite = phrases.slice(1).join('');
-if (projet.id === 'reborn-mockup') {
-  gauche = 'Une identité pour Reborn, un studio de flacons de parfum sur mesure : un logotype aux courbes organiques et son monogramme.';
-  droite = 'Gaufrage, tampon, cire, sachet translucide et visuels de bulles, avec le tracé de construction du logo.';
-}
 document.title = d.title + ' · ORAE';
 $('h1').textContent = d.title;
-$('.t1').textContent = gauche.trim() || (d.soon ? 'Projet en cours.' : '');
-if (d.browser) droite = droite.replace(/,? (puis )?en situation/i, '');
-$('.t2').textContent = droite.trim(); $('.t2').hidden = !droite.trim();
-$('.i1').textContent = d.type || '';
-$('.i2').textContent = d.tools || ''; $('.i2').hidden = !d.tools;
-if (!droite.trim()) $('.i2').style.marginTop = 0;
+$('.desc').textContent = d.soon ? 'Projet en cours.' : (d.desc || '').replace(/,? (puis )?en situation/i, '');
+$('.type').textContent = d.type || '';
 
-if (d.browser) pageWeb(); else tasDePhotos();
+/* la liste des vues : [fichier, format imposé ou 0, hauteur dans la page 0 à 1] */
+let vues = [];
+if (d.browser) {
+  const nom = 'media/video/site-' + ({ 'obscura': 'obscura', 'site-lumina': 'lumina', 'site-deco': 'alma' })[projet.id];
+  $('.vues').className = 'site';
+  const film = document.createElement('video');
+  film.className = 'film'; film.muted = film.loop = film.playsInline = film.autoplay = true;
+  film.setAttribute('aria-label', 'Présentation animée du site ' + d.title);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { film.autoplay = false; film.controls = true; }
+  // paysage sur ordinateur, portrait sur téléphone
+  const etroit = matchMedia('(max-width: 700px)');
+  const source = () => { const n = nom + (etroit.matches ? '-p' : '-g'); film.poster = n + '.jpg?v=6'; film.src = n + '.mp4?v=6'; };
+  etroit.addEventListener('change', source); source();
+  $('.site').append(film);
+  // la mise en situation d'origine, entière, à la même largeur que l'animation
+  if (d.mockup) { const m = document.createElement('img'); m.className = 'situation'; m.src = d.mockup; m.alt = d.title + ', mise en situation'; $('.site').append(m); }
+} else if (d.flip) {
+  book(d.flip.pages);
+} else {
+  let medias = d.flip ? d.flip.pages : d.book ? d.book : (d.imgs || []);
+  medias = [...medias, d.video, d.intro].filter(Boolean);
+  if (!medias.length) medias = [projet.src];
+  if (d.soon) medias = [];  // projet pas encore fait : le texte seul
+  vues = medias.map(src => [src, 0, .5]);
+}
+function book(P) {
+  const N = P.length / 2, img = (i, classe) => { const e = new Image(); e.src = P[i]; e.alt = d.title + ', page ' + (i + 1); e.draggable = false; if (i > 3) e.loading = 'lazy'; return e; };
+  const livre = document.createElement('section'); livre.className = 'livre';
+  livre.innerHTML = '<div class="scene"><div class="volume debut"></div></div><nav><button type="button" aria-label="Page précédente">←</button><span aria-live="polite"></span><button type="button" aria-label="Page suivante">→</button></nav>';
+  const volume = livre.querySelector('.volume'), [avant, apres] = livre.querySelectorAll('button'), compteur = livre.querySelector('span');
+  const feuilles = Array.from({ length: N }, (_, i) => { const f = document.createElement('div'); f.className = 'feuille'; f.style.zIndex = N - i; f.append(img(2 * i), img(2 * i + 1)); volume.append(f); return f; });
+  let k = 0;
+  function aller(sens) {
+    if (k + sens < 0 || k + sens > N) return;
+    const i = sens > 0 ? k : k - 1; k += sens;
+    feuilles[i].style.zIndex = N + (sens > 0 ? i + 1 : N - i);
+    feuilles[i].style.transform = sens > 0 ? 'rotateY(-180deg)' : '';
+    afficher();
+  }
+  function afficher() {
+    volume.classList.toggle('debut', k === 0); volume.classList.toggle('fin', k === N);
+    avant.disabled = k === 0; apres.disabled = k === N;
+    compteur.textContent = k === 0 ? 'Couverture' : k === N ? 'Dernière page' : 'Pages ' + 2 * k + ' – ' + (2 * k + 1);
+  }
+  avant.onclick = () => aller(-1); apres.onclick = () => aller(1);
+  const scene = livre.querySelector('.scene'); let x0 = null;
+  scene.onpointerdown = e => { x0 = e.clientX; };
+  scene.onpointerup = e => { if (x0 === null) return; const dx = e.clientX - x0, r = scene.getBoundingClientRect(); x0 = null; aller(Math.abs(dx) > 30 ? (dx < 0 ? 1 : -1) : (e.clientX > r.left + r.width / 2 ? 1 : -1)); };
+  addEventListener('keydown', e => { if (e.key === 'ArrowRight') aller(1); if (e.key === 'ArrowLeft') aller(-1); });
+  afficher();
 
-/* sites web : la page dans son écran, que l'on fait défiler soi-même (rien ne bouge tout seul) */
-function pageWeb() {
-  document.body.classList.add('web');
-  const vues = [['ordinateur', 'ordi', (d.imgs || [])[0]], ['mobile', 'tel', d.mobile]].filter(v => v[2]);
-  const centre = $('.centre');
-  centre.innerHTML = '<div class="ecrans">' + vues.map(v => '<div class="ecran ecran--' + v[1] + '"><div class="defile" tabindex="0"><img></div></div>').join('') + '</div><p class="aide">Faites défiler chaque page</p>';
-  centre.querySelectorAll('img').forEach((img, i) => { img.src = vues[i][2]; img.alt = d.title + ', version ' + vues[i][0]; });
+  // à plat : couverture et dernière page côte à côte, puis les doubles pages
+  const plat = $('.vues'); plat.className = 'doubles';
+  const bloc = (classe, ...pages) => { const b = document.createElement('div'); b.className = classe; b.append(...pages.map(i => img(i))); plat.append(b); return b; };
+  bloc('seule', 0); bloc('seule', P.length - 1);
+  for (let i = 1; i < P.length - 1; i += 2) bloc('double', i, i + 1);
+  if ((P.length - 2) / 2 % 2) plat.lastElementChild.classList.add('large');
+  plat.before(livre);
 }
 
-function tasDePhotos() {
-const items = medias.map((src, i) => {
+const formats = [];
+function grille(r) {
+  const n = vues.length, paysage = r > 1.2;
+  const col = n <= 1 ? 1 : paysage ? (n % 3 ? 2 : 3) : n <= 3 ? n : n === 5 ? 3 : [5, 4, 3].find(c => n % c === 0) || 4;
+  const v = $('.vues');
+  v.style.setProperty('--r', r);
+  // sur téléphone : une colonne en paysage, deux en portrait
+  v.style.setProperty('--nm', paysage || n === 1 || /identit|branding/i.test(d.type || '') ? 1 : 2);
+  v.style.setProperty('--n', col);
+  // identité visuelle : quelques pour cent d'écart sont rognés pour aligner les bords ; jamais sur les affiches ni les éditions
+  if (/identit|branding/i.test(d.type || '')) for (const el of v.querySelectorAll('img, video')) {
+    const x = (el.naturalWidth || el.videoWidth) / (el.naturalHeight || el.videoHeight);
+    el.style.objectFit = x && Math.abs(x / r - 1) < .15 ? 'cover' : 'contain';
+  }
+}
+vues.forEach(([src], i) => {
   const video = src.endsWith('.mp4');
+  const box = document.createElement('figure'); box.className = 'vue';
   const el = document.createElement(video ? 'video' : 'img');
-  if (video) { el.muted = el.loop = el.playsInline = true; el.preload = 'metadata'; }
-  else el.alt = d.title + ', visuel ' + (i + 1);
-  el.dataset.src = src;
-  tas.append(el);
-  return el;
-});
-// le tas prend le format du premier visuel
-const premier = items[0];
-premier.addEventListener(premier.tagName === 'VIDEO' ? 'loadedmetadata' : 'load', () => {
-  const ratio = (premier.naturalWidth || premier.videoWidth) / (premier.naturalHeight || premier.videoHeight);
-  tas.style.setProperty('--r', Math.min(1.6, Math.max(.7, ratio)));
-});
-
-let ordre = items.map((_, i) => i), occupe = false, minuterie;
-const PLACES = [[0, 0, -1], [11, 1.5, 4], [-12, 2.5, -5], [6, -3, 2.5], [-6, -2, -2.5], [2, 3, 1]];
-function ranger() {
-  ordre.forEach((i, rang) => {
-    const el = items[i], [x, y, r] = PLACES[Math.min(rang, 5)];
-    if ((rang < 7 || rang === ordre.length - 1) && !el.src) el.src = el.dataset.src;   // on ne charge que le haut du tas
-    el.style.zIndex = items.length - rang;
-    el.style.opacity = rang < 6 ? 1 : 0;
-    el.style.transform = `translate(${x}%, ${y}%) rotate(${r}deg)`;
-    if (el.tagName === 'VIDEO' && el.src) rang === 0 ? el.play().catch(() => {}) : el.pause();
+  if (video) { el.muted = el.loop = el.playsInline = el.autoplay = true; }
+  else { el.alt = d.title + ', visuel ' + (i + 1); if (i > 5) el.loading = 'lazy'; }
+  // toutes les cases prennent le format le plus courant du projet
+  el.addEventListener(video ? 'loadedmetadata' : 'load', () => {
+    const r = (el.naturalWidth || el.videoWidth) / (el.naturalHeight || el.videoHeight);
+    if (!r) return;
+    formats.push(r);
+    grille([...formats].sort((a, b) => a - b)[formats.length >> 1]);
   });
-  compte.textContent = `${ordre[0] + 1} / ${items.length}`;
-}
-function changer(sens) {
-  if (occupe || items.length < 2) return;
-  occupe = true;
-  const sortante = items[ordre[sens > 0 ? 0 : ordre.length - 1]];
-  if (!sortante.src) sortante.src = sortante.dataset.src;
-  sortante.style.opacity = 1;
-  sortante.style.transform = 'translate(-112%, -3%) rotate(-10deg)';
-  setTimeout(() => {
-    if (sens > 0) ordre.push(ordre.shift()); else ordre.unshift(ordre.pop());
-    ranger(); occupe = false;
-  }, calme ? 0 : 560);
-}
-const lancer = () => { clearInterval(minuterie); if (!calme && items.length > 1) minuterie = setInterval(() => changer(1), 3200); };
-const aller = sens => { changer(sens); lancer(); };
-tas.addEventListener('click', () => aller(1));
-document.querySelectorAll('.fleches button').forEach(b => b.addEventListener('click', () => aller(+b.dataset.sens)));
-addEventListener('keydown', e => { if (e.key === 'ArrowLeft') aller(-1); if (e.key === 'ArrowRight') aller(1); });
-$('.fleches').hidden = items.length < 2;
-ranger(); lancer();
-}
+  el.src = src; box.append(el); $('.vues').append(box);
+});
+if (vues.length) grille(.75);
 </script>
 </body>
 </html>
