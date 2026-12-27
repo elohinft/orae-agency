@@ -3,7 +3,7 @@ window.PROJETS = [
   {
     "id": "feel-lonely",
     "g": "print",
-    "src": "media/portfolio/lonely-card.jpg",
+    "src": "media/portfolio/lonely-card-2.jpg",
     "d": {
       "title": "I feel lonely",
       "type": "Affiche expérimentale",
@@ -15,11 +15,11 @@ window.PROJETS = [
       ],
       "format": "Print · Affiche",
       "imgs": [
-        "media/portfolio/lonely-mockup.jpg",
+        "media/portfolio/lonely-mockup-2.jpg",
         "media/portfolio/lonely-affiche.jpg"
       ]
     },
-    "hd": "media/portfolio/lonely-mockup.jpg"
+    "hd": "media/portfolio/lonely-mockup-2.jpg"
   },
   {
     "id": "ostal-book",
