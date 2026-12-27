@@ -2,7 +2,7 @@
 (function () {
   var css = '.barre{position:fixed;inset:0 0 auto;z-index:30;height:84px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;color:#141616;background:#eaeaea;pointer-events:none}'
     + '.barre>*{pointer-events:auto}'
-    + '.barre .logo{color:inherit;width:clamp(62px,5.5vw,88px);aspect-ratio:1315.65/502.42;background:currentColor;-webkit-mask:url("media/site/logo-orae.svg") center/contain no-repeat;mask:url("media/site/logo-orae.svg") center/contain no-repeat}'
+    + '.barre .logo{color:inherit;width:clamp(50px,4.2vw,68px);aspect-ratio:1315.65/502.42;background:currentColor;-webkit-mask:url("media/site/logo-orae.svg") center/contain no-repeat;mask:url("media/site/logo-orae.svg") center/contain no-repeat}'
     + '.burger{position:relative;width:22px;height:12px;border:0;background:none;padding:0;color:inherit;cursor:pointer}'
     + '.burger::before{content:"";position:absolute;inset:-16px -12px}'
     + '.burger i{position:absolute;right:0;height:2px;border-radius:2px;background:currentColor}'
