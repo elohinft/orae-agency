@@ -10,11 +10,11 @@
 .tk-g{display:none}
 .tk-total{display:flex;justify-content:space-between;margin:0}
 .tk-total span:first-child{text-transform:none}
-/* ordinateur : trois colonnes, tout le ticket tient dans l'écran (taille calée sur la place disponible) */
+/* ordinateur : deux colonnes, tout le ticket tient dans l'écran (taille calée sur la place disponible) */
 @media (min-width:900px){
   .tk{container-type:size}
-  .tk-p{width:110ch;padding:0;font-size:min(15px,3cqh,calc((100cqw - 32px)/68))}
-  .tk-cols{display:grid;grid-template-columns:repeat(3,34ch);justify-content:space-between;align-items:start}
+  .tk-p{width:96ch;padding:0;font-size:min(15px,2.45cqh,calc((100cqw - 32px)/60))}
+  .tk-cols{display:grid;grid-template-columns:44ch 44ch;justify-content:space-between;align-items:start}
   .tk-e{display:none}
   .tk-g{display:inline}
 }
