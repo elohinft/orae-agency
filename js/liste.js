@@ -44,7 +44,7 @@
       var a = e.target.closest('a.tk-l'); if (!a) return;
       var id = a.getAttribute('href').split('id=')[1], src = images[id]; if (!src) return;
       var el = anime && id.indexOf('motion-') === 0 ? film : vue;
-      if (el === film) src = 'media/video/' + id + '-mini.mp4?v=2';
+      if (el === film) src = 'media/video/' + id + '-mini.mp4?v=3';
       if (actif !== el) { actif.remove(); actif = el; }
       if (el.getAttribute('src') !== src) { el.classList.remove('is-la'); el.src = src; } else el.classList.add('is-la');
       a.parentNode.appendChild(el);
