@@ -61,6 +61,8 @@
     "Édition · Numérique": "Editorial · Digital",
     "Desktop · 1440 px": "Desktop · 1440 px",
     "Festival": "Festival",
+    "Un chrysanthème en pixels, un titre tracé comme à la main, un jeu de textures et un texte japonais qui évoque la solitude.": "A pixel chrysanthemum, a hand-drawn style title, layered textures and a Japanese text evoking loneliness.",
+    "Trame en pixels": "Pixel screen",
     "Projet d’affiche pour un festival d’été fictif. Un lettrage 3D orange, joyeux et généreux.": "Poster for a fictional summer festival. Joyful, generous orange 3D lettering.",
     "Typographie expérimentale": "Experimental typography",
     "Game Over": "Game Over",

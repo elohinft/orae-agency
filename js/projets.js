@@ -1,6 +1,27 @@
 /* tous les projets, dans l’ordre d’affichage */
 window.PROJETS = [
   {
+    "id": "feel-lonely",
+    "g": "print",
+    "src": "media/portfolio/lonely-card.jpg",
+    "d": {
+      "title": "I feel lonely",
+      "type": "Affiche expérimentale",
+      "desc": "Un chrysanthème en pixels, un titre tracé comme à la main, un jeu de textures et un texte japonais qui évoque la solitude.",
+      "items": [
+        "Direction artistique",
+        "Trame en pixels",
+        "Lettrage"
+      ],
+      "format": "Print · Affiche",
+      "imgs": [
+        "media/portfolio/lonely-mockup.jpg",
+        "media/portfolio/lonely-affiche.jpg"
+      ]
+    },
+    "hd": "media/portfolio/lonely-mockup.jpg"
+  },
+  {
     "id": "ostal-book",
     "g": "print",
     "src": "media/portfolio/ostal-book-card.webp",
