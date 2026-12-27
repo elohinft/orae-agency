@@ -55,10 +55,10 @@ a { color: inherit; text-decoration: none; }
 .menu a:hover, .menu a:focus-visible { opacity: 1; padding-left: .35em; }
 .menu a[aria-current] { opacity: 1; }
 /* menu : fond sombre, rubriques en minuscules séparées par des filets de même largeur des deux côtés */
-.menu { background: #141616; color: #ededed; align-items: stretch; padding-bottom: calc(var(--foot) + 52px); }
-.menu a { text-transform: lowercase; border-top: 1px solid rgba(237, 237, 237, .35); padding: .42em 0 .46em; line-height: 1.1; }
+.menu { background: #141616; color: #ededed; }
+.menu a { text-transform: lowercase; border-top: 1px solid rgba(237, 237, 237, .35); width: 6em; padding: .1em 0 .14em; line-height: 1.05; }
 .menu a:last-child { border-bottom: 1px solid rgba(237, 237, 237, .35); }
-@media (max-width: 640px) { .menu { font-size: 9.4vw; padding-bottom: calc(var(--foot) + 80px); } .nav.is-open .lang { bottom: calc(var(--foot) + 4px); } }
+@media (max-width: 640px) { .menu { font-size: 9.4vw; padding-bottom: calc(var(--foot) + 24px); } }
 
 /* ---------- les « pages » ---------- */
 .page { position: fixed; inset: 0; overflow: hidden; visibility: hidden; transform: translateY(100%); }
@@ -344,11 +344,11 @@ a { color: inherit; text-decoration: none; }
 
 /* ---------- contact : version sombre, infos centrées ---------- */
 [data-id="me-contacter"] { background: #ededeb; }
-.ct { box-sizing: border-box; min-height: 100%; display: flex; flex-direction: column; justify-content: flex-end; padding: var(--nav) 8.4vw calc(var(--foot) + 3vh); color: var(--ink); font: 800 clamp(15px, min(3.1vw, 6vh), 56px)/1.28 Inter, system-ui, sans-serif; text-transform: uppercase; }
+.ct { box-sizing: border-box; min-height: 100%; display: flex; flex-direction: column; justify-content: flex-end; padding: var(--nav) var(--edge) 4px; color: var(--ink); font: 800 clamp(15px, min(3.1vw, 6vh), 56px)/1.28 Inter, system-ui, sans-serif; text-transform: uppercase; }
 .ct__l { display: flex; justify-content: space-between; gap: 1em; color: inherit; text-decoration: none; white-space: nowrap; margin: 0; }
 a.ct__l { transition: opacity .2s; }
 @media (hover: hover) { a.ct__l:hover { opacity: .45; } }
-@media (max-width: 700px) { .ct { padding-left: 6vw; padding-right: 6vw; font-size: 4.5vw; } }
+@media (max-width: 700px) { .ct { font-size: 4.8vw; } }
 
 /* ---------- mini pied de page ---------- */
 .ft { position: fixed; z-index: 22; left: 0; right: 0; bottom: 0; height: var(--foot); display: flex; align-items: center; justify-content: space-between; gap: 6px 24px; padding: 0 var(--edge); font-size: 12px; line-height: 1.2; color: var(--paper); transition: color .5s ease .45s; }

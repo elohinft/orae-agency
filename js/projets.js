@@ -7,7 +7,7 @@ window.PROJETS = [
     "d": {
       "title": "Book Design mobilier - Atelier Ostal",
       "type": "Édition · Magazine numérique · Book de designer mobilier",
-      "desc": "Le book d’un atelier de design de mobilier, pensé comme un magazine numérique à feuilleter, avec sa couverture et sa quatrième de couverture, et décliné en impression A4. Chrome, noyer, pierre et métal : une mise en page sobre où la matière et la lumière passent avant le texte.",
+      "desc": "Projet de book pour un atelier de design de mobilier. Un magazine sobre et éditorial, où la matière et la lumière passent avant le texte.",
       "items": [
         "Direction artistique",
         "Mise en page",
@@ -49,48 +49,13 @@ window.PROJETS = [
     "hd": "media/portfolio/ostal-book-pop.webp"
   },
   {
-    "id": "lueur-mockup",
-    "g": "id",
-    "src": "media/portfolio/lueur-ecran-logo-card.webp",
-    "d": {
-      "title": "Lueur",
-      "type": "Identité visuelle · Branding · Logo",
-      "desc": "Une identité douce et élégante pour une marque de bijoux : logotype en finesse, packaging épuré et enseigne qui prolonge l’univers de la marque.",
-      "items": [
-        "Identité visuelle",
-        "Branding",
-        "Logo"
-      ],
-      "tools": "Illustrator · Photoshop",
-      "format": "Branding · Logo",
-      "imgs": [
-        "media/portfolio/lueur-cg-1.webp",
-        "media/portfolio/lueur-cg-2.webp",
-        "media/portfolio/lueur-cg-3.webp",
-        "media/portfolio/lueur-cg-4.webp",
-        "media/portfolio/lueur-cg-5.webp",
-        "media/portfolio/lueur-cg-6.webp",
-        "media/portfolio/lueur-cg-7.webp",
-        "media/portfolio/lueur-cg-8.webp"
-      ],
-      "vignettes": "paysage",
-      "video": "media/video/lueur-collage.mp4",
-      "poster": "media/video/lueur-collage.jpg",
-      "intro": "media/video/lueur-mockup-macbook.mp4",
-      "uneLigne": true,
-      "introPoster": "media/video/lueur-mockup-macbook.jpg",
-      "introSeul": true
-    },
-    "hd": "media/portfolio/lueur-mockup-pop.webp"
-  },
-  {
     "id": "louis-book",
     "g": "print",
     "src": "media/portfolio/louis-book-card.webp",
     "d": {
       "title": "Book Gastronomique - Louis",
       "type": "Édition · Magazine numérique · Book de chef",
-      "desc": "Le book d’un chef cuisinier, pensé comme un magazine numérique à feuilleter et décliné en impression A4 : de grandes photographies de plats, des titres sobres et un rythme éditorial qui laisse respirer chaque assiette. À retrouver en version feuilletable dans les projets.",
+      "desc": "Projet de book pour un chef cuisinier. Éditorial et épuré, de grandes images qui laissent respirer chaque assiette.",
       "items": [
         "Direction artistique",
         "Mise en page",
@@ -136,7 +101,7 @@ window.PROJETS = [
     "d": {
       "title": "Reborn",
       "type": "Identité visuelle · Branding · Logo",
-      "desc": "Une identité pour Reborn, un studio de flacons de parfum sur mesure : un logotype aux courbes organiques et son monogramme, déclinés en gaufrage, tampon, cire, sachet translucide et visuels de bulles, avec le tracé de construction du logo.",
+      "desc": "Projet d’identité pour un studio de flacons de parfum sur mesure. Organique, délicat et sensoriel.",
       "items": [
         "Identité visuelle",
         "Branding",
@@ -163,7 +128,7 @@ window.PROJETS = [
     "d": {
       "title": "Obscura - Studio de photographie",
       "type": "Landing page · Studio de photographie",
-      "desc": "La refonte du site d’Obscura, un studio de photographie de portrait et de mode : une page d’accueil sobre où les séries défilent, un index filtrable (portrait, mode, éditorial, campagne, beauté), puis la série ouverte en grand avec ses vues. Présentée en version desktop et mobile, puis en situation.",
+      "desc": "Projet de refonte d’une landing page pour un studio de photographie. Sobre, minimaliste et éditorial.",
       "items": [
         "Direction artistique",
         "Maquette UI / UX",
@@ -186,7 +151,7 @@ window.PROJETS = [
     "d": {
       "title": "Drop",
       "type": "Identité visuelle · Branding · Logo",
-      "desc": "Une identité complète pour Drop, friperie streetwear et Y2K : un logotype chromé et étoilé, des écussons brodés, des tickets de caisse, de la papeterie, un packaging, des porte-clés et un brand book pour fixer l’univers.",
+      "desc": "Projet d’identité pour une friperie streetwear. Chromée, Y2K et pleine de caractère.",
       "items": [
         "Identité visuelle",
         "Branding",
@@ -213,7 +178,7 @@ window.PROJETS = [
     "d": {
       "title": "Lumina - Studio photo portrait et mode",
       "type": "Landing page · Studio photo portrait et mode",
-      "desc": "Une landing page pour Lumina, un studio photo tourné vers le portrait et la mode : un grand titre qui passe derrière un portrait, des séries en noir et blanc et en couleur, le déroulé d’une séance et un formulaire de demande de projet. Présentée en version desktop et mobile, puis en situation.",
+      "desc": "Projet de landing page pour un studio photo de portrait et de mode. Graphique, contrasté et éditorial.",
       "items": [
         "Direction artistique",
         "Maquette UI / UX",
@@ -236,7 +201,7 @@ window.PROJETS = [
     "d": {
       "title": "Breath",
       "type": "Affiche expérimentale",
-      "desc": "Une affiche expérimentale à l’ambiance calme : silhouette florale en filigrane, titre en lettrage graphique et damier en signature. Présentée à plat, puis en situation.",
+      "desc": "Projet d’affiche expérimentale. Calme, florale et graphique.",
       "items": [
         "Direction artistique",
         "Affiche",
@@ -258,7 +223,7 @@ window.PROJETS = [
     "d": {
       "title": "Alma - Studio de décoration d’intérieur",
       "type": "Landing page · Architecture d’intérieur et décoration",
-      "desc": "Une landing page pour Alma, un studio d’architecture et de décoration d’intérieur : un grand titre posé sur une image plein écran, des services présentés en liste, le déroulé d’un projet en six étapes et une page de contact sobre. Présentée en version desktop et mobile, puis en situation.",
+      "desc": "Projet de landing page pour un studio de décoration d’intérieur. Sobre, lumineux et apaisé.",
       "items": [
         "Direction artistique",
         "Maquette UI / UX",
@@ -281,7 +246,7 @@ window.PROJETS = [
     "d": {
       "title": "Compagnie Megaera",
       "type": "Identité visuelle · Compagnie de théâtre",
-      "desc": "Compagnie de théâtre montpelliéraine portée par Noémie Nicoloso, qui explore les violences sociales et intimes inscrites dans le corps des femmes. Le logo associe « Compagnie » en capitales à empattements à « Megaera » aux courbes liées, tracées d’un seul geste : la forme du M dessine un serpent, clin d’œil à l’animal qui représente Megaera. Le noir et le blanc laissent parler les photos, le rouge dit la féminité et la colère.",
+      "desc": "Projet d’identité pour une compagnie de théâtre montpelliéraine engagée. Un logo tracé comme un serpent, en noir, blanc et rouge.",
       "items": [
         "Identité visuelle",
         "Logo",
@@ -308,7 +273,7 @@ window.PROJETS = [
     "d": {
       "title": "Festival",
       "type": "Affiche expérimentale",
-      "desc": "Une affiche expérimentale pour un festival d’été fictif : un lettrage gonflé en 3D, orange vif, entouré d’informations pratiques organisées comme un programme.",
+      "desc": "Projet d’affiche pour un festival d’été fictif. Un lettrage 3D orange, joyeux et généreux.",
       "items": [
         "Direction artistique",
         "Typographie expérimentale",
@@ -329,7 +294,7 @@ window.PROJETS = [
     "d": {
       "title": "Game Over",
       "type": "Affiche expérimentale",
-      "desc": "Une affiche expérimentale au lettrage rouge déformé sur un fond vert-de-gris, photographiée en situation sur une grille métallique.",
+      "desc": "Projet d’affiche expérimentale. Lettrage déformé, rouge sur vert-de-gris.",
       "items": [
         "Direction artistique",
         "Affiche",
@@ -350,7 +315,7 @@ window.PROJETS = [
     "d": {
       "title": "Oxytocine",
       "type": "Affiche expérimentale",
-      "desc": "Une affiche expérimentale qui mêle un lettrage blanc distordu et une forme dégradée rouge et bleue sur fond noir, présentée en situation.",
+      "desc": "Projet d’affiche expérimentale. Lettrage distordu et dégradé vibrant sur fond noir.",
       "items": [
         "Direction artistique",
         "Affiche",
@@ -371,7 +336,7 @@ window.PROJETS = [
     "d": {
       "title": "Noir Expo",
       "type": "Affiche expérimentale · Exposition",
-      "desc": "Une affiche expérimentale pour Noir Expo, une exposition photo consacrée au noir et blanc : une recherche sur la façon dont le noir et blanc fait ressortir le sujet, la lumière et le grain. Présentée en situation, puis en version finale.",
+      "desc": "Projet d’affiche pour une exposition photo en noir et blanc. Grain, lumière et contraste.",
       "items": [
         "Direction artistique",
         "Affiche",
@@ -393,7 +358,7 @@ window.PROJETS = [
     "d": {
       "title": "Armanoïde",
       "type": "Affiche expérimentale · Hommage",
-      "desc": "Une affiche hommage à Armanoïde, le bras droit du héros et pirate de l’espace Cobra (Space Adventure) : un personnage métallique sur fond d’étoiles, un grand lettrage rouge et bleu, et du texte en filigrane.",
+      "desc": "Projet d’affiche hommage à Armanoïde, de la série Cobra. Rétro, métallique et spatial.",
       "items": [
         "Direction artistique",
         "Affiche",
@@ -414,7 +379,7 @@ window.PROJETS = [
     "d": {
       "title": "Book photographie - Camille",
       "type": "Édition · Magazine numérique · Book de photographe",
-      "desc": "Le book d’une photographe de mode et de portrait : douze pages pensées comme un livre, où les images respirent, les titres sont sobres et chaque série garde son rythme. Pensé comme un magazine numérique à feuilleter page par page, de la couverture à la page contact, il peut aussi être décliné en impression.",
+      "desc": "Projet de book pour une photographe de mode et de portrait. Sobre, aéré et éditorial.",
       "items": [
         "Direction artistique",
         "Mise en page",

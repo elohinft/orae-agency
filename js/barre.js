@@ -15,7 +15,7 @@
     + '@media (prefers-reduced-motion:reduce){.burger i{animation:none;width:100%}}'
     + '.retour{position:absolute;top:84px;left:28px;z-index:5;color:#141616;line-height:0;padding:6px;margin:-6px}.retour:hover{opacity:.4}'
     + '.barre:has(.burger[aria-expanded="true"]){background:#141616;color:#ededed}.panneau{position:fixed;inset:0;z-index:20;background:#141616;color:#ededed;display:flex;flex-direction:column;justify-content:flex-end;padding:84px 28px 72px;font:800 clamp(34px,7vw,56px)/1 Inter,system-ui,sans-serif;text-transform:lowercase;letter-spacing:-.03em}'
-    + '.panneau[hidden]{display:none}.panneau a{color:inherit;text-decoration:none;border-top:1px solid rgba(237,237,237,.35);padding:.42em 0 .46em;line-height:1.1}.panneau a:last-child{border-bottom:1px solid rgba(237,237,237,.35)}.panneau a:hover{opacity:.4}';
+    + '.panneau[hidden]{display:none}.panneau a{color:inherit;text-decoration:none;border-top:1px solid rgba(237,237,237,.35);width:6em;padding:.1em 0 .14em;line-height:1.05}.panneau a:last-child{border-bottom:1px solid rgba(237,237,237,.35)}.panneau a:hover{opacity:.4}';
   var s = document.createElement('style'); s.textContent = css; document.head.append(s);
   var tete = document.createElement('div');
   tete.innerHTML = '<header class="barre"><a class="logo" href="index.html" aria-label="ORAE, accueil"></a><button class="burger" type="button" aria-expanded="false" aria-controls="panneau" aria-label="Menu"><i></i><i></i><i></i></button></header>'
