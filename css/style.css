@@ -878,3 +878,8 @@ body.gal-mode .fiche:not(.is-legal) .fiche__intro ~ .ed { padding-top: 0; }
 .home .hero svg { display: none; }
 /* menu : la barre a une hauteur en pixels pleins, pour que les trois traits tombent net et aient la même épaisseur */
 .nav { height: round(var(--nav), 2px); }
+/* contact : sombre, avec le même grain que la page projets */
+[data-id="me-contacter"] { background: #1b1b1b url(../media/site/grain-ticket.webp?v=4) 0 0 / 512px 512px; }
+[data-id="me-contacter"] .ct { color: #e9e9e4; }
+.ft[data-page="me-contacter"] { color: #e9e9e4; }
+body:has(.nav.is-open) .ft[data-page="me-contacter"] { color: inherit; }
