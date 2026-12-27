@@ -840,3 +840,20 @@ body.gal-mode .fiche:not(.is-legal) .fiche__intro ~ .ed { padding-top: 0; }
 .pr__r s { animation: rouleau 6s cubic-bezier(.7, 0, .2, 1) calc(var(--r) * .09s) infinite; }
 @keyframes rouleau { 0% { transform: translateY(0); } 24%, 100% { transform: translateY(-9em); } }
 @media (prefers-reduced-motion: reduce) { .pr__r s { animation: none; } }
+
+/* accueil : fond toile gaufrée, texte rouge ; une petite mention justifiée au centre, le titre sur toute la largeur en bas */
+.home { --hero: #ee3b3b; background: #d3d3d3; color: var(--ink); }
+.home::after, .home .bg::before, .home .bg::after { display: none; }
+.home .bg { background: url("../media/site/hero-fond-2.jpg") center top / cover no-repeat; filter: none; }
+/* accueil : logo et menu rouges, pas de pied de page, le titre descend en bas */
+.nav.is-home:not(.is-open) { color: #ee3b3b; }
+.ft[data-page="accueil"] { display: none; }
+.home .hero { position: absolute; inset: 0; width: auto; margin: 0; display: block; }
+.home .hero__k { position: absolute; left: 50%; top: 50%; translate: -50% -50%; display: block; width: max-content; margin: 0; font: 600 clamp(13px, 1.15vw, 19px)/1.4 Inter, system-ui, sans-serif; text-transform: uppercase; color: var(--hero); }
+.home .hero__k > span { display: block; white-space: nowrap; text-align: justify; text-align-last: justify; }
+.home .hero svg { position: absolute; left: var(--edge); bottom: 2px; width: calc(100% - 2 * var(--edge)); height: auto; max-height: 45%; }
+.home .hero svg text { font-family: var(--text); font-weight: 800; letter-spacing: -8px; fill: var(--hero); stroke: none; }
+@media (max-width: 760px) {
+  .home .hero svg.hero__m { bottom: max(8px, env(safe-area-inset-bottom)); max-height: 40%; }
+  .home .hero svg.hero__m text { letter-spacing: -6px; }
+}

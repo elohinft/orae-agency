@@ -32,6 +32,32 @@
   var tk = document.createElement('div'); tk.className = 'tk'; tk.tabIndex = 0; tk.innerHTML = '<div class="tk-p">' + html + '</div>';
   pj.classList.add('has-tk'); pj.appendChild(tk);
 
+  /* au survol, une petite image du projet se pose au bout de sa ligne (souris seulement) */
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    var vue = document.createElement('img'); vue.className = 'tk-vue'; vue.alt = ''; vue.setAttribute('aria-hidden', 'true');
+    var images = {}; (window.PROJETS || []).forEach(function (p) { images[p.id] = p.src; });
+    /* aperçus choisis à la main pour certains projets */
+    ['megaera:megaera', 'reborn-mockup:reborn', 'drop-3d:drop', 'camille-book:book-photo', 'ostal-book:ostal', 'feel-lonely:lonely'].forEach(function (x) { var c = x.split(':'); images[c[0]] = 'media/apercu/' + c[1] + '.jpg'; });
+    /* motion design : l'aperçu est une petite vidéo en boucle, sans son */
+    var film = document.createElement('video'); film.className = 'tk-vue'; film.muted = film.loop = film.playsInline = true; film.setAttribute('aria-hidden', 'true');
+    var anime = !matchMedia('(prefers-reduced-motion: reduce)').matches, actif = vue;
+    var montrer = function (e) {
+      var a = e.target.closest('a.tk-l'); if (!a) return;
+      var id = a.getAttribute('href').split('id=')[1], src = images[id]; if (!src) return;
+      var el = anime && id.indexOf('motion-') === 0 ? film : vue;
+      if (el === film) src = 'media/video/' + id + '-mini.mp4?v=1';
+      if (actif !== el) { actif.remove(); actif = el; }
+      if (el.getAttribute('src') !== src) { el.classList.remove('is-la'); el.src = src; } else el.classList.add('is-la');
+      a.parentNode.appendChild(el);
+      if (el === film) film.play().catch(function () {});
+    };
+    var cacher = function (e) { var a = e.target.closest('a.tk-l'); if (a && !a.contains(e.relatedTarget)) actif.remove(); };
+    vue.onload = function () { vue.classList.add('is-la'); };
+    film.onloadeddata = function () { film.classList.add('is-la'); };
+    tk.addEventListener('mouseover', montrer); tk.addEventListener('mouseout', cacher);
+    tk.addEventListener('focusin', montrer); tk.addEventListener('focusout', cacher);
+  }
+
   /* les liens de la page Services (Édition, Logo…) amènent à la bonne rubrique */
   var vrai = pj.querySelector('.pj__fil');
   new MutationObserver(function () {

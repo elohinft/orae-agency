@@ -7,16 +7,16 @@
   var svg = document.querySelector('.hero .hero__d');
   function fit() {
     var d = document.querySelector('.hero__d'), mo = document.querySelector('.hero__m'), b;
-    if (d && (b = d.getBBox()) && b.width) d.setAttribute('viewBox', [b.x + 3, -195, b.width - 8, 203].join(' '));
+    if (d && (b = d.getBBox()) && b.width) d.setAttribute('viewBox', [b.x + 3, -160, b.width - 8, 205].join(' '));
     if (mo && mo.getBBox().width) {
       /* mobile : chaque ligne est mise à l'échelle pour remplir toute la largeur, les lignes s'empilent en bas */
       var W = 1000, y = 0, ls = [].slice.call(mo.querySelectorAll('text'));
       ls.forEach(function (t) { t.style.fontSize = '200px'; t.style.strokeWidth = '7px'; t.removeAttribute('transform'); t.setAttribute('x', 0); });
       ls.forEach(function (t, i) {
         var w = t.getComputedTextLength() || 1, k = (W - 8) / w, fs = 200 * k, cap = fs * .72;
-        t.style.fontSize = fs + 'px'; t.style.strokeWidth = (7 * k) + 'px'; t.setAttribute('x', W / 2); if (i) y += 36 + (/[ÀÂÉÈÊÎÔÙÛ]/.test(t.textContent) ? fs * .17 : 0); y += cap; t.setAttribute('y', y);
+        t.style.fontSize = fs + 'px'; t.style.strokeWidth = (7 * k) + 'px'; t.setAttribute('x', W / 2); if (i) y += 36 + (/[gjpqy]/.test(ls[i - 1].textContent) ? parseFloat(ls[i - 1].style.fontSize) * .2 : 0); y += cap; t.setAttribute('y', y);
       });
-      mo.setAttribute('viewBox', [0, -2, W, y + 4].join(' '));
+      mo.setAttribute('viewBox', [0, -2, W, y + 4 + parseFloat(ls[ls.length - 1].style.fontSize) * .24].join(' '));
     }
     if (onde) onde();
   }
@@ -427,7 +427,7 @@
     } else to.classList.add('is-on');
     cur = n; if (ids[n] === 'mes-projets' && !ticket()) amorcer();
     to.querySelector('.scroll') && (to.querySelector('.scroll').scrollTop = 0);
-    nav.classList.toggle('is-dark', n !== 0 && ids[n] !== 'mes-projets');   /* logo et MENU clairs sur les fonds sombres */ document.querySelector('.ft').dataset.page = ids[n]; nav.classList.toggle('is-services', ids[n] === 'mes-services');
+    nav.classList.toggle('is-dark', ids[n] !== 'mes-projets'); nav.classList.toggle('is-home', n === 0);   /* logo et MENU clairs sur les fonds sombres */ document.querySelector('.ft').dataset.page = ids[n]; nav.classList.toggle('is-services', ids[n] === 'mes-services');
     [].forEach.call(document.querySelectorAll('.menu a'), function (a) { if (a.hash === '#' + ids[n]) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     if (ids[n] === 'mes-projets' && !ticket()) { montrer(actif || grid.querySelector('.pj__c:not([hidden])')); } else apStop();
     if (n === 1) play(from ? 800 : 300); else reset();

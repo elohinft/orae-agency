@@ -35,3 +35,8 @@ body:has(.nav.is-open) .ft[data-page="mes-projets"]{color:inherit}
 
 /* projet en cours : la ligne n'est pas cliquable et ne réagit pas au survol */
 .tk .tk-l.tk-off, .tk .tk-l.tk-off:hover { cursor: default; pointer-events: none; text-decoration: none; }
+
+/* aperçu au survol : posé sur les points, juste avant « VOIR » */
+.tk li{position:relative}
+.tk-vue{position:absolute;right:6ch;top:50%;translate:0 -50%;width:auto;height:auto;max-width:150px;max-height:118px;pointer-events:none;z-index:2;opacity:0;scale:.94;transition:opacity .18s,scale .18s}
+.tk-vue.is-la{opacity:1;scale:1}
