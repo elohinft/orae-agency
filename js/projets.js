@@ -421,38 +421,38 @@ window.PROJETS = [
   {
     "id": "motion-logo",
     "g": "motion",
-    "src": "media/video/motion-logo.jpg",
+    "src": "media/video/motion-logo.jpg?v=3",
     "d": {
       "title": "Logo en pixels",
       "type": "Motion design · Projet personnel",
       "desc": "Projet personnel. Le logo ORAE se recompose en pixels, en musique.",
-      "motion": "media/video/motion-logo.mp4?v=2",
+      "motion": "media/video/motion-logo.mp4?v=3",
       "son": true,
-      "poster": "media/video/motion-logo.jpg?v=2"
+      "poster": "media/video/motion-logo.jpg?v=3"
     }
   },
   {
     "id": "motion-fond",
     "g": "motion",
-    "src": "media/video/motion-fond.jpg",
+    "src": "media/video/motion-fond.jpg?v=3",
     "d": {
       "title": "Collage animé",
       "type": "Motion design · Projet personnel",
       "desc": "Projet personnel. Mes projets en collage animé, pensé comme fond de page d’accueil.",
-      "motion": "media/video/motion-fond.mp4?v=2",
-      "poster": "media/video/motion-fond.jpg?v=2"
+      "motion": "media/video/motion-fond.mp4?v=3",
+      "poster": "media/video/motion-fond.jpg?v=3"
     }
   },
   {
     "id": "motion-guepard",
     "g": "motion",
-    "src": "media/video/motion-guepard.jpg",
+    "src": "media/video/motion-guepard.jpg?v=3",
     "d": {
       "title": "Course en ASCII",
       "type": "Motion design · Projet expérimental",
       "desc": "Projet expérimental. La course d’un guépard redessinée uniquement en pixels et en caractères, en art ASCII.",
-      "motion": "media/video/motion-guepard.mp4",
-      "poster": "media/video/motion-guepard.jpg",
+      "motion": "media/video/motion-guepard.mp4?v=3",
+      "poster": "media/video/motion-guepard.jpg?v=3",
       "paysage": true
     }
   }
