@@ -24,3 +24,8 @@
   .menu__c p { margin-bottom: 18px; }
   .menu__i { margin-top: 18px; }
 }
+/* les coordonnées dans le coin en bas à droite, alignées sur la marge du menu burger */
+.menu { padding-bottom: var(--edge, 28px); }
+.menu__c { width: auto; margin-left: auto; text-align: right; }
+.menu__i { justify-content: flex-end; }
+@media (max-width: 700px) { .menu__c { align-self: flex-end; } }

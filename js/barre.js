@@ -15,7 +15,7 @@
     + '@media (prefers-reduced-motion:reduce){.burger i{animation:none;width:100%}}'
     + '.retour{position:absolute;top:84px;left:28px;z-index:5;color:#141616;line-height:0;padding:6px;margin:-6px}.retour:hover{opacity:.4}'
     + '.barre:has(.burger[aria-expanded="true"]){background:#1c1b18;color:#ecebdf}.menu[hidden]{display:none}.menu{z-index:20}';
-  var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'css/menu.css?v=2'; document.head.append(l);
+  var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'css/menu.css?v=3'; document.head.append(l);
   var s = document.createElement('style'); s.textContent = css; document.head.append(s);
   var tete = document.createElement('div');
   tete.innerHTML = '<header class="barre"><a class="logo" href="index.html" aria-label="ORAE, accueil"></a><button class="burger" type="button" aria-expanded="false" aria-controls="panneau" aria-label="Menu"><i></i><i></i><i></i></button></header>'
