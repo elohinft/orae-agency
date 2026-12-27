@@ -21,7 +21,9 @@
     if (k === 0 || k === 3) html += '<div>';   /* deux colonnes de neuf lignes */
     html += '<h3 data-g="' + r[1] + '">' + r[0] + '</h3><ul>' + r[2].map(function (p) {
       var debut = deux(++n) + ' ' + p[1] + ' ';
-      return '<li><a class="tk-l" href="projet.html?id=' + p[0] + '">' + debut + '<i aria-hidden="true">' + rep('.', L - debut.length - 5) + '</i> VOIR</a></li>';
+      var etat = p[0] === 'megaera-site' ? 'EN COURS' : 'VOIR';   /* site pas encore fait */
+      var ligne = debut + '<i aria-hidden="true">' + rep('.', L - debut.length - etat.length - 1) + '</i> ' + etat;
+      return '<li>' + (etat === 'VOIR' ? '<a class="tk-l" href="projet.html?id=' + p[0] + '">' + ligne + '</a>' : '<span class="tk-l tk-off">' + ligne + '</span>') + '</li>';
     }).join('') + '</ul>';
     if (k === 2 || k === R.length - 1) html += '</div>';
   });

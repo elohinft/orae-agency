@@ -30,3 +30,6 @@
 .nav:not(.is-open)~* .ft[data-page="mes-projets"],.ft[data-page="mes-projets"]{color:#e9e9e4}
 body:has(.nav.is-open) .ft[data-page="mes-projets"]{color:inherit}
 @media (min-width:900px){.tk h3{margin:1.6em 0 1em}.tk-h+.tk-f{margin-top:1em}.tk-trait{margin-top:1.6em!important;margin-bottom:1em!important}}
+
+/* projet en cours : la ligne n'est pas cliquable et ne réagit pas au survol */
+.tk .tk-l.tk-off, .tk .tk-l.tk-off:hover { cursor: default; pointer-events: none; text-decoration: none; }
