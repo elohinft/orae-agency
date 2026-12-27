@@ -139,7 +139,7 @@
   var amorce = false;
   function amorcer() { if (amorce) return; amorce = true; montrer(grid.firstElementChild); }
   /* la liste des projets est un ticket en texte : inutile de charger les images de l'ancienne grille, cachée */
-  function ticket() { return !!document.querySelector('.pj.has-tk'); }
+  function ticket() { return !!document.querySelector('.pj[data-ticket]'); }
   function apresAccueil(fn) {
     var fait = false; function go() { if (fait) return; fait = true; setTimeout(fn, 800); }
     if (window.collagePret) go(); else window.addEventListener('collage-pret', go, { once: true });

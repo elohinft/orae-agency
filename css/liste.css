@@ -1,3 +1,5 @@
+/* dès le premier affichage : l’ancienne grille reste cachée, ses images ne se chargent pas */
+.pj[data-ticket]>.pj__corps{display:none!important}
 /* Page Projets : le ticket */
 .pj.has-tk>.pj__fil,.pj.has-tk>.pj__corps,.pj.has-tk>.gal,.pj.has-tk>.galm{display:none!important}
 [data-id="mes-projets"]{background:#1b1b1b url(../media/site/grain-ticket.webp?v=4) 0 0/512px 512px!important}
