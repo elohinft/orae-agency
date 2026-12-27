@@ -9,14 +9,12 @@
     var d = document.querySelector('.hero__d'), mo = document.querySelector('.hero__m'), b;
     if (d && (b = d.getBBox()) && b.width) d.setAttribute('viewBox', [b.x + 3, -160, b.width - 8, 205].join(' '));
     if (mo && mo.getBBox().width) {
-      /* mobile : chaque ligne est mise à l'échelle pour remplir toute la largeur, les lignes s'empilent en bas */
-      var W = 1000, y = 0, ls = [].slice.call(mo.querySelectorAll('text'));
-      ls.forEach(function (t) { t.style.fontSize = '200px'; t.style.strokeWidth = '7px'; t.removeAttribute('transform'); t.setAttribute('x', 0); });
-      ls.forEach(function (t, i) {
-        var w = t.getComputedTextLength() || 1, k = (W - 8) / w, fs = 200 * k, cap = fs * .72;
-        t.style.fontSize = fs + 'px'; t.style.strokeWidth = (7 * k) + 'px'; t.setAttribute('x', W / 2); if (i) y += 36 + (/[gjpqy]/.test(ls[i - 1].textContent) ? parseFloat(ls[i - 1].style.fontSize) * .2 : 0); y += cap; t.setAttribute('y', y);
-      });
-      mo.setAttribute('viewBox', [0, -2, W, y + 4 + parseFloat(ls[ls.length - 1].style.fontSize) * .24].join(' '));
+      /* mobile : trois lignes centrées, même corps ; la plus longue occupe 90 % de la largeur */
+      var W = 1000, ls = [].slice.call(mo.querySelectorAll('text'));
+      ls.forEach(function (t) { t.style.fontSize = '200px'; t.style.strokeWidth = '7px'; t.removeAttribute('transform'); t.setAttribute('x', W / 2); });
+      var k = W * .9 / Math.max.apply(null, ls.map(function (t) { return t.getComputedTextLength() || 1; })), fs = 200 * k, y = fs * .76;
+      ls.forEach(function (t, i) { t.style.fontSize = fs + 'px'; t.style.strokeWidth = (7 * k) + 'px'; t.setAttribute('y', y + i * fs * .93); });
+      mo.setAttribute('viewBox', [0, -2, W, y + (ls.length - 1) * fs * .93 + fs * .24].join(' '));
     }
     if (onde) onde();
   }

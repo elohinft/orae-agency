@@ -36,8 +36,7 @@
   if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     var vue = document.createElement('img'); vue.className = 'tk-vue'; vue.alt = ''; vue.setAttribute('aria-hidden', 'true');
     var images = {}; (window.PROJETS || []).forEach(function (p) { images[p.id] = p.src; });
-    /* aperçus choisis à la main pour certains projets */
-    ['megaera:megaera', 'reborn-mockup:reborn', 'drop-3d:drop', 'camille-book:book-photo', 'ostal-book:ostal', 'feel-lonely:lonely'].forEach(function (x) { var c = x.split(':'); images[c[0]] = 'media/apercu/' + c[1] + '.jpg'; });
+    Object.assign(images, window.APERCUS || {});
     /* motion design : l'aperçu est une petite vidéo en boucle, sans son */
     var film = document.createElement('video'); film.className = 'tk-vue'; film.muted = film.loop = film.playsInline = true; film.setAttribute('aria-hidden', 'true');
     var anime = !matchMedia('(prefers-reduced-motion: reduce)').matches, actif = vue;
@@ -45,7 +44,7 @@
       var a = e.target.closest('a.tk-l'); if (!a) return;
       var id = a.getAttribute('href').split('id=')[1], src = images[id]; if (!src) return;
       var el = anime && id.indexOf('motion-') === 0 ? film : vue;
-      if (el === film) src = 'media/video/' + id + '-mini.mp4?v=1';
+      if (el === film) src = 'media/video/' + id + '-mini.mp4?v=2';
       if (actif !== el) { actif.remove(); actif = el; }
       if (el.getAttribute('src') !== src) { el.classList.remove('is-la'); el.src = src; } else el.classList.add('is-la');
       a.parentNode.appendChild(el);
