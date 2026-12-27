@@ -356,8 +356,8 @@ a.ct__l { transition: opacity .2s; }
 .ft button { border: 0; background: none; color: inherit; font: inherit; padding: 0; cursor: pointer; }
 .ft a:hover, .ft button:hover { text-decoration: underline; text-underline-offset: 3px; }
 .ft[data-page="qui-suis-je"], .ft[data-page="mes-projets"], .ft[data-page="me-contacter"] { color: var(--ink); }
-/* sur ces deux pages les coordonnées sont déjà dans le contenu */
-.ft[data-page="qui-suis-je"] div:last-child, .ft[data-page="me-contacter"] div:last-child { display: none; }
+/* sur la page contact les coordonnées sont déjà en grand dans le contenu */
+.ft[data-page="me-contacter"] div:last-child { display: none; }
 .ft[data-page="mes-services"] { color: var(--ink); }
 .menu.is-open ~ .ft { color: #ededed; transition: none; }
 .menu.is-open ~ .ft div:last-child { display: flex; }
@@ -805,13 +805,18 @@ body.gal-mode .fiche:not(.is-legal) .fiche__intro ~ .ed { padding-top: 0; }
 .hero__d { width: 86%; }
 @media (max-width: 760px) { .hero svg.hero__m { width: 100%; } .hero { align-items: flex-end; inset: var(--nav) var(--edge) 84px; } .hero__m text { text-anchor: middle; } }
 @media (max-width: 760px) { .ft { padding-bottom: 12px; font-size: 10.5px; gap: 12px; } .ft div { gap: 5px; } .ft div:last-child { align-items: flex-end; } .hero { bottom: 78px; } }
-/* petites mentions au-dessus du grand titre */
-.hero { flex-direction: column; align-items: stretch; justify-content: flex-end; }
-.hero__k { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 16px; margin-bottom: clamp(10px, 1.2vw, 18px); font: 600 clamp(10px, .95vw, 14px)/1.3 var(--text); letter-spacing: .14em; text-transform: uppercase; color: #EAEAEA; }
-/* mobile : une seule mention, étirée sur la largeur de « STUDIO DE » */
-.hero svg.hero__km { display: none; }
+/* accueil : un bloc centré, petites mentions au-dessus, titre sur une ligne, métiers en dessous */
+.hero { flex-direction: column; align-items: stretch; justify-content: center; width: min(calc(100% - 2 * var(--edge)), max(56vw, 620px)); margin: 0 auto; }
+.hero__k, .hero__s { display: flex; justify-content: space-between; font: 500 clamp(11px, 1.05vw, 17px)/1.3 "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace; color: #EAEAEA; }
+.hero__k > span > span { display: block; }
+.hero__k > span:last-child { text-align: left; }
+.hero__s { text-transform: uppercase; gap: 8px; white-space: nowrap; }
+.hero__k { margin-bottom: clamp(18px, 2.6vw, 40px); }
+.hero__s { margin-top: clamp(20px, 2.8vw, 44px); }
+.hero svg.hero__d { width: 100%; height: auto; }
+.hero svg text { font-family: var(--text); font-weight: 700; letter-spacing: -3px; word-spacing: 0; stroke: none; }
 @media (max-width: 760px) {
-  .hero__k { display: none; }
-  .hero svg.hero__km { display: block; margin-bottom: 8px; }
-  .hero .hero__km text { font: 600 48px var(--text); letter-spacing: 0; word-spacing: 0; stroke: none; text-anchor: start; }
+  .hero { width: auto; margin: 0; }
+  .hero svg.hero__m { height: auto; }
+  .hero__s { font-size: 11px; }
 }

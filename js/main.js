@@ -7,7 +7,7 @@
   var svg = document.querySelector('.hero .hero__d');
   function fit() {
     var d = document.querySelector('.hero__d'), mo = document.querySelector('.hero__m'), b;
-    if (d && (b = d.getBBox()) && b.width) d.setAttribute('viewBox', [b.x + 3, -150, b.width - 8, 158].join(' '));
+    if (d && (b = d.getBBox()) && b.width) d.setAttribute('viewBox', [b.x + 3, -195, b.width - 8, 203].join(' '));
     if (mo && mo.getBBox().width) {
       /* mobile : chaque ligne est mise à l'échelle pour remplir toute la largeur, les lignes s'empilent en bas */
       var W = 1000, y = 0, ls = [].slice.call(mo.querySelectorAll('text'));
