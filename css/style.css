@@ -351,13 +351,11 @@ a.ct__l { transition: opacity .2s; }
 @media (max-width: 700px) { .ct { font-size: 4.8vw; } }
 
 /* ---------- mini pied de page ---------- */
-.ft { position: fixed; z-index: 22; left: 0; right: 0; bottom: 0; height: var(--foot); display: flex; align-items: center; justify-content: space-between; gap: 6px 24px; padding: 0 var(--edge); font-size: 12px; line-height: 1.2; color: var(--paper); transition: color .5s ease .45s; }
+.ft { position: fixed; z-index: 22; left: 0; right: 0; bottom: 0; height: var(--foot); display: flex; align-items: center; justify-content: space-between; gap: 6px 24px; padding: 0 var(--edge); font-size: 12px; line-height: 1.2; color: var(--paper);  }
 .ft div { display: flex; flex-wrap: wrap; gap: 4px clamp(12px, 2vw, 28px); }
 .ft button { border: 0; background: none; color: inherit; font: inherit; padding: 0; cursor: pointer; }
 .ft a:hover, .ft button:hover { text-decoration: underline; text-underline-offset: 3px; }
 .ft[data-page="qui-suis-je"], .ft[data-page="mes-projets"], .ft[data-page="me-contacter"] { color: var(--ink); }
-/* sur la page contact les coordonnées sont déjà en grand dans le contenu */
-.ft[data-page="me-contacter"] div:last-child { display: none; }
 .ft[data-page="mes-services"] { color: var(--ink); }
 .menu.is-open ~ .ft { color: #ededed; transition: none; }
 .menu.is-open ~ .ft div:last-child { display: flex; }
