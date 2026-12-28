@@ -425,7 +425,11 @@
     } else to.classList.add('is-on');
     cur = n; if (ids[n] === 'mes-projets' && !ticket()) amorcer();
     to.querySelector('.scroll') && (to.querySelector('.scroll').scrollTop = 0);
+    // en quittant l'accueil (ou à l'arrivée), la couleur change d'un coup : aucun fondu depuis la teinte du hero
+    var net = !from || from === pages[0];
+    if (net) nav.style.transition = 'none';
     nav.classList.toggle('is-dark', ids[n] !== 'mes-projets' && ids[n] !== 'me-contacter'); nav.classList.toggle('is-home', n === 0);   /* logo et MENU clairs sur les fonds sombres */ document.querySelector('.ft').dataset.page = ids[n]; nav.classList.toggle('is-services', ids[n] === 'mes-services');
+    if (net) { nav.offsetHeight; nav.style.transition = ''; }
     [].forEach.call(document.querySelectorAll('.menu a'), function (a) { if (a.hash === '#' + ids[n]) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     if (ids[n] === 'mes-projets' && !ticket()) { montrer(actif || grid.querySelector('.pj__c:not([hidden])')); } else apStop();
     if (n === 1) play(from ? 800 : 300); else reset();
