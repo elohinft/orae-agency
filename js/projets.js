@@ -392,8 +392,10 @@ window.PROJETS = [
       ],
       "tools": "Illustrator · Photoshop",
       "format": "Print · Affiche",
+      "duo": true,
       "imgs": [
-        "media/portfolio/cobra-pop.webp"
+        "media/portfolio/cobra-pop.webp",
+        "media/portfolio/cobra-mur.webp"
       ]
     },
     "hd": "media/portfolio/cobra-pop.webp"

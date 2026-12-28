@@ -77,6 +77,19 @@ body.vit .type { display: none; }
   body.vit .texte { margin-top: 32px; padding: 0; text-align: left; }
   body.vit .texte > * { max-width: none; }
 }
+/* affiches : deux visuels côte à côte, le texte centré dessous */
+body.duo, body.duo .barre { background: #fff; }
+body.duo main { display: flex; flex-direction: column; align-items: center; padding: 120px 28px 8vh; }
+.paire { display: flex; justify-content: center; gap: 24px; width: 100%; }
+.paire img { display: block; height: min(72svh, 58vw); width: auto; max-width: calc(50% - 12px); object-fit: contain; }
+body.duo .texte { order: 2; margin: 40px auto 0; max-width: 34em; }
+body.duo h1 { text-transform: none; font-size: 16px; margin-bottom: 14px; }
+body.duo .type { display: none; }
+@media (max-width: 700px) {
+  body.duo main { padding: 150px 28px 8vh; }
+  .paire { flex-direction: column; gap: 12px; }
+  .paire img { width: 100%; max-width: none; height: auto; }
+}
 </style>
 </head>
 <body>
@@ -85,7 +98,7 @@ body.vit .type { display: none; }
   <div class="vues"></div>
 </main>
 <script src="js/barre.js?v=20261229z3"></script>
-<script src="js/projets.js?v=20261229w8"></script>
+<script src="js/projets.js?v=20261229w9"></script>
 <script>
 const id = new URLSearchParams(location.search).get('id');
 const projet = PROJETS.find(p => p.id === id) || PROJETS[0], d = projet.d;
@@ -130,6 +143,10 @@ if (d.browser) {
     const nom = () => { s.textContent = v.muted ? 'Activer le son' : 'Couper le son'; };
     s.onclick = () => { v.muted = !v.muted; if (!v.muted) v.play(); nom(); }; nom(); v.after(s);
   }
+} else if (d.duo) {
+  document.body.classList.add('duo');
+  $('.vues').className = 'paire';
+  d.imgs.forEach((src, i) => { const e = new Image(); e.src = src; e.alt = d.title + ', visuel ' + (i + 1); $('.paire').append(e); });
 } else if (d.vitrine) {
   vitrine(d.imgs);
 } else if (d.flip) {
