@@ -53,6 +53,30 @@ body { overflow-x: hidden; }
 .doubles .rang > div { flex: 1 1 0; min-width: 0; }
 .doubles img { display: block; width: 100%; height: auto; min-width: 0; }
 @media (max-width: 700px) { .doubles, .doubles .rang { gap: 8px; } .doubles .rang { flex-direction: column; } }
+/* vitrine : une grande image, les vignettes à côté (dessous sur téléphone), le texte à droite */
+body.vit, body.vit .barre { background: #fff; }
+body.vit main { display: flex; align-items: center; min-height: 100svh; padding: 96px 0 48px 11vw; }
+body.vit .texte { order: 2; flex: 1; min-width: 0; max-width: none; margin: 0; padding: 0 28px; text-align: justify; }
+body.vit .texte > * { max-width: 340px; margin-left: auto; margin-right: auto; }
+body.vit h1 { text-transform: none; font-size: 16px; margin-bottom: 14px; }
+body.vit .desc { line-height: 1.75; }
+body.vit .type { display: none; }
+.vitrine { --h: min(78svh, 50vw); display: flex; gap: 27px; height: var(--h); }
+.vitrine .grande { flex: none; width: calc(var(--h) * .75); height: 100%; }
+.vitrine img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.vignettes { display: flex; flex-direction: column; flex: none; gap: calc(var(--h) * .03); width: calc(var(--h) * .1408); height: 100%; }
+.vignettes button { flex: 1 1 0; min-height: 0; width: 100%; border: 0; padding: 0; background: none; cursor: pointer; }
+.vignettes button:hover { opacity: .8; }
+@media (max-width: 700px) {
+  body.vit main { display: flex; flex-direction: column; align-items: stretch; padding: 150px 28px 8vh; }
+  .vitrine { order: 1; }
+  .vitrine { display: block; height: auto; }
+  .vitrine .grande { width: 100%; height: auto; aspect-ratio: .75; }
+  .vignettes { flex-direction: row; gap: 8px; width: auto; height: auto; margin-top: 10px; }
+  .vignettes button { min-width: 0; aspect-ratio: .8; }
+  body.vit .texte { margin-top: 32px; padding: 0; text-align: left; }
+  body.vit .texte > * { max-width: none; }
+}
 </style>
 </head>
 <body>
@@ -61,7 +85,7 @@ body { overflow-x: hidden; }
   <div class="vues"></div>
 </main>
 <script src="js/barre.js?v=20261229z3"></script>
-<script src="js/projets.js?v=20261229w7"></script>
+<script src="js/projets.js?v=20261229w8"></script>
 <script>
 const id = new URLSearchParams(location.search).get('id');
 const projet = PROJETS.find(p => p.id === id) || PROJETS[0], d = projet.d;
@@ -106,6 +130,8 @@ if (d.browser) {
     const nom = () => { s.textContent = v.muted ? 'Activer le son' : 'Couper le son'; };
     s.onclick = () => { v.muted = !v.muted; if (!v.muted) v.play(); nom(); }; nom(); v.after(s);
   }
+} else if (d.vitrine) {
+  vitrine(d.imgs);
 } else if (d.flip) {
   book(d.flip.pages);
 } else if (d.book) {
@@ -116,6 +142,24 @@ if (d.browser) {
   if (!medias.length) medias = [projet.src];
   if (d.soon) medias = [];  // projet pas encore fait : le texte seul
   vues = medias.map(src => [src, 0, .5]);
+}
+/* une vignette cliquée prend la place de la grande image, qui prend la sienne */
+function vitrine(srcs) {
+  document.body.classList.add('vit');
+  const v = $('.vues'); v.className = 'vitrine';
+  const image = src => { const e = new Image(); e.alt = d.title + ', visuel ' + (srcs.indexOf(src) + 1); poser(e, src); return e; };
+  function poser(e, src) { e.src = src; e.dataset.src = src; e.style.objectPosition = (d.cadrage || {})[src] || 'center'; }
+  const grande = document.createElement('figure'); grande.className = 'grande'; grande.append(image(srcs[0]));
+  const rang = document.createElement('div'); rang.className = 'vignettes';
+  srcs.slice(1).forEach(src => {
+    const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Agrandir ce visuel'); b.append(image(src));
+    b.onclick = () => {
+      const g = grande.firstChild, p = b.firstChild, a = g.dataset.src, n = p.dataset.src, alt = g.alt;
+      g.alt = p.alt; p.alt = alt; poser(g, n); poser(p, a);
+    };
+    rang.append(b);
+  });
+  v.append(grande, rang);
 }
 function book(P, large) {
   const N = large ? P.length - 1 : P.length / 2, img = (i, classe) => { const e = new Image(); e.src = P[i]; e.alt = d.title + ', page ' + (i + 1); e.draggable = false; if (i > 3) e.loading = 'lazy'; return e; };

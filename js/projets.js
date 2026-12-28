@@ -122,7 +122,7 @@ window.PROJETS = [
     "d": {
       "title": "Reborn",
       "type": "Identité visuelle · Branding · Logo",
-      "desc": "Projet d’identité pour un studio de flacons de parfum sur mesure. Organique, délicat et sensoriel.",
+      "desc": "Identité pour Reborn, créatrice de flacons sur mesure. La marque souhaitait une typographie unique et inattendue, avec un emblème reconnaissable : des lettres organiques, presque liquides, et un symbole symétrique qui se décline du cachet de cire au packaging.",
       "items": [
         "Identité visuelle",
         "Branding",
@@ -131,13 +131,15 @@ window.PROJETS = [
       "tools": "Figma · Illustrator",
       "format": "Branding · Logo",
       "grille": true,
+      "vitrine": true,
+      "cadrage": { "media/portfolio/reborn-new-2.webp": "right" },
       "imgs": [
-        "media/portfolio/reborn-new-1.webp",
-        "media/portfolio/reborn-new-2.webp",
-        "media/portfolio/reborn-new-3.webp",
+        "media/portfolio/reborn-new-6.webp",
         "media/portfolio/reborn-new-4.webp",
-        "media/portfolio/reborn-new-5.webp",
-        "media/portfolio/reborn-new-6.webp"
+        "media/portfolio/reborn-new-3.webp",
+        "media/portfolio/reborn-new-2.webp",
+        "media/portfolio/reborn-new-1.webp",
+        "media/portfolio/reborn-new-5.webp"
       ]
     },
     "hd": "media/portfolio/reborn-new-1.webp"
@@ -172,7 +174,7 @@ window.PROJETS = [
     "d": {
       "title": "Drop",
       "type": "Identité visuelle · Branding · Logo",
-      "desc": "Projet d’identité pour une friperie streetwear. Chromée, Y2K et pleine de caractère.",
+      "desc": "Identité pour Drop, friperie streetwear qui produit aussi sa propre marque de vêtements. Un logo Y2K, jeune et dynamique, bien dans l’air du temps, qui se décline des écussons au porte-clés.",
       "items": [
         "Identité visuelle",
         "Branding",
@@ -181,12 +183,13 @@ window.PROJETS = [
       "tools": "Illustrator · Photoshop",
       "format": "Branding · Logo",
       "grille": true,
+      "vitrine": true,
       "imgs": [
+        "media/portfolio/drop-new-7.webp",
         "media/portfolio/drop-new-1.webp",
-        "media/portfolio/drop-new-2.webp",
-        "media/portfolio/drop-new-3.webp",
-        "media/portfolio/drop-new-4.webp",
         "media/portfolio/drop-new-5.webp",
+        "media/portfolio/drop-new-2.webp",
+        "media/portfolio/drop-new-4.webp",
         "media/portfolio/drop-new-6.webp"
       ]
     },
@@ -267,7 +270,7 @@ window.PROJETS = [
     "d": {
       "title": "Compagnie Megaera",
       "type": "Identité visuelle · Compagnie de théâtre",
-      "desc": "Projet d’identité pour une compagnie de théâtre montpelliéraine engagée. Un logo tracé comme un serpent, en noir, blanc et rouge.",
+      "desc": "Identité pour la Compagnie Megaera, compagnie de théâtre montpelliéraine engagée. Un logotype dessiné comme un serpent et un monogramme reconnaissable, déclinés en noir, blanc et rouge, du carton imprimé au textile.",
       "items": [
         "Identité visuelle",
         "Logo",
@@ -277,12 +280,14 @@ window.PROJETS = [
       "tools": "Illustrator · Figma",
       "format": "Logo · Charte graphique · Réseaux sociaux",
       "grille": true,
+      "vitrine": true,
       "imgs": [
+        "media/portfolio/megaera-new-6.webp",
         "media/portfolio/megaera-new-1.webp",
         "media/portfolio/megaera-new-2.webp",
-        "media/portfolio/megaera-new-6.webp",
         "media/portfolio/megaera-new-5.webp",
-        "media/portfolio/megaera-new-3.webp"
+        "media/portfolio/megaera-new-3.webp",
+        "media/portfolio/megaera-new-7.webp"
       ]
     },
     "hd": "media/portfolio/megaera-new-1.webp"

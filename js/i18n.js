@@ -1,7 +1,7 @@
 /* français / anglais : on remplace les textes visibles, le français reste la version d'origine */
 (function () {
   var EN = {
-    "Projet d’identité pour une compagnie de théâtre montpelliéraine engagée. Un logo tracé comme un serpent, en noir, blanc et rouge.": "Identity for a committed theatre company from Montpellier. A logo drawn like a snake, in black, white and red.",
+    "Identité pour la Compagnie Megaera, compagnie de théâtre montpelliéraine engagée. Un logotype dessiné comme un serpent et un monogramme reconnaissable, déclinés en noir, blanc et rouge, du carton imprimé au textile.": "Identity for Compagnie Megaera, a committed theatre company from Montpellier. A logotype drawn like a snake and a recognisable monogram, in black, white and red, from printed card to textile.",
     "Charte graphique": "Brand guidelines",
     "Supports de communication": "Communication materials",
     "Illustrator · Figma": "Illustrator · Figma",
@@ -27,7 +27,7 @@
     "Projet de book pour un chef cuisinier. Éditorial et épuré, de grandes images qui laissent respirer chaque assiette.": "A book for a chef. Editorial and pared back, with large images that let every plate breathe.",
     "Édition numérique · Déclinable en print · A4": "Digital edition · Print-ready · A4",
     "Reborn": "Reborn",
-    "Projet d’identité pour un studio de flacons de parfum sur mesure. Organique, délicat et sensoriel.": "Identity for a bespoke perfume bottle studio. Organic, delicate and sensory.",
+    "Identité pour Reborn, créatrice de flacons sur mesure. La marque souhaitait une typographie unique et inattendue, avec un emblème reconnaissable : des lettres organiques, presque liquides, et un symbole symétrique qui se décline du cachet de cire au packaging.": "Identity for Reborn, a maker of bespoke bottles. The brand wanted a unique, unexpected typeface and a recognisable emblem: organic, almost liquid letters and a symmetrical symbol that carries from the wax seal to the packaging.",
     "Figma · Illustrator": "Figma · Illustrator",
     "Obscura - Studio de photographie": "Obscura - Photography studio",
     "Landing page · Studio de photographie": "Landing page · Photography studio",
@@ -36,7 +36,7 @@
     "Maquette UI / UX": "UI / UX design",
     "Version mobile": "Mobile version",
     "Drop": "Drop",
-    "Projet d’identité pour une friperie streetwear. Chromée, Y2K et pleine de caractère.": "Identity for a streetwear thrift store. Chrome, Y2K and full of character.",
+    "Identité pour Drop, friperie streetwear qui produit aussi sa propre marque de vêtements. Un logo Y2K, jeune et dynamique, bien dans l’air du temps, qui se décline des écussons au porte-clés.": "Identity for Drop, a streetwear thrift shop that also produces its own clothing label. A young, dynamic Y2K logo, very much of its time, carried from patches to key rings.",
     "Lumina - Studio photo portrait et mode": "Lumina - Portrait and fashion photo studio",
     "Landing page · Studio photo portrait et mode": "Landing page · Portrait and fashion photo studio",
     "Projet de landing page pour un studio photo de portrait et de mode. Graphique, contrasté et éditorial.": "Landing page for a portrait and fashion photo studio. Graphic, high-contrast and editorial.",
