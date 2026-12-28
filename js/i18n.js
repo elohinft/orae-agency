@@ -63,7 +63,7 @@
     "Festival": "Festival",
     "Un chrysanthème en pixels, un titre tracé comme à la main, un jeu de textures et un texte japonais qui évoque la solitude.": "A pixel chrysanthemum, a hand-drawn style title, layered textures and a Japanese text evoking loneliness.",
     "Trame en pixels": "Pixel screen",
-    "Projet d’affiche pour un festival d’été fictif. Un lettrage 3D orange, joyeux et généreux.": "Poster for a fictional summer festival. Joyful, generous orange 3D lettering.",
+    "Projet scolaire autour d’un festival d’été fictif : un test d’écriture 3D bombée, orange et généreuse.": "School project for a fictional summer festival: a test in puffy 3D lettering, orange and generous.",
     "Typographie expérimentale": "Experimental typography",
     "Game Over": "Game Over",
     "Projet d’affiche expérimentale. Lettrage gothique étiré et coulant, turquoise électrique sur bordeaux.": "Experimental poster. Stretched, dripping blackletter, electric turquoise on burgundy.",

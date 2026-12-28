@@ -14,9 +14,10 @@ window.PROJETS = [
         "Lettrage"
       ],
       "format": "Print · Affiche",
+      "duo": true,
       "imgs": [
-        "media/portfolio/lonely-mockup-2.jpg",
-        "media/portfolio/lonely-affiche.jpg"
+        "media/portfolio/lonely-affiche.jpg",
+        "media/portfolio/lonely-mockup-2.jpg"
       ]
     },
     "hd": "media/portfolio/lonely-mockup-2.jpg"
@@ -233,6 +234,7 @@ window.PROJETS = [
       ],
       "tools": "Illustrator · Photoshop",
       "format": "Print · Affiche",
+      "duo": true,
       "imgs": [
         "media/portfolio/group-1000008223-pop.webp",
         "media/portfolio/image-110-pop.webp"
@@ -299,7 +301,7 @@ window.PROJETS = [
     "d": {
       "title": "Festival",
       "type": "Affiche expérimentale",
-      "desc": "Projet d’affiche pour un festival d’été fictif. Un lettrage 3D orange, joyeux et généreux.",
+      "desc": "Projet scolaire autour d’un festival d’été fictif : un test d’écriture 3D bombée, orange et généreuse.",
       "items": [
         "Direction artistique",
         "Typographie expérimentale",
@@ -307,11 +309,13 @@ window.PROJETS = [
       ],
       "tools": "Illustrator · Photoshop",
       "format": "Print · Affiche",
+      "duo": true,
       "imgs": [
-        "media/portfolio/poster-05-tableau-pop.webp"
+        "media/portfolio/festival-plat.webp",
+        "media/portfolio/festival-fil.webp"
       ]
     },
-    "hd": "media/portfolio/poster-05-tableau-pop.webp"
+    "hd": "media/portfolio/festival-plat.webp"
   },
   {
     "id": "affiche-2",
@@ -374,9 +378,10 @@ window.PROJETS = [
       ],
       "tools": "Photoshop · Illustrator",
       "format": "Print · Affiche",
+      "duo": true,
       "imgs": [
-        "media/portfolio/noir-expo-mockup-pop.webp",
-        "media/portfolio/noir-expo-poster-pop.webp"
+        "media/portfolio/noir-expo-poster-pop.webp",
+        "media/portfolio/noir-expo-mockup-pop.webp"
       ]
     },
     "hd": "media/portfolio/noir-expo-mockup-pop.webp"
