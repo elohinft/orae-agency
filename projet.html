@@ -62,7 +62,6 @@ body.vit h1 { text-transform: none; font-size: 16px; margin-bottom: 14px; }
 body.vit .desc { line-height: 1.75; }
 body.vit .type { display: none; }
 .vitrine { --h: min(78svh, 50vw); display: flex; gap: 27px; height: var(--h); }
-.vitrine .grande { flex: none; width: calc(var(--h) * .75); height: 100%; }
 .vitrine img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .vignettes { display: flex; flex-direction: column; flex: none; gap: calc(var(--h) * .03); width: calc(var(--h) * .1408); height: 100%; }
 .vignettes button { flex: 1 1 0; min-height: 0; width: 100%; border: 0; padding: 0; background: none; cursor: pointer; }
@@ -71,24 +70,35 @@ body.vit .type { display: none; }
   body.vit main { display: flex; flex-direction: column; align-items: stretch; padding: 150px 28px 8vh; }
   .vitrine { order: 1; }
   .vitrine { display: block; height: auto; }
-  .vitrine .grande { width: 100%; height: auto; aspect-ratio: .75; }
   .vignettes { flex-direction: row; gap: 8px; width: auto; height: auto; margin-top: 10px; }
   .vignettes button { min-width: 0; aspect-ratio: .8; }
   body.vit .texte { margin-top: 32px; padding: 0; text-align: left; }
   body.vit .texte > * { max-width: none; }
 }
-/* affiches : deux visuels côte à côte, le texte centré dessous */
-body.duo, body.duo .barre { background: #fff; }
-body.duo main { display: flex; flex-direction: column; align-items: center; padding: 120px 28px 8vh; }
-.paire { display: flex; align-items: flex-start; justify-content: center; gap: 24px; width: 100%; max-width: calc(var(--somme, 1.5) * 72svh + 24px); }
-.paire img { display: block; flex: 1 1 0; min-width: 0; width: 100%; height: auto; }
-body.duo .texte { order: 2; margin: 40px auto 0; max-width: 34em; }
-body.duo h1 { text-transform: none; font-size: 16px; margin-bottom: 14px; }
-body.duo .type { display: none; }
+/* la grande image découvre une autre image sous un rond */
+.vitrine .loupe { position: relative; flex: none; height: 100%; width: calc(var(--h) * .75); touch-action: pan-y; }
+.vitrine.affiche .loupe { width: calc(var(--h) * var(--r, .75)); }
+.loupe img { position: absolute; inset: 0; }
+.loupe img + img { clip-path: circle(var(--rayon, 0px) at var(--x, 50%) var(--y, 50%)); }
+.vitrine.affiche .vignettes button { flex: none; aspect-ratio: .8; }
 @media (max-width: 700px) {
-  body.duo main { padding: 150px 28px 8vh; }
-  .paire { flex-direction: column; gap: 12px; max-width: none; }
-  .paire img { flex: none; }
+  .vitrine .loupe, .vitrine.affiche .loupe { width: 100%; height: auto; aspect-ratio: .75; }
+  .vitrine.affiche .loupe { aspect-ratio: var(--r, .75); }
+  .vitrine.affiche .vignettes button { width: calc((100% - 40px) / 6); }
+}
+/* web design : l'animation, le texte centré, puis la mise en situation */
+body.web, body.web .barre { background: #fff; }
+body.web main { padding: 96px 10.5vw 10vh; }
+body.web .site { flex-direction: column; align-items: stretch; gap: 0; max-width: 1304px; }
+body.web .site > * { flex: none; width: 100%; height: auto; }
+body.web .site .film { aspect-ratio: 16 / 9; }
+body.web .texte { max-width: 340px; margin: 72px auto; text-align: justify; text-align-last: center; line-height: 1.75; }
+body.web h1 { text-transform: none; font-size: 16px; margin-bottom: 14px; }
+body.web .type { display: none; }
+@media (max-width: 700px) {
+  body.web main { padding: 150px 28px 8vh; }
+  body.web .site .film { aspect-ratio: 5 / 6; }
+  body.web .texte { max-width: none; margin: 40px 0; text-align: left; text-align-last: left; }
 }
 </style>
 </head>
@@ -121,7 +131,8 @@ if (d.browser) {
   const etroit = matchMedia('(max-width: 700px)');
   const source = () => { const n = nom + (etroit.matches ? '-p' : '-g'); film.poster = n + '.jpg?v=7'; film.src = n + '.mp4?v=7'; };
   etroit.addEventListener('change', source); source();
-  $('.site').append(film);
+  document.body.classList.add('web');
+  $('.site').append(film, $('.texte'));
   // la mise en situation d'origine, entière, à la même largeur que l'animation
   if (d.mockup) { const m = document.createElement('img'); m.className = 'situation'; m.src = d.mockup; m.alt = d.title + ', mise en situation'; m.onload = () => { if (m.naturalHeight) m.style.flexGrow = m.naturalWidth / m.naturalHeight; }; $('.site').append(m); }
 } else if (d.motion) {
@@ -144,11 +155,7 @@ if (d.browser) {
     s.onclick = () => { v.muted = !v.muted; if (!v.muted) v.play(); nom(); }; nom(); v.after(s);
   }
 } else if (d.duo) {
-  document.body.classList.add('duo');
-  $('.vues').className = 'paire';
-  d.imgs.forEach((src, i) => { const e = new Image(); e.src = src; e.alt = d.title + ', visuel ' + (i + 1); $('.paire').append(e);
-    // même hauteur pour les deux, chacune entière : la largeur suit le format
-    e.onload = () => { e.style.flexGrow = e.naturalWidth / e.naturalHeight; $('.paire').style.setProperty('--somme', [...$('.paire').children].reduce((t, m) => t + (m.naturalWidth / m.naturalHeight || .75), 0)); }; });
+  vitrine(d.imgs, true);
 } else if (d.vitrine) {
   vitrine(d.imgs);
 } else if (d.flip) {
@@ -162,23 +169,47 @@ if (d.browser) {
   if (d.soon) medias = [];  // projet pas encore fait : le texte seul
   vues = medias.map(src => [src, 0, .5]);
 }
-/* une vignette cliquée prend la place de la grande image, qui prend la sienne */
-function vitrine(srcs) {
+/* une grande image qui en cache une autre, découverte par un rond : sous le pointeur il le suit, sinon il se promène.
+   À côté, les vignettes : une vignette cliquée prend la place de la grande image, qui prend la sienne.
+   libre : le cadre prend le format de l'image du dessus (affiches), sinon il reste en 3/4 (identité) */
+function vitrine(srcs, libre) {
   document.body.classList.add('vit');
-  const v = $('.vues'); v.className = 'vitrine';
-  const image = src => { const e = new Image(); e.alt = d.title + ', visuel ' + (srcs.indexOf(src) + 1); poser(e, src); return e; };
-  function poser(e, src) { e.src = src; e.dataset.src = src; e.style.objectPosition = (d.cadrage || {})[src] || 'center'; }
-  const grande = document.createElement('figure'); grande.className = 'grande'; grande.append(image(srcs[0]));
+  const v = $('.vues'); v.className = libre ? 'vitrine affiche' : 'vitrine';
+  function poser(e, src) { e.src = src; e.dataset.src = src; e.alt = d.title + ', visuel ' + (srcs.indexOf(src) + 1); e.style.objectPosition = (d.cadrage || {})[src] || 'center'; }
+  const image = src => { const e = new Image(); poser(e, src); return e; };
+  const loupe = document.createElement('figure'); loupe.className = 'loupe';
+  const dessus = image(srcs[0]), dessous = image(srcs[1] || srcs[0]);
+  loupe.append(dessus, dessous);
+  if (libre) dessus.addEventListener('load', () => v.style.setProperty('--r', dessus.naturalWidth / dessus.naturalHeight));
   const rang = document.createElement('div'); rang.className = 'vignettes';
-  srcs.slice(1).forEach(src => {
+  srcs.slice(1).forEach((src, i) => {
     const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Agrandir ce visuel'); b.append(image(src));
     b.onclick = () => {
-      const g = grande.firstChild, p = b.firstChild, a = g.dataset.src, n = p.dataset.src, alt = g.alt;
-      g.alt = p.alt; p.alt = alt; poser(g, n); poser(p, a);
+      const a = dessus.dataset.src;
+      poser(dessus, b.firstChild.dataset.src); poser(b.firstChild, a);
+      // sous le rond : l'image de la vignette suivante
+      poser(dessous, rang.children[(i + 1) % rang.children.length].firstChild.dataset.src);
     };
     rang.append(b);
   });
-  v.append(grande, rang);
+  v.append(loupe, rang);
+  if (srcs.length < 2) return;
+
+  let vise = null, x = null, y = null, rayon = 0;
+  const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const suivre = e => { const c = loupe.getBoundingClientRect(); vise = { x: e.clientX - c.left, y: e.clientY - c.top }; };
+  loupe.addEventListener('pointermove', suivre);
+  loupe.addEventListener('pointerdown', suivre);
+  ['pointerleave', 'pointerup', 'pointercancel'].forEach(n => loupe.addEventListener(n, () => { vise = null; }));
+  const tourner = t => {
+    const l = loupe.clientWidth, h = loupe.clientHeight;
+    const but = vise || (calme ? null : { x: l * (.5 + .3 * Math.sin(t / 1500)), y: h * (.5 + .32 * Math.sin(t / 2300 + 1)) });
+    if (but) { if (x === null) { x = but.x; y = but.y; } x += (but.x - x) * .1; y += (but.y - y) * .1; }
+    rayon += ((but ? l * (vise ? .34 : .28) : 0) - rayon) * .08;
+    loupe.style.setProperty('--x', x + 'px'); loupe.style.setProperty('--y', y + 'px'); loupe.style.setProperty('--rayon', rayon + 'px');
+    requestAnimationFrame(tourner);
+  };
+  requestAnimationFrame(tourner);
 }
 function book(P, large) {
   const N = large ? P.length - 1 : P.length / 2, img = (i, classe) => { const e = new Image(); e.src = P[i]; e.alt = d.title + ', page ' + (i + 1); e.draggable = false; if (i > 3) e.loading = 'lazy'; return e; };
