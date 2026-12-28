@@ -2,9 +2,9 @@
 (function () {
   var home = document.querySelector('.home'), bg = document.querySelector('.home .bg');
   if (!bg) return;
-  /* chaque texture a sa couleur, pour le texte, le logo et le menu ; une photo sur deux seulement est en rouge */
-  var R = '#E01010', J = '#FFD43B', B = '#F0F0F0', P = '#FF8FC7', N = '#141616';
-  var suite12 = [[1, J], [5, R], [10, B], [3, R], [12, J], [7, R], [4, B], [8, R], [9, P], [2, R], [11, N], [6, R]];
+  /* chaque texture a sa couleur, pour le texte, le logo et le menu ; deux rouges ne se suivent jamais */
+  var R = '#E01010', J = '#FFD43B', B = '#F0F0F0', P = '#FF8FC7', N = '#141616', U = '#2A4BFF';
+  var suite12 = [[8, R], [17, U], [3, R], [9, P], [18, R], [6, U], [11, N], [4, B], [2, R], [12, N], [5, R], [21, J]];
   function teinter(i) { document.documentElement.style.setProperty('--accueil', suite12[i][1]); }
   teinter(0);
   var vues = suite12.map(function (v, i) {
