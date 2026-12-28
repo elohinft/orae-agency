@@ -297,7 +297,7 @@ window.PROJETS = [
   {
     "id": "poster05",
     "g": "print",
-    "src": "media/portfolio/poster-05-tableau-card.webp",
+    "src": "media/portfolio/festival-card.webp",
     "d": {
       "title": "Festival",
       "type": "Affiche expérimentale",
