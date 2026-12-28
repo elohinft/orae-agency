@@ -80,6 +80,10 @@ body.vit .type { display: none; }
 .loupe img { position: absolute; inset: 0; }
 .loupe img + img { clip-path: circle(var(--rayon, 0px) at var(--x, 50%) var(--y, 50%)); }
 .vitrine.affiche .vignettes button { flex: none; aspect-ratio: .8; }
+/* affiches au doigt : l'appui maintenu active le rond, sans menu d'image ni sélection */
+@media (hover: none) and (pointer: coarse) {
+  .vitrine.affiche .loupe, .vitrine.affiche .loupe img { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-user-drag: none; -webkit-tap-highlight-color: transparent; }
+}
 @media (max-width: 700px) {
   .vitrine .loupe, .vitrine.affiche .loupe { width: 100%; height: auto; aspect-ratio: .75; }
   .vitrine.affiche .loupe { aspect-ratio: var(--r, .75); }
@@ -197,13 +201,39 @@ function vitrine(srcs, libre) {
   let vise = null, x = null, y = null, rayon = 0;
   const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const suivre = e => { const c = loupe.getBoundingClientRect(); vise = { x: e.clientX - c.left, y: e.clientY - c.top }; };
-  loupe.addEventListener('pointermove', suivre);
-  loupe.addEventListener('pointerdown', suivre);
-  ['pointerleave', 'pointerup', 'pointercancel'].forEach(n => loupe.addEventListener(n, () => { vise = null; }));
+  const doigt = libre && matchMedia('(hover: none) and (pointer: coarse)').matches;
+  if (doigt) appui();
+  else {
+    loupe.addEventListener('pointermove', suivre);
+    loupe.addEventListener('pointerdown', suivre);
+    ['pointerleave', 'pointerup', 'pointercancel'].forEach(n => loupe.addEventListener(n, () => { vise = null; }));
+  }
+  /* téléphone et tablette : un glissement fait défiler la page, un appui maintenu active le rond,
+     qui suit alors le doigt, un peu au-dessus pour ne pas être caché */
+  function appui() {
+    let id = null, attente = 0, actif = false, x0 = 0, y0 = 0, ici = null;
+    const viser = () => { const c = loupe.getBoundingClientRect(); vise = { x: ici.x - c.left, y: Math.max(0, ici.y - c.top - 70) }; };
+    const lacher = () => { clearTimeout(attente); id = null; actif = false; vise = null; };
+    loupe.addEventListener('pointerdown', e => {
+      if (!e.isPrimary) { if (!actif) lacher(); return; }
+      lacher(); id = e.pointerId; x0 = e.clientX; y0 = e.clientY; ici = { x: x0, y: y0 };
+      attente = setTimeout(() => { actif = true; viser(); x = vise.x; y = vise.y; rayon = 0; }, 300);
+    });
+    loupe.addEventListener('pointermove', e => {
+      if (e.pointerId !== id) return;
+      ici = { x: e.clientX, y: e.clientY };
+      if (actif) viser(); else if (Math.hypot(e.clientX - x0, e.clientY - y0) > 10) lacher();
+    });
+    ['pointerup', 'pointercancel'].forEach(n => loupe.addEventListener(n, e => { if (e.pointerId === id) lacher(); }));
+    // rond actif : la page ne défile plus sous le doigt
+    loupe.addEventListener('touchmove', e => { if (actif) e.preventDefault(); }, { passive: false });
+    loupe.addEventListener('contextmenu', e => e.preventDefault());
+    loupe.addEventListener('dragstart', e => e.preventDefault());
+  }
   const tourner = t => {
     const l = loupe.clientWidth, h = loupe.clientHeight;
     const but = vise || (calme ? null : { x: l * (.5 + .3 * Math.sin(t / 1500)), y: h * (.5 + .32 * Math.sin(t / 2300 + 1)) });
-    if (but) { if (x === null) { x = but.x; y = but.y; } x += (but.x - x) * .1; y += (but.y - y) * .1; }
+    if (but) { if (x === null) { x = but.x; y = but.y; } const pas = doigt && vise ? .3 : .1; x += (but.x - x) * pas; y += (but.y - y) * pas; }
     rayon += ((but ? l * (vise ? .34 : .28) : 0) - rayon) * .08;
     loupe.style.setProperty('--x', x + 'px'); loupe.style.setProperty('--y', y + 'px'); loupe.style.setProperty('--rayon', rayon + 'px');
     requestAnimationFrame(tourner);
