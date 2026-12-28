@@ -2,8 +2,13 @@
 (function () {
   var home = document.querySelector('.home'), bg = document.querySelector('.home .bg');
   if (!bg) return;
-  /* l'ordre alterne les textures claires et sombres */
-  var vues = [1, 5, 10, 3, 7, 8, 12, 4, 6, 11, 9, 2].map(function (n, i) {
+  /* chaque texture a sa couleur, pour le texte, le logo et le menu ; une photo sur deux seulement est en rouge */
+  var R = '#E01010', J = '#FFD43B', B = '#F0F0F0', P = '#FF8FC7', N = '#141616';
+  var suite12 = [[1, J], [5, R], [10, B], [3, R], [12, J], [7, R], [4, B], [8, R], [9, P], [2, R], [11, N], [6, R]];
+  function teinter(i) { document.documentElement.style.setProperty('--accueil', suite12[i][1]); }
+  teinter(0);
+  var vues = suite12.map(function (v, i) {
+    var n = v[0];
     var im = new Image(); im.alt = ''; im.decoding = 'async'; im.dataset.src = 'media/site/fonds/' + n + '.jpg?v=2';
     if (!i) { im.src = im.dataset.src; im.className = 'is-la'; }
     bg.append(im); return im;
@@ -17,6 +22,6 @@
   setInterval(function () {
     var suite = vues[(k + 1) % vues.length];
     if (document.hidden || !suite.complete || !suite.naturalWidth || !home.getBoundingClientRect().width) return;
-    vues[k].classList.remove('is-la'); suite.classList.add('is-la'); k = (k + 1) % vues.length;
+    vues[k].classList.remove('is-la'); suite.classList.add('is-la'); k = (k + 1) % vues.length; teinter(k);
   }, 650);
 })();
