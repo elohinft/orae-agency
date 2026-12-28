@@ -66,7 +66,7 @@
     "Projet d’affiche pour un festival d’été fictif. Un lettrage 3D orange, joyeux et généreux.": "Poster for a fictional summer festival. Joyful, generous orange 3D lettering.",
     "Typographie expérimentale": "Experimental typography",
     "Game Over": "Game Over",
-    "Projet d’affiche expérimentale. Lettrage déformé, rouge sur vert-de-gris.": "Experimental poster. Distorted lettering, red on verdigris.",
+    "Projet d’affiche expérimentale. Lettrage gothique étiré et coulant, turquoise électrique sur bordeaux.": "Experimental poster. Stretched, dripping blackletter, electric turquoise on burgundy.",
     "Lettrage": "Lettering",
     "Oxytocine": "Oxytocine",
     "Projet d’affiche expérimentale. Lettrage distordu et dégradé vibrant sur fond noir.": "Experimental poster. Distorted lettering and a vivid gradient on black.",

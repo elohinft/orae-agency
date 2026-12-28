@@ -316,11 +316,11 @@ window.PROJETS = [
   {
     "id": "affiche-2",
     "g": "print",
-    "src": "media/portfolio/affiche-2-card.webp",
+    "src": "media/portfolio/gameover-card.webp",
     "d": {
       "title": "Game Over",
       "type": "Affiche expérimentale",
-      "desc": "Projet d’affiche expérimentale. Lettrage déformé, rouge sur vert-de-gris.",
+      "desc": "Projet d’affiche expérimentale. Lettrage gothique étiré et coulant, turquoise électrique sur bordeaux.",
       "items": [
         "Direction artistique",
         "Affiche",
@@ -328,11 +328,13 @@ window.PROJETS = [
       ],
       "tools": "Illustrator · Photoshop",
       "format": "Print · Affiche",
+      "duo": true,
       "imgs": [
-        "media/portfolio/affiche-2-pop.webp"
+        "media/portfolio/gameover-plastique.webp",
+        "media/portfolio/gameover-sachet.webp"
       ]
     },
-    "hd": "media/portfolio/affiche-2-pop.webp"
+    "hd": "media/portfolio/gameover-sachet.webp"
   },
   {
     "id": "affiche-3",
@@ -349,7 +351,9 @@ window.PROJETS = [
       ],
       "tools": "Illustrator · Photoshop",
       "format": "Print · Affiche",
+      "duo": true,
       "imgs": [
+        "media/portfolio/affiche-3-plat2.webp",
         "media/portfolio/affiche-3-pop.webp"
       ]
     },
