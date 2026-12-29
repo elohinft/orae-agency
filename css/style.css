@@ -885,3 +885,11 @@ body.gal-mode .fiche:not(.is-legal) .fiche__intro ~ .ed { padding-top: 0; }
 body:has(.nav.is-open) .ft[data-page="me-contacter"] { color: inherit; }
 /* chiffre aux pois : un seul pois agrandi derrière, pour que le 03 reste lisible sur le fond clair */
 .pr li:nth-child(3) .pr__r i { background-position: -2.1em -1.38em; background-size: auto 4.6em; }
+/* Studio en bleu, Services en rouge (les couleurs du hero) : texte, pied de page, logo et bouton menu (pas le menu ouvert) */
+[data-id="qui-suis-je"] { --ink: #2A4BFF; }
+[data-id="mes-services"] { --ink: #E01010; }
+[data-id="mes-services"] .sb__o { color: rgba(224,16,16,.14); }
+.ft[data-page="qui-suis-je"] { color: #2A4BFF; }
+.ft[data-page="mes-services"] { color: #E01010; }
+body:has(.menu a[aria-current][href="#qui-suis-je"]) .nav:not(.is-open) { color: #2A4BFF; }
+body:has(.menu a[aria-current][href="#mes-services"]) .nav:not(.is-open) { color: #E01010; }
